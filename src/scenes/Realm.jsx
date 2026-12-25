@@ -33,6 +33,7 @@ import ResultsPanel from "../components/ResultsPanel.jsx";
 import LayeringPanel from "../components/LayeringPanel.jsx";
 import CompareView from "../components/CompareView.jsx";
 import Icon from "../components/Icon.jsx";
+import TryExample from "../components/TryExample.jsx";
 import { MixSheet, NotesSheet, PhoneBar, PhoneTop, SkySheet } from "../components/Phone.jsx";
 
 const CLOSE_DELAY = 140, LOCK_MS = 1150, NONE = [];
@@ -192,6 +193,7 @@ export default function Realm({ realm, link, onSwitch, onHangar, onShelf: openSh
           <p className="m-0 w-[240px] text-center text-[20px] font-medium leading-snug">Pick a note to light your first sun</p>
           {compact ? !short && <p className="absolute top-[88px] m-0 w-[270px] text-center text-[14px] leading-relaxed text-[var(--muted)]">Pinch to zoom, tap a bottle for details. Hold one and drag it onto another to compare them.</p>
             : <p className="absolute top-[250px] m-0 w-[430px] text-center text-[14px] leading-relaxed text-[var(--muted)]">{window.matchMedia("(pointer: coarse)").matches ? "Double-tap a note to exclude it. Hold a bottle and drag it onto another to compare them. Pinch to zoom." : "Right-click a note to exclude it. Drag one bottle onto another to compare them. Scroll to zoom."}</p>}
+          <TryExample excluded={excluded} onTry={(pair) => d.load(pair)} top={short ? 72 : compact ? 176 : 96} />
         </motion.div>
       )}
       {selected.length > 0 && !matches.length && (

@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import About from "../components/About.jsx";
+import Tagline from "../components/Tagline.jsx";
 import { PADS, REALMS, SHELF_DOOR } from "../config.js";
 import { prefersReducedMotion, useViewport } from "../hooks/useViewport.js";
 
 const GLOW = { men: "64 205 245", women: "255 176 104", shared: "150 122 255", shelf: "255 205 120" };
 
 export default function Hangar({ boarding, onBoard, onShelf, toShelf }) {
-  const room = useRef(null), { width, height } = useViewport(), narrow = width / height < 1.3; // on an upright screen the side pads fall outside the picture
+  const room = useRef(null), { width, height, short } = useViewport(), narrow = width / height < 1.3; // on an upright screen the side pads fall outside the picture
   const [about, setAbout] = useState(false);
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -30,6 +31,7 @@ export default function Hangar({ boarding, onBoard, onShelf, toShelf }) {
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ width: "max(100vw, 177.78vh)", aspectRatio: "16 / 9" }}>
         <div ref={room} className="absolute inset-0 transition-transform duration-300 ease-out" style={{ transform: "scale(1.045)" }}>
           <img src="/media/hangar-1920.webp" srcSet="/media/hangar-1920.webp 1920w, /media/hangar-2560.webp 2560w, /media/hangar-3840.webp 3840w" sizes="max(105vw, 187vh)" alt="Spaceship hangar with a dark ship on the left, a pearl ship on the right and a gateway to space between them" draggable="false" className="absolute inset-0 h-full w-full" />
+          <Tagline short={short} />
           {!narrow && Object.values(REALMS).map((r) => {
             const p = PADS[r.id];
             return (

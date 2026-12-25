@@ -266,8 +266,9 @@ const scenarios = {
   },
   "reduced motion": async (p) => {
     await p.emulateMedia({ reducedMotion: "reduce" }); await p.reload(); await p.waitForSelector("[data-pad=women]");
-    const t = Date.now(); await p.click("[data-pad=women]"); await p.waitForSelector("main[data-realm=women]"); await p.waitForSelector("[data-flight]", { state: "detached" });
-    assert(Date.now() - t < 1500, "reduced motion still plays the long flight");
+    // timed inside the page, so the test tool's own delays do not count
+    const ms = await p.evaluate(() => new Promise((done) => { let on = 0; document.querySelector("[data-pad=women]").click(); const f = () => { const v = !!document.querySelector("[data-flight]"); if (v && !on) on = performance.now(); if (on && !v) done(performance.now() - on); else requestAnimationFrame(f); }; f(); }));
+    await p.waitForSelector("main[data-realm=women]"); assert(ms < 1200, `reduced motion still plays a long flight (${Math.round(ms)} ms)`);
   },
 };
 

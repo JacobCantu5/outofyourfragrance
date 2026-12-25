@@ -55,6 +55,18 @@ const scenarios = {
   "share by keyboard": async (size) => {
     if (size !== "desktop") return []; const b = await open(size); await b.enter("men"); await b.p.locator("[data-share]").focus(); await b.p.keyboard.press("Enter"); await b.p.getByRole("status").filter({ hasText: "Link copied" }).waitFor(); assert((await b.copied()).endsWith("?realm=men"), await b.copied()); return [b];
   },
+  "tagline and example": async (size) => {
+    const b = await open(size, { saved: { shelf: { owned: [], favorite: [], wish: [] }, explored: [], excluded: ["Jasmine"] } }), { p } = b; await p.goto(url); await p.waitForSelector("[data-tagline]"); await wait(900); await b.shot("tagline");
+    const line = await p.evaluate(() => { const r = document.querySelector("[data-tagline]").getBoundingClientRect(); return { text: document.querySelector("[data-tagline]").textContent, ok: r.left >= 0 && r.right <= document.documentElement.clientWidth && r.top > 0, over: [...document.querySelectorAll("button")].filter((e) => { const q = e.getBoundingClientRect(); return q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; }).map((e) => e.textContent) }; });
+    assert(line.text === "Pick three notes. Find your scent." && line.ok && !line.over.length, `tagline: ${JSON.stringify(line)}`);
+    for (const realm of ["men", "women", "shared"]) {
+      await b.enter(realm); assert(!(await p.locator("[data-bottle]").count()), "bottles showed before the button was pressed"); await wait(700); if (realm === "men") await b.shot("example-button");
+      const hit = await p.evaluate(() => { const r = document.querySelector("[data-example]").getBoundingClientRect(); return { h: r.height, over: [...document.querySelectorAll("[data-ui], main p")].filter((e) => !e.matches("[data-example]") && getComputedStyle(e).pointerEvents !== "x").filter((e) => { const q = e.getBoundingClientRect(); return q.width && q.left < r.right && q.right > r.left && q.top < r.bottom - 1 && q.bottom > r.top + 1; }).map((e) => e.textContent.slice(0, 30)) }; }); assert(!hit.over.length && hit.h >= 34, `example button: ${JSON.stringify(hit)}`);
+      if (b.ph) await p.locator("[data-example]").tap(); else { await p.locator("[data-example]").focus(); await p.keyboard.press("Enter"); }
+      await p.locator(".top-tag").waitFor(); assert((await b.saved()).excluded.join() === "Jasmine", "the example changed the excluded notes"); assert(!(await p.locator("[data-example]").count()), "the button stayed"); if (realm === "men") { await wait(1800); await b.shot("example"); }
+    }
+    return [b];
+  },
   "the button covers nothing": async (size) => {
     const b = await open(size); for (const q of ["realm=men", "realm=men&notes=rose", "realm=women&notes=rose,vanilla", "realm=women&notes=rose,vanilla,musk", "realm=shared&notes=sandalwood,patchouli,rose"]) {
       await b.p.goto(`${url}?${q}`); await b.p.waitForSelector("[data-share]"); await wait(2300); const hit = await b.p.evaluate(() => { const s = document.querySelector("[data-share]").getBoundingClientRect(), W = document.documentElement.clientWidth, out = []; if (s.left < 0 || s.right > W) out.push("off screen"); if (s.height < 34) out.push("too small");
