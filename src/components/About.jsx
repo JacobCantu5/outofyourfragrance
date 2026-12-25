@@ -13,6 +13,7 @@ export default function About({ onClose }) {
         <p className="m-0 mb-3">This is an independent project. It sells nothing and is not connected to any brand or shop shown here. Brand names and product photos belong to their owners.</p>
         <p className="m-0 mb-3">Ratings, notes and season votes come from the Fragrantica community, by way of a public dataset. Prices are estimates.</p>
         <p className="m-0 mb-3"><a href="/fragrances" className="text-[var(--accent)] underline underline-offset-2">See all 100 fragrances as a list</a></p>
+        <p className="m-0 mb-3">Questions, or a photo you own that should come down? Email <a href="mailto:jacobcantu06@gmail.com" className="text-[var(--accent)] underline underline-offset-2 [overflow-wrap:anywhere]">jacobcantu06@gmail.com</a>.</p>
         <p className="m-0">Your shelf and settings stay in this browser and are not sent anywhere.</p>
       </section>
     </motion.div>
