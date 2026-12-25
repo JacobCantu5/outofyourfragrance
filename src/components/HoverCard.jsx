@@ -27,7 +27,7 @@ export function ShelfButtons({ id, icons }) {
 }
 
 /** Card beside a bottle. The wrapper reaches back over the bottle's edge, so the mouse never crosses a gap. at is in screen pixels. */
-export default function HoverCard({ fragrance: f, perf: p, at, view, selected, notes, pinned, onEnter, onLeave, onCompare, onClose }) {
+export default function HoverCard({ fragrance: f, perf: p, at, view, selected, notes, pinned, onEnter, onLeave, onCompare, onClose, onShare }) {
   const [copied, setCopied] = useState(null);
   const timer = useRef(null), box = useRef(null);
   const [height, setHeight] = useState(470);
@@ -53,6 +53,7 @@ export default function HoverCard({ fragrance: f, perf: p, at, view, selected, n
         <div className="flex items-center gap-3">
           {view.compact && <img src={f.imageUrl} alt="" className="h-[58px] w-[46px] shrink-0 object-contain" onError={(e) => { e.currentTarget.style.display = "none"; }} />}
           <div className="min-w-0 flex-1"><h2 className="m-0 text-[21px] font-semibold leading-[1.15] text-white">{f.name}</h2><p className="m-0 mt-0.5 text-[15px] text-[var(--muted)]">{f.brand}</p></div>
+          {!view.compact && <button type="button" onClick={onShare} aria-label="Share this fragrance" title="Share this fragrance" className="-mr-2 -mt-1.5 grid h-9 w-9 shrink-0 place-items-center self-start rounded-xl hover:bg-white/10"><Icon name="share" size={17} /></button>}
           {view.compact && <button type="button" onClick={onClose} aria-label="Close card" className="-mr-2 -mt-2 grid h-11 w-11 shrink-0 place-items-center self-start rounded-xl"><Icon name="close" size={19} /></button>}
         </div>
         <div className="mt-2.5 flex items-center gap-3 text-[15px]">
@@ -75,9 +76,10 @@ export default function HoverCard({ fragrance: f, perf: p, at, view, selected, n
         </dl>
         <Performance p={p} />
         <div className="mt-3.5"><ShelfButtons id={f.id} /></div>
-        <div className="mt-1.5 grid grid-cols-[1fr_auto] gap-1.5">
+        <div className={`mt-1.5 grid gap-1.5 ${view.compact ? "grid-cols-[1fr_auto_auto]" : "grid-cols-[1fr_auto]"}`}>
           <button type="button" data-copy onClick={copy} className={`rounded-lg py-2 text-[15px] font-semibold transition-colors ${copied ? "bg-white text-black" : "bg-[var(--accent)] text-[var(--bg0)] hover:brightness-110"}`} aria-live="polite">{copied ?? "Copy Name"}</button>
           <button type="button" onClick={() => onCompare(f.id)} className="flex items-center gap-1.5 rounded-lg border border-[var(--line)] px-3 text-[14px] hover:bg-white/8"><Icon name="compare" size={17} />Compare</button>
+          {view.compact && <button type="button" onClick={onShare} aria-label="Share this fragrance" className="grid w-11 place-items-center rounded-lg border border-[var(--line)]"><Icon name="share" size={18} /></button>}
         </div>
       </div>
     </motion.div>

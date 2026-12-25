@@ -14,7 +14,8 @@
     "check:data": "node scripts/validate-data.mjs",
     "check:bottles": "node scripts/check-bottles.mjs",
     "check:visual": "node scripts/visual-check.mjs",
-    "check:phone": "node scripts/phone-check.mjs"
+    "check:phone": "node scripts/phone-check.mjs",
+    "check:extras": "node scripts/extras-check.mjs"
   },
   "dependencies": {
     "@fontsource-variable/hanken-grotesk": "5.3.1",

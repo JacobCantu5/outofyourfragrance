@@ -13,8 +13,10 @@ import { layeringPairs, pairReason } from "../lib/layering.js";
 import { surprise } from "../lib/surprise.js";
 import { PRESETS } from "../lib/presets.js";
 import { onShelf } from "../lib/shelf.js";
+import { withBottle } from "../lib/shareLink.js";
 import { useDiscovery } from "../state/discovery.jsx";
 import { useGravitySim } from "../hooks/useGravitySim.js";
+import { useShareView } from "../hooks/useShareView.js";
 import { useCamera } from "../hooks/useCamera.js";
 import { prefersReducedMotion, useViewport } from "../hooks/useViewport.js";
 import SpaceCanvas from "./SpaceCanvas.jsx";
@@ -38,7 +40,7 @@ const byId = Object.fromEntries(fragrances.map((f) => [f.id, f])), noteNames = O
 const tint = Object.fromEntries(fragrances.map((f) => [f.id, notes[dominantNote(f, notes)]?.color ?? "#c9d3dc"]));
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
-export default function Realm({ realm, onSwitch, onHangar, onShelf: openShelf }) {
+export default function Realm({ realm, link, onSwitch, onHangar, onShelf: openShelf }) {
   const d = useDiscovery(), { selected, layers, excluded, mix, sky, filter, layering, shelf } = d;
   const view = useViewport(), { compact, short } = view, caps = compact ? SHOWN_PHONE : SHOWN, stage = useMemo(() => stageFor(view), [view]);
   const root = useRef(null), world = useRef(null);
@@ -49,11 +51,11 @@ export default function Realm({ realm, onSwitch, onHangar, onShelf: openShelf })
   const all = useMemo(() => matchFragrances(pool, realm, selected, { layers, excluded, perf }), [pool, realm, selected, layers, excluded]);
   // only the best matches go on the map; "Show more" raises the limit until the notes or realm change
   const choice = `${compact}|${realm}|${selected.join("+")}`, [more, setMore] = useState({ choice, limit: caps.first }), limit = more.choice === choice ? more.limit : caps.first;
-  const last = useRef([]);
+  const last = useRef([]), shared = link?.realm === realm && link.selected === selected ? link.open : null; // the bottle a shared link points at is always on the map
   const matches = useMemo(() => {
-    const next = topMatches(all, limit, (id) => fitsSky(perf[id], sky)), was = last.current;
+    const next = withBottle(topMatches(all, limit, (id) => fitsSky(perf[id], sky)), all, shared), was = last.current;
     return (last.current = was.length === next.length && next.every((m, i) => m === was[i]) ? was : next); // same bottles: the map stays as it is
-  }, [all, limit, sky]);
+  }, [all, limit, sky, shared]);
   const most = Math.min(all.length, caps.most), showMore = () => setMore({ choice, limit: limit >= most ? caps.first : Math.min(caps.most, limit + caps.more) });
   const plain = useMemo(() => computeLayout(matches, selected.length, stage), [matches, selected.length, stage]);
   const layout = useMemo(() => { const w = new Map(matches.map((m) => [m.id, m.weights])); return pullToMix(plain, matches, mix, (id) => mixFit(w.get(id), mix)); }, [plain, matches, mix]);
@@ -126,6 +128,9 @@ export default function Realm({ realm, onSwitch, onHangar, onShelf: openShelf })
   // ---- moods, panels and keys ----
   const mood = PRESETS.find((p) => p.id === d.preset && p.season === sky.season && p.time === sky.time)?.id;
   const pickMood = (p) => { reset(); if (mood === p.id) { d.clear(); d.setSky({ season: null, time: null }); } else { d.load(p.notes, p.id); d.setSky({ season: p.season, time: p.time }); } };
+  const shareView = useMemo(() => ({ realm, selected, layers, excluded, mix, mood, sky }), [realm, selected, layers, excluded, mix, mood, sky]);
+  const share = useShareView({ view: shareView, link, open: pinned ? open?.id : null, tell, showCard: (id) => { const p = getPosition(id); if (!p) return; if (!compact) return pin(id); flyTo(p); setTimeout(() => pin(id), prefersReducedMotion() ? 40 : 1250); } });
+  const shareButton = (className, label) => <button type="button" data-share aria-label="Share this view" title="Share this view" className={className} onClick={(e) => { e.stopPropagation(); share(); }}><Icon name="share" size={label ? 16 : 19} />{label}</button>;
   const toggleLayers = () => { const on = !layering; d.setLayering(on); setPanel(on ? "layers" : null); };
   useEffect(() => { if (selected.length < 3 && layering) d.setLayering(false); setPanel((p) => ((p === "results" || p === "mix") && !selected.length) || (p === "layers" && selected.length < 3) || (p === "mix" && selected.length < 2) ? null : p); }, [selected.length, layering, d.setLayering]);
   useEffect(() => {
@@ -196,13 +201,14 @@ export default function Realm({ realm, onSwitch, onHangar, onShelf: openShelf })
         </div>
       )}
       <AnimatePresence>
-        {active && !pair && !drag && <HoverCard key={open.id} fragrance={active.fragrance} perf={perf[open.id]} at={open} view={view} selected={selected} notes={notes} pinned={pinned} onEnter={cancel} onLeave={handlers.onLeave} onCompare={(id) => { close(); setFrom(id); }} onClose={close} />}
+        {active && !pair && !drag && <HoverCard key={open.id} fragrance={active.fragrance} perf={perf[open.id]} at={open} view={view} selected={selected} notes={notes} pinned={pinned} onEnter={cancel} onLeave={handlers.onLeave} onCompare={(id) => { close(); setFrom(id); }} onClose={close} onShare={() => share(open.id)} />}
       </AnimatePresence>
 
       {compact ? (
         <>
           <PhoneTop short={short} realm={realm} onSwitch={onSwitch} onHangar={onHangar} onShelf={openShelf} shelfCount={saved} status={status} onResults={() => { close(); setPanel("results"); }} hidden={Math.max(0, most - limit)} step={caps.more} canFold={canFold} onMore={showMore} count={selected.length}
             mixOn={!!mix} onMix={() => { close(); if (!mix) d.setMix(true); setPanel("mix"); }} layersOn={layering} onLayers={() => { close(); toggleLayers(); }} />
+          {shareButton(`chip absolute left-2 z-20 !h-11 !w-11 justify-center !p-0 ${short ? "bottom-[60px]" : "bottom-[80px]"}`)}
           <PhoneBar short={short} notes={notes} onNotes={() => { close(); setPanel("notes"); }} onSky={() => { close(); setPanel("sky"); }} skyOn={!!(sky.season || sky.time)} onSurprise={() => { close(); surpriseMe(); }} />
           <AnimatePresence>
             {panel === "notes" && <NotesSheet key="notes" notes={notes} onExclude={(n) => exclude(n, root.current)} onClose={() => setPanel(null)} />}
@@ -214,6 +220,7 @@ export default function Realm({ realm, onSwitch, onHangar, onShelf: openShelf })
       <NoteSelector notes={notes} onExclude={exclude} />
       <PresetConstellations notes={notes} active={mood} onPick={pickMood} solid={camera.moved} />
       <div data-ui className="absolute right-4 top-[65px] z-20 flex gap-2">
+        {shareButton("chip", "Share")}
         {selected.length > 1 && <button type="button" className="chip" aria-pressed={!!mix} onClick={() => d.setMix(mix ? null : true)}><Icon name="mix" size={16} />Mix</button>}
         {selected.length === 3 && <button type="button" className="chip" aria-pressed={layering} onClick={toggleLayers}><Icon name="links" size={16} />Layering</button>}
       </div>

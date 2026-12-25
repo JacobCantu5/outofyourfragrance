@@ -10,6 +10,7 @@ Pick up to three scent notes and see which fragrances orbit them. Live at https:
 - **Moods:** Date Night, Office Safe, Rainy Day and Summer Fresh set the notes and the dial together.
 - **Compare:** drag one bottle onto another, or use Compare on its card.
 - **Mix and Layering** (three notes for Layering): weigh the notes against each other, or see pairs of bottles that cover all three.
+- **Share:** the Share button (on the map and on each card) makes a link that opens the same view. Links are read and written in `src/lib/shareLink.js`; unknown values are skipped, and a visitor's own excluded notes are never replaced.
 - **My shelf:** Owned, Favorite and Wishlist, saved in this browser only.
 - **On a phone or small tablet:** tap for a card, pinch to zoom, hold a bottle and drag it onto another to compare. Notes, moods and results open from the bars.
 - **Map:** scroll to zoom, drag empty space to move, "Full view" to reset.
@@ -39,6 +40,8 @@ npm test                       # matching, layout, mix, layering, surprise and s
 npm run check:data             # 100 fragrances, valid fields and votes, every note in all realms
 npm run check:bottles          # which bottle images are present; rewrites BOTTLE_LIST.md
 npm run check:visual           # drives the build in Chrome (build first); add "-- --fps" for frame rate
+npm run lint
+npm run check:extras           # share links and other later features, on a computer and two phone sizes
 npm run check:phone            # touch, on four phone and tablet sizes; add "-- --url=https://..." to test the live site
 ```
 
