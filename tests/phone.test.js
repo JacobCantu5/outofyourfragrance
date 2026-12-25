@@ -17,6 +17,8 @@ for (const [name, [width, height]] of Object.entries(phones)) describe(`phone ${
       const l = computeLayout(list, n, stage), tag = `${count} bottles, ${n} notes, ${share} full`;
       expect.soft(l.nodes.length, tag).toBe(count);
       expect.soft(worstOverlap(settle(l), l.suns), tag).toBeLessThanOrEqual(0.001);
+      if (name !== "small") expect.soft(l.stage.solids.length, `${tag}: the round buttons lost their space`).toBe(2);
+      if (n > 1) for (const b of settle(l)) for (const o of l.stage.solids) expect.soft(Math.hypot(b.x - o.x, b.y - o.y), `${tag}: a button covers a bottle`).toBeGreaterThan(o.r + b.size * 0.36);
       for (const s of l.suns) expect.soft(s.x - s.r >= 0 && s.x + s.r <= width && s.y - s.r >= stage.y0 && s.y + s.r <= stage.y1, `${tag}: suns on screen`).toBe(true);
     }
   });

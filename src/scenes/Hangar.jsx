@@ -5,9 +5,9 @@ import Tagline from "../components/Tagline.jsx";
 import { PADS, REALMS, SHELF_DOOR } from "../config.js";
 import { prefersReducedMotion, useViewport } from "../hooks/useViewport.js";
 
-const GLOW = { men: "64 205 245", women: "255 176 104", shared: "150 122 255", shelf: "255 205 120" };
+const GLOW = { men: "64 205 245", women: "255 176 104", shared: "150 122 255", shelf: "255 205 120", similar: "120 240 190" };
 
-export default function Hangar({ boarding, onBoard, onShelf, toShelf }) {
+export default function Hangar({ boarding, onBoard, onShelf, onSimilar, toShelf }) {
   const room = useRef(null), { width, height, short } = useViewport(), narrow = width / height < 1.3; // on an upright screen the side pads fall outside the picture
   const [about, setAbout] = useState(false);
   useEffect(() => {
@@ -22,7 +22,7 @@ export default function Hangar({ boarding, onBoard, onShelf, toShelf }) {
   return (
     <motion.main
       className="absolute inset-0 overflow-hidden bg-black"
-      style={{ willChange: "transform, opacity", transformOrigin: toShelf ? "65.5% 55%" : { women: "88% 52%", shared: "50% 48%" }[boarding] ?? "12% 52%" }}
+      style={{ willChange: "transform, opacity", transformOrigin: toShelf ? "65.5% 55%" : { women: "88% 52%", shared: "50% 48%", similar: "50% 48%" }[boarding] ?? "12% 52%" }}
       initial={{ opacity: 0 }} animate={{ opacity: 1, scale: toShelf ? 5 : boarding ? 1.9 : 1 }} exit={{ opacity: 0 }}
       transition={{ opacity: { duration: 0.5 }, scale: { duration: 0.4, ease: [0.5, 0, 0.9, 0.5] } }}
     >
@@ -44,12 +44,14 @@ export default function Hangar({ boarding, onBoard, onShelf, toShelf }) {
           {!narrow && <button type="button" className="door" data-door disabled={!!boarding || toShelf} onClick={onShelf} style={{ "--glow": GLOW.shelf, left: `${SHELF_DOOR.x * 100}%`, top: `${SHELF_DOOR.y * 100}%`, width: `${SHELF_DOOR.rx * 200}%`, height: `${SHELF_DOOR.ry * 200}%` }}>
             <span className="absolute bottom-full left-1/2 mb-[14%] -translate-x-1/2 whitespace-nowrap font-semibold text-white" style={{ fontSize: "clamp(14px,1vw,19px)", textShadow: "0 1px 8px #000, 0 0 3px #000" }}>My shelf</span>
           </button>}
+          {!narrow && <button type="button" data-similar disabled={!!boarding} onClick={onSimilar} className="similar-button" style={{ "--glow": GLOW.similar, top: "85.5%" }}>Start from a perfume I love</button>}
         </div>
       </div>
       {narrow && (
-        <nav aria-label="Where to" className="absolute inset-x-4 bottom-14 mx-auto grid max-w-[440px] gap-2.5">
+        <nav aria-label="Where to" className="absolute inset-x-4 bottom-4 mx-auto grid max-w-[440px] gap-2.5">
           {Object.values(REALMS).map((r) => <button key={r.id} type="button" data-pad={r.id} disabled={!!boarding} onClick={() => onBoard(r.id)} className="realm-button" style={{ "--glow": GLOW[r.id] }}>{r.label}</button>)}
           <button type="button" data-door disabled={!!boarding || toShelf} onClick={onShelf} className="realm-button" style={{ "--glow": GLOW.shelf }}>My shelf</button>
+          <button type="button" data-similar disabled={!!boarding} onClick={onSimilar} className="realm-button" style={{ "--glow": GLOW.similar }}>Start from a perfume I love</button>
         </nav>
       )}
       <button type="button" onClick={() => setAbout(true)} className="absolute right-2 top-2 h-11 rounded-full px-4 text-[14px] text-white/85 hover:text-white" style={{ textShadow: "0 1px 6px #000" }}>About</button>

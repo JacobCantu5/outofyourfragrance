@@ -41,7 +41,7 @@ const byId = Object.fromEntries(fragrances.map((f) => [f.id, f])), noteNames = O
 const tint = Object.fromEntries(fragrances.map((f) => [f.id, notes[dominantNote(f, notes)]?.color ?? "#c9d3dc"]));
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
-export default function Realm({ realm, link, onSwitch, onHangar, onShelf: openShelf }) {
+export default function Realm({ realm, link, onSwitch, onHangar, onShelf: openShelf, onSimilar }) {
   const d = useDiscovery(), { selected, layers, excluded, mix, sky, filter, layering, shelf } = d;
   const view = useViewport(), { compact, short } = view, caps = compact ? SHOWN_PHONE : SHOWN, stage = useMemo(() => stageFor(view), [view]);
   const root = useRef(null), world = useRef(null);
@@ -193,7 +193,10 @@ export default function Realm({ realm, link, onSwitch, onHangar, onShelf: openSh
           <p className="m-0 w-[240px] text-center text-[20px] font-medium leading-snug">Pick a note to light your first sun</p>
           {compact ? !short && <p className="absolute top-[88px] m-0 w-[270px] text-center text-[14px] leading-relaxed text-[var(--muted)]">Pinch to zoom, tap a bottle for details. Hold one and drag it onto another to compare them.</p>
             : <p className="absolute top-[250px] m-0 w-[430px] text-center text-[14px] leading-relaxed text-[var(--muted)]">{window.matchMedia("(pointer: coarse)").matches ? "Double-tap a note to exclude it. Hold a bottle and drag it onto another to compare them. Pinch to zoom." : "Right-click a note to exclude it. Drag one bottle onto another to compare them. Scroll to zoom."}</p>}
-          <TryExample excluded={excluded} onTry={(pair) => d.load(pair)} top={short ? 72 : compact ? 176 : 96} />
+          <div className="absolute flex w-max gap-2" style={{ top: short ? 72 : compact ? 176 : 96 }}>
+            <TryExample excluded={excluded} onTry={(pair) => d.load(pair)} />
+            {compact && <button type="button" data-ui data-similar onClick={onSimilar} className="chip pointer-events-auto !h-11"><Icon name="orbit" size={18} />Start from a perfume</button>}
+          </div>
         </motion.div>
       )}
       {selected.length > 0 && !matches.length && (
@@ -210,7 +213,8 @@ export default function Realm({ realm, link, onSwitch, onHangar, onShelf: openSh
         <>
           <PhoneTop short={short} realm={realm} onSwitch={onSwitch} onHangar={onHangar} onShelf={openShelf} shelfCount={saved} status={status} onResults={() => { close(); setPanel("results"); }} hidden={Math.max(0, most - limit)} step={caps.more} canFold={canFold} onMore={showMore} count={selected.length}
             mixOn={!!mix} onMix={() => { close(); if (!mix) d.setMix(true); setPanel("mix"); }} layersOn={layering} onLayers={() => { close(); toggleLayers(); }} />
-          {shareButton(`chip absolute left-2 z-20 !h-11 !w-11 justify-center !p-0 ${short ? "bottom-[60px]" : "bottom-[80px]"}`)}
+          {shareButton(`chip absolute left-2 z-20 !h-11 !w-11 justify-center !p-0 ${short ? "bottom-2" : "bottom-[80px]"}`)}
+          {selected.length > 0 && <button type="button" data-ui data-similar aria-label="Start from a perfume I love" onClick={onSimilar} className={`chip absolute z-20 !h-11 !w-11 justify-center !p-0 ${short ? "bottom-2 left-[60px]" : "bottom-[80px] right-2"}`}><Icon name="orbit" size={19} /></button>}
           <PhoneBar short={short} notes={notes} onNotes={() => { close(); setPanel("notes"); }} onSky={() => { close(); setPanel("sky"); }} skyOn={!!(sky.season || sky.time)} onSurprise={() => { close(); surpriseMe(); }} />
           <AnimatePresence>
             {panel === "notes" && <NotesSheet key="notes" notes={notes} onExclude={(n) => exclude(n, root.current)} onClose={() => setPanel(null)} />}
@@ -226,8 +230,9 @@ export default function Realm({ realm, link, onSwitch, onHangar, onShelf: openSh
         {selected.length > 1 && <button type="button" className="chip" aria-pressed={!!mix} onClick={() => d.setMix(mix ? null : true)}><Icon name="mix" size={16} />Mix</button>}
         {selected.length === 3 && <button type="button" className="chip" aria-pressed={layering} onClick={toggleLayers}><Icon name="links" size={16} />Layering</button>}
       </div>
+      <button type="button" data-ui data-similar onClick={onSimilar} className="chip absolute bottom-4 left-[206px] z-20"><Icon name="orbit" size={17} />Start from a perfume</button>
       </>)}
-      {camera.moved && <button type="button" data-ui className={compact ? `chip absolute z-20 !h-11 ${short ? "bottom-2 left-2" : "bottom-[80px] right-2"}` : "chip absolute left-[206px] top-[65px] z-20"} onClick={(e) => { e.stopPropagation(); close(); reset(); }}><Icon name="target" size={16} />Full view</button>}
+      {camera.moved && <button type="button" data-ui className={compact ? `chip absolute z-20 !h-11 ${short ? "bottom-2 left-[112px]" : "bottom-[80px] right-[60px]"}` : "chip absolute left-[206px] top-[65px] z-20"} onClick={(e) => { e.stopPropagation(); close(); reset(); }}><Icon name="target" size={16} />Full view</button>}
       {!compact && <StarDial onSurprise={surpriseMe} />}
       {!compact && <TopBar realm={realm} onSwitch={onSwitch} onHangar={onHangar} onShelf={openShelf} shelfCount={saved} status={status} hidden={Math.max(0, most - limit)} canFold={canFold} onMore={showMore} open={panel === "results"} filtered={filterOn(filter)} onResults={() => setPanel((p) => (p === "results" ? null : "results"))} />}
       <AnimatePresence>

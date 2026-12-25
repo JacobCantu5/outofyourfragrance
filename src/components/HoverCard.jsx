@@ -27,7 +27,7 @@ export function ShelfButtons({ id, icons }) {
 }
 
 /** Card beside a bottle. The wrapper reaches back over the bottle's edge, so the mouse never crosses a gap. at is in screen pixels. */
-export default function HoverCard({ fragrance: f, perf: p, at, view, selected, notes, pinned, onEnter, onLeave, onCompare, onClose, onShare }) {
+export default function HoverCard({ fragrance: f, perf: p, at, view, selected, notes, pinned, onEnter, onLeave, onCompare, onClose, onShare, reason }) {
   const [copied, setCopied] = useState(null);
   const timer = useRef(null), box = useRef(null);
   const [height, setHeight] = useState(470);
@@ -61,6 +61,7 @@ export default function HoverCard({ fragrance: f, perf: p, at, view, selected, n
           <span className="rounded-full border border-[var(--line)] px-2.5 py-0.5 text-[13px]">{GENDER[f.gender]}</span>
           <span className="ml-auto flex items-center gap-1 text-[13px]" title={`${p.votes.toLocaleString("en-US")} votes`}><span className="text-[#ffd27a]"><Icon name="star" size={14} fill /></span><b className="font-semibold">{p.rating.toFixed(1)}</b><span className="text-[var(--muted)]">of 5</span></span>
         </div>
+        {reason && <p data-reason className="m-0 mt-2.5 text-[14px] font-medium text-[var(--accent)]">{reason}</p>}
         <dl className="m-0 mt-3 grid grid-cols-[62px_1fr] gap-x-2 gap-y-2">
           {LAYERS.map(([key, label]) => (
             <div key={key} className="contents">

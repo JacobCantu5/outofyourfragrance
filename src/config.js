@@ -21,6 +21,11 @@ export const REALMS = {
   shared: { id: "shared", label: "Shared Realm", gender: "unisex", side: "center", streaks: ["#5b3df0", "#a78bff", "#eee6ff"] },
 };
 
+// The place for "Start from a perfume I love". Not a realm: it holds every fragrance, arranged around one of them.
+export const SIMILAR = { id: "similar", label: "Similar Scents", side: "center", streaks: ["#0f8f74", "#5fe0b4", "#e2fff3"] };
+export const SHOWN_SIMILAR = { first: 24, more: 24, most: 48 };
+export const SHOWN_SIMILAR_PHONE = { first: 12, more: 12, most: 24 };
+
 // Flight timing in milliseconds. A realm switch skips the launch and stays in hyperspace a little longer.
 export const FLIGHT = { launch: 800, warp: 1100, arrive: 600, switchWarp: 1700, launchFrames: 24 };
 

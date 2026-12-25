@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { FLIGHT, REALMS } from "../config.js";
+import { FLIGHT, REALMS, SIMILAR } from "../config.js";
 import { getWarp } from "../gl/space.js";
 import { launchFrames } from "../lib/launchFrames.js";
 import { prefersReducedMotion } from "../hooks/useViewport.js";
@@ -14,7 +14,7 @@ export default function Flight({ to, launch, onArrive, onDone }) {
   const drive = useRef({ speed: 0, stretch: 0, strength: 0, roll: 0, pitch: 0 });
   const [simple] = useState(() => prefersReducedMotion() || !getWarp());
   const calls = useRef({}); calls.current = { onArrive, onDone };
-  const realm = REALMS[to];
+  const realm = REALMS[to] ?? SIMILAR;
 
   useEffect(() => {
     let arrived = false, frame;
@@ -25,7 +25,7 @@ export default function Flight({ to, launch, onArrive, onDone }) {
       return () => { a.cancel(); clearTimeout(t1); clearTimeout(t2); };
     }
     const L = launch ? FLIGHT.launch : 0, W = launch ? FLIGHT.warp : FLIGHT.switchWarp, A = FLIGHT.arrive, total = L + W + A;
-    const frames = launch ? launchFrames(to) : [], g = film.current.getContext("2d"), bank = { left: 1, right: -1, center: 0.7 }[realm.side];
+    const frames = launch ? launchFrames(REALMS[to] ? to : "shared") : [], g = film.current.getContext("2d"), bank = { left: 1, right: -1, center: 0.7 }[realm.side];
     let shown = -1;
     const start = performance.now();
     const tick = (now) => {

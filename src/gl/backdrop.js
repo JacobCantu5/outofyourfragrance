@@ -6,6 +6,7 @@ const PALETTE = {
   men: { deep: "#050818", mist: "#14265e", glow: "#1d6a8c", spark: "#4a3f9e" },
   women: { deep: "#0b0717", mist: "#3a1f58", glow: "#8a3d58", spark: "#a0603a" },
   shared: { deep: "#070616", mist: "#2a2070", glow: "#5a35a8", spark: "#2c5fa8" },
+  similar: { deep: "#04100f", mist: "#0d3b40", glow: "#13785f", spark: "#2f5f9e" },
 };
 const NOISE = /* glsl */ `
   // smooth noise read from a small tiling texture: same look on every graphics card, and cheap

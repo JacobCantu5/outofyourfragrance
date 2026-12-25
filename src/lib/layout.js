@@ -46,10 +46,12 @@ export function computeLayout(matches, noteCount, stage) {
   const w = stage.x1 - stage.x0, h = stage.y1 - stage.y0, cx = (stage.x0 + stage.x1) / 2, cy = (stage.y0 + stage.y1) / 2;
   if (!noteCount) return { mode: 0, suns: [], rings: [], nodes: [], stage, size: 0 };
   const build = [null, oneSun, twoSuns, threeSuns][noteCount];
+  // on a phone the round buttons get their own space, but only while every bottle still fits
+  const stages = stage.compact && stage.solids?.length ? [stage, { ...stage, solids: [] }] : [stage];
   // the largest bottles that fit; in a hopeless crowd the weakest matches give up their place
-  for (let list = matches; ; list = list.slice(0, Math.floor(list.length * 0.85))) for (let size = Math.min(BOTTLE.max, stage.compact ? Math.min(h * 0.15, w * 0.2) : h * BOTTLE.share); size >= least(stage); size -= stage.compact ? 1 : 2) {
-    const out = build(list, size, { stage, w, h, cx, cy });
-    if (out) return { mode: noteCount, stage, size, ...out };
+  for (let list = matches; ; list = list.slice(0, Math.floor(list.length * 0.85))) for (const area of stages) for (let size = Math.min(BOTTLE.max, stage.compact ? Math.min(h * 0.15, w * 0.2) : h * BOTTLE.share); size >= least(stage); size -= stage.compact ? 1 : 2) {
+    const out = build(list, size, { stage: area, w, h, cx, cy });
+    if (out) return { mode: noteCount, stage: area, size, ...out };
   }
 }
 

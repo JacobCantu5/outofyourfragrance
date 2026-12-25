@@ -11,6 +11,7 @@ Pick up to three scent notes and see which fragrances orbit them. Live at https:
 - **Compare:** drag one bottle onto another, or use Compare on its card.
 - **Mix and Layering** (three notes for Layering): weigh the notes against each other, or see pairs of bottles that cover all three.
 - **Try an example:** a button on the empty map that lights a two-note pairing. The pairs are in `src/lib/example.js`.
+- **Start from a perfume:** a separate mode, opened from the hangar or the star map. Search by name or brand (accents, typos and part of a name are fine) and the perfume sits in the middle with similar ones around it, closest first. Scene: `src/scenes/Similar.jsx`, loaded only when opened.
 - **Share:** the Share button (on the map and on each card) makes a link that opens the same view. Links are read and written in `src/lib/shareLink.js`; unknown values are skipped, and a visitor's own excluded notes are never replaced.
 - **My shelf:** Owned, Favorite and Wishlist, saved in this browser only.
 - **On a phone or small tablet:** tap for a card, pinch to zoom, hold a bottle and drag it onto another to compare. Notes, moods and results open from the bars.
@@ -42,7 +43,7 @@ npm run check:data             # 100 fragrances, valid fields and votes, every n
 npm run check:bottles          # which bottle images are present; rewrites BOTTLE_LIST.md
 npm run check:visual           # drives the build in Chrome (build first); add "-- --fps" for frame rate
 npm run lint
-npm run check:extras           # share links and other later features, on a computer and two phone sizes
+npm run check:extras           # share links and other later features, on a computer and three phone sizes
 npm run check:phone            # touch, on four phone and tablet sizes; add "-- --url=https://..." to test the live site
 ```
 
@@ -55,6 +56,9 @@ npm run check:phone            # touch, on four phone and tablet sizes; add "-- 
 - The map shows the best 38. "Show more" adds up to 40 at a time, 118 at most.
 
 When adding fragrances, list notes in each layer from most to least noticeable, and give `performance.json` an `accords` list. Without one, close notes stand in for it.
+
+### Similar perfumes
+`src/lib/similar.js` is separate from the note matching above. It adds up the notes two perfumes share. Rare notes count more, and a note in a different layer (top, heart or base) counts 0.6. The total is then divided by the size of both note lists, so long lists get no advantage. It compares listed notes only, so a high place means "similar notes", not "smells the same". Search is in `src/lib/search.js`, placement in `src/lib/similarLayout.js`.
 
 ## Votes and layering
 `src/data/performance.json` holds community votes for rating, lasting power, projection, seasons, day or night, and main accords. `node scripts/fetch-votes.mjs` rebuilds it, and also corrects note lists in `fragrances.json`. The exact version of each fragrance is chosen in `scripts/vote-ids.mjs`.

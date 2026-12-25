@@ -20,6 +20,11 @@
   --accent: #b39dff; --accent2: #d9ccff; --ink: #f1eeff; --muted: #a9a3cf;
   --panel: rgb(17 13 46 / 0.86); --line: rgb(179 157 255 / 0.28);
 }
+[data-realm="similar"] {
+  --bg0: #04100f; --bg1: #0f3d42; --bg2: #12384f;
+  --accent: #8df0c4; --accent2: #c9f9e2; --ink: #eafaf4; --muted: #9cc0b6;
+  --panel: rgb(7 26 28 / 0.87); --line: rgb(141 240 196 / 0.24);
+}
 
 html, body, #root { height: 100%; height: 100dvh; }
 html { overflow: clip; }
@@ -111,3 +116,10 @@ button { cursor: pointer; }
 .phone-range::-webkit-slider-runnable-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, var(--sun) var(--at), rgb(255 255 255 / 0.2) var(--at)); }
 .phone-range::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px var(--sun); }
 .phone-range::-moz-range-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, var(--sun) var(--at), rgb(255 255 255 / 0.2) var(--at)); }
+
+/* start from a perfume */
+.similar-button { position: absolute; left: 50%; transform: translate(-50%, -50%); max-width: 21%; padding: 0.55em 1.2em; border-radius: 99px; border: 1.5px solid rgb(var(--glow) / 0.8); background: rgb(6 14 20 / 0.66); box-shadow: 0 0 20px rgb(var(--glow) / 0.3), inset 0 0 14px rgb(var(--glow) / 0.2); color: #fff; font-size: clamp(13px, 1.02vw, 19px); line-height: 1.2; font-weight: 600; text-wrap: balance; transition: background 0.25s, box-shadow 0.25s; }
+.similar-button:is(:hover, :focus-visible) { background: rgb(var(--glow) / 0.28); box-shadow: 0 0 30px rgb(var(--glow) / 0.55), inset 0 0 18px rgb(var(--glow) / 0.3); }
+.perfume-globe { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--sun) 34%, #0a1a20), #050d14 78%); box-shadow: 0 0 0 2px color-mix(in srgb, var(--sun) 62%, white), 0 0 26px 2px var(--sun); }
+.perfume-globe img { position: absolute; inset: 11% 11% 17%; width: 78%; height: 72%; object-fit: contain; }
+.search-field { width: 100%; height: 42px; border-radius: 12px; border: 1px solid var(--line); background: rgb(0 0 0 / 0.35); color: var(--ink); font: inherit; font-size: 16px; padding: 0 12px; user-select: text; -webkit-user-select: text; } .search-field:focus-visible { outline-offset: -2px; } .search-field::placeholder { color: var(--muted); }

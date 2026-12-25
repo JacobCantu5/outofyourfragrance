@@ -35,6 +35,13 @@ export function readLink(search) {
   return { realm, selected, layers, excluded, mix, mood, sky: { season: oneOf(SEASONS, q.get("season")), time: oneOf(TIMES, q.get("time")) }, open: selected.length && known.has(open) ? open : null };
 }
 
+/** The other kind of view: the map around one perfume. /?like=dior-sauvage&open=chanel-bleu-de-chanel */
+export const writeLike = (id, open = null) => `?like=${id}${open ? `&open=${open}` : ""}`;
+export function readLike(search) {
+  const q = new URLSearchParams(search), id = q.get("like"), open = q.get("open");
+  return known.has(id) ? { id, open: known.has(open) && open !== id ? open : null } : null;
+}
+
 /** The bottles on the map, making sure a shared bottle is one of them even when it is past the usual limit. */
 export function withBottle(shown, all, id) {
   if (!id || shown.some((m) => m.id === id)) return shown;

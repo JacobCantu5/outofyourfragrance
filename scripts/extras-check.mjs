@@ -1,4 +1,4 @@
-// Checks the features added after launch, on a computer, a 375 px phone and a phone on its side.
+// Checks the features added after launch, on a computer, a 360 px and a 375 px phone, and a phone on its side.
 //   npm run build && npm run check:extras            screenshots land in .cache/shots/extra-*
 import fs from "node:fs";
 import { chromium } from "playwright-core";
@@ -6,7 +6,7 @@ import { preview } from "vite";
 fs.mkdirSync(".cache/shots", { recursive: true });
 const server = await preview({ preview: { port: 4220 }, logLevel: "error" }), url = server.resolvedUrls.local[0];
 const browser = await chromium.launch({ channel: "chrome", args: ["--enable-gpu", "--use-angle=d3d11"] });
-const touch = { deviceScaleFactor: 2, isMobile: true, hasTouch: true }, SIZES = { desktop: { viewport: { width: 1366, height: 768 } }, phone: { viewport: { width: 375, height: 667 }, ...touch }, side: { viewport: { width: 667, height: 340 }, ...touch } };
+const touch = { deviceScaleFactor: 2, isMobile: true, hasTouch: true }, SIZES = { desktop: { viewport: { width: 1366, height: 768 } }, small: { viewport: { width: 360, height: 640 }, ...touch }, phone: { viewport: { width: 375, height: 667 }, ...touch }, side: { viewport: { width: 667, height: 340 }, ...touch } };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), results = [], assert = (ok, m) => { if (!ok) throw new Error(m); };
 
 async function open(size, { saved, sheet = false } = {}) {
@@ -18,6 +18,8 @@ async function open(size, { saved, sheet = false } = {}) {
   }, [saved ?? null, sheet]);
   p.on("pageerror", (e) => errors.push(e.message)); p.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   const h = { p, ph, ctx, errors, press: (l) => (ph ? l.tap() : l.click()), btn: (n) => p.getByRole("button", { name: n, exact: true }), shot: (n) => p.screenshot({ path: `.cache/shots/extra-${size}-${n}.png` }),
+    // bottles drift along their ring, so press where one is right now, as a finger or mouse would
+    touch: async (id) => { const r = await p.locator(`[data-bottle="${id}"]`).boundingBox(), x = r.x + r.width / 2, y = r.y + r.height / 2; await (ph ? p.touchscreen.tap(x, y) : p.mouse.click(x, y)); },
     copied: () => p.evaluate(() => window.copies.at(-1)), saved: () => p.evaluate(() => JSON.parse(localStorage.outofyourfragrance)),
     async enter(realm) { await p.goto(url); await h.press(p.locator(`[data-pad=${realm}]`)); await h.press(h.btn("Skip")); await p.waitForSelector(`main[data-realm=${realm}]`); await p.waitForSelector("[data-flight]", { state: "detached" }); await wait(300); },
     async notes(f) { if (ph) { await p.locator("[data-open-notes]").tap(); await wait(350); } await f((n) => (ph ? p.locator(`[data-note-tile="${n}"]`) : p.locator(`[data-note="${n}"] [data-pick]`))); if (ph) { await p.locator("[data-sheet]").getByRole("button", { name: "Close", exact: true }).tap(); await p.locator("[data-sheet]").waitFor({ state: "detached" }); } },
@@ -67,10 +69,34 @@ const scenarios = {
     }
     return [b];
   },
+  "start from a perfume": async (size) => {
+    const b = await open(size), { p } = b, asked = []; p.on("request", (r) => /Similar-/.test(r.url()) && asked.push(r.url())); await p.goto(url); await p.waitForSelector("[data-similar]"); await wait(1500); await b.shot("similar-hangar"); assert(!asked.length, "the new mode loaded before anyone asked for it");
+    const over = await p.evaluate(() => { const s = document.querySelector("[data-similar]").getBoundingClientRect(); return [...document.querySelectorAll("[data-pad], [data-door], [data-tagline]")].filter((e) => { const r = e.getBoundingClientRect(), in2 = e.classList.contains("pad") ? r.width * 0.06 : 0; return Math.min(r.right, s.right) - Math.max(r.left, s.left) > in2 + 1 && Math.min(r.bottom, s.bottom) - Math.max(r.top, s.top) > 1; }).map((e) => e.textContent).concat(s.bottom > innerHeight ? ["off screen"] : []); }); assert(!over.length, `hangar button overlaps ${over}`);
+    await b.press(p.locator("[data-similar]")); await p.waitForSelector("[data-flight=similar]"); await wait(1100); await b.shot("similar-flight"); await p.waitForSelector("[data-flight]", { state: "detached" }); await p.locator("main[data-realm=similar]").waitFor(); await wait(700); await b.shot("similar-empty");
+    const box = p.getByRole("combobox"); if (!b.ph) assert(await box.evaluate((e) => e === document.activeElement), "the search box is not ready for typing"); await box.fill("bacarat"); await wait(200); await b.shot("similar-search"); await b.press(p.getByRole("option").first());
+    await p.locator('[data-seed="mfk-baccarat-rouge-540"], [data-seed*="baccarat"]').waitFor(); await wait(2600); await b.shot("similar-map"); const n = await p.locator("[data-bottle]").count(); assert(n === (b.ph ? 12 : 24), `${n} bottles`);
+    const r = await p.evaluate(() => { const c = document.querySelector("[data-seed]").getBoundingClientRect(), W = document.documentElement.clientWidth, H = document.documentElement.clientHeight; const l = [...document.querySelectorAll("[data-bottle]")].map((e) => { const q = e.getBoundingClientRect(); return { d: Math.hypot(q.x + q.width / 2 - c.x - c.width / 2, q.y + q.height / 2 - c.y - c.height / 2), out: q.left < 0 || q.right > W || q.top < 0 || q.bottom > H }; }); return { d: l.map((x) => x.d), out: l.filter((x) => x.out).length }; });
+    assert(!r.out && r.d[0] < r.d.at(-1) && r.d.every((d, i) => i === 0 || d > r.d[i - 1] - 14), `distances ${r.d.map(Math.round)}, ${r.out} off screen`);
+    const id = await p.locator("[data-bottle]").first().getAttribute("data-bottle"); await b.touch(id); await p.locator(`[data-card="${id}"]`).waitFor(); await wait(400); await b.shot("similar-card"); const why = await p.locator("[data-reason]").textContent(), hits = await p.locator("[data-card] [data-hit]").count(); assert(/^Shares .+/.test(why) && hits > 0, `reason "${why}", ${hits} lit notes`);
+    await b.press(b.btn("Share this fragrance")); await p.getByText("Link copied").waitFor(); const link = await b.copied(); assert(link.endsWith(`&open=${id}`) && link.includes("?like="), link);
+    await b.press(b.btn("Compare")); await p.getByRole("dialog", { name: /Baccarat Rouge 540 compared with/ }).waitFor(); await wait(500); await b.press(b.btn("Close comparison"));
+    await b.press(p.locator("[data-results-button]")); await p.locator("[data-row]").first().waitFor(); await wait(400); await b.shot("similar-list"); assert((await p.locator("[data-row]").first().textContent()).includes(why), "the list gives another reason than the card"); await b.press(p.locator("[data-row]").nth(3)); await p.locator("[data-card]").waitFor(); await wait(500); await b.shot("similar-visit");
+    const c = await open(size); await c.p.goto(link); await c.p.locator(`[data-card="${id}"]`).waitFor(); assert(await c.p.locator("[data-seed]").count(), "the link lost the perfume"); if (c.ph) await c.btn("Close card").tap(); else await c.p.keyboard.press("Escape");
+    await c.press(c.btn("Return to hangar")); await c.p.waitForSelector("[data-pad=men]"); assert(!c.p.url().includes("?"), "the address kept the link"); await c.p.goto(`${url}?like=nothing&open=x`); await c.p.waitForSelector("[data-pad=men]"); return [b, c];
+  },
+  "in and out of the perfume map": async (size) => {
+    const b = await open(size), { p } = b; await b.enter("men"); await wait(500); await b.shot("similar-button"); await b.notes(async (t) => b.press(t("Rose"))); await wait(300); await b.press(p.locator("[data-similar]")); await b.press(b.btn("Skip")); await p.locator("main[data-realm=similar]").waitFor(); await p.waitForSelector("[data-flight]", { state: "detached" }); await wait(400);
+    const box = p.getByRole("combobox"); await box.focus(); await p.keyboard.type("creed"); await p.keyboard.press("ArrowDown"); await p.keyboard.press("ArrowDown"); assert(await box.getAttribute("aria-activedescendant"), "arrow keys do not move through the list"); await p.keyboard.press("Enter"); await p.locator("[data-seed]").waitFor(); const seed = await p.locator("[data-seed]").getAttribute("data-seed"); assert(seed.startsWith("creed"), seed); await wait(800);
+    await b.press(p.getByRole("button", { name: /^My shelf/ })); await b.press(b.btn("Back to Similar Scents")); await p.locator(`[data-seed="${seed}"]`).waitFor(); await wait(400);
+    await b.press(p.getByRole("group", { name: "Realm" }).getByRole("button", { name: /Women/ })); await b.press(b.btn("Skip")); await p.waitForSelector("main[data-realm=women] [data-bottle]"); await wait(300); assert((await b.look()).status.includes("fragrance"), "the chosen note was lost on the way"); return [b];
+  },
+  "every perfume has a map": async (size) => {
+    const b = await open(size), { p } = b; const ids = JSON.parse(fs.readFileSync("src/data/fragrances.json")).map((f) => f.id).filter((_, i) => i % 9 === 0); for (const id of ids) { await p.goto(`${url}?like=${id}`); await p.locator("[data-bottle]").first().waitFor(); await wait(500); const n = await p.locator("[data-bottle]").count(); assert(n === (b.ph ? 12 : 24), `${id} shows ${n}`); } return [b];
+  },
   "the button covers nothing": async (size) => {
-    const b = await open(size); for (const q of ["realm=men", "realm=men&notes=rose", "realm=women&notes=rose,vanilla", "realm=women&notes=rose,vanilla,musk", "realm=shared&notes=sandalwood,patchouli,rose"]) {
-      await b.p.goto(`${url}?${q}`); await b.p.waitForSelector("[data-share]"); await wait(2300); const hit = await b.p.evaluate(() => { const s = document.querySelector("[data-share]").getBoundingClientRect(), W = document.documentElement.clientWidth, out = []; if (s.left < 0 || s.right > W) out.push("off screen"); if (s.height < 34) out.push("too small");
-        for (const e of document.querySelectorAll("[data-ui] button, [data-bottle], .sun")) { if (e.closest("[data-share]")) continue; const r = e.getBoundingClientRect(), x = Math.min(r.right, s.right) - Math.max(r.left, s.left), y = Math.min(r.bottom, s.bottom) - Math.max(r.top, s.top); if (x > 3 && y > 3) out.push(e.dataset.bottle ?? e.textContent ?? e.className); } return out; }); assert(!hit.length, `${q}: overlaps ${hit.join(", ")}`); }
+    const b = await open(size); for (const q of ["realm=men", "realm=men&notes=rose", "realm=women&notes=rose,vanilla", "realm=women&notes=rose,vanilla,musk", "realm=shared&notes=sandalwood,patchouli,rose", "realm=men&notes=bergamot,oud", "realm=shared&notes=iris,leather", "realm=women&notes=amber,saffron,neroli", "realm=men&notes=tobacco,lavender"]) {
+      await b.p.goto(`${url}?${q}`); await b.p.waitForSelector("[data-share]"); await wait(2300); for (const sel of ["[data-share]", "[data-similar]"]) { const hit = await b.p.evaluate((SEL) => { const s = document.querySelector(SEL).getBoundingClientRect(), W = document.documentElement.clientWidth, out = []; if (s.left < 0 || s.right > W) out.push("off screen"); if (s.height < 34) out.push("too small");
+        for (const e of document.querySelectorAll("[data-ui] button, [data-bottle], .sun")) { if (e.closest(SEL)) continue; const r = e.getBoundingClientRect(), x = Math.min(r.right, s.right) - Math.max(r.left, s.left), y = Math.min(r.bottom, s.bottom) - Math.max(r.top, s.top); if (x > 3 && y > 3) out.push(e.dataset.bottle ?? e.textContent ?? e.className); } return out; }, sel); assert(!hit.length, `${q}: ${sel} overlaps ${hit.join(", ")}`); } }
     return [b];
   },
 };
