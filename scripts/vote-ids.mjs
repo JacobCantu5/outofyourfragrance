@@ -1,0 +1,23 @@
+// The exact version of each fragrance in the community vote data, chosen by hand to match the bottle photo.
+export const voteIds = {
+  "dior-sauvage": 48100, "chanel-bleu-de-chanel": 25967, "creed-aventus": 9828, "armani-acqua-di-gio": 410, "armani-acqua-di-gio-profumo": 29727,
+  "versace-eros": 62762, "ysl-la-nuit-de-lhomme": 5521, "ysl-y-edp": 50757, "hermes-terre-dhermes": 17, "viktor-rolf-spicebomb": 13857,
+  "viktor-rolf-spicebomb-extreme": 30499, "rabanne-1-million": 3747, "jpg-le-male": 430, "jpg-le-male-le-parfum": 61856, "dior-homme-intense": 13016,
+  "dior-fahrenheit": 228, "prada-lhomme": 39029, "prada-luna-rossa-carbon": 43402, "mugler-amen": 705, "guerlain-lhomme-ideal-edp": 37735,
+  "azzaro-wanted-by-night": 49144, "givenchy-gentleman-edp": 48476, "valentino-uomo-born-in-roma-intense": 78740, "burberry-london-men": 804, "armani-code": 412,
+  "tom-ford-noir-extreme": 29675, "tom-ford-grey-vetiver": 6697, "creed-green-irish-tweed": 474, "pdm-layton": 39314, "pdm-herod": 16939,
+  "versace-dylan-blue": 40031, "dolce-gabbana-the-one-men": 31909, "bvlgari-man-in-black": 26358, "ralph-lauren-polo": 890, "davidoff-cool-water": 507,
+  "issey-miyake-leau-dissey-homme": 721, "chanel-coco-mademoiselle": 611, "chanel-no-5": 40069, "chanel-chance-eau-tendre": 8069, "ysl-black-opium": 25324,
+  "ysl-libre": 56077, "ysl-mon-paris": 38914, "lancome-la-vie-est-belle": 14982, "carolina-herrera-good-girl": 39681, "dior-miss-dior": 68905,
+  "dior-jadore": 210, "dior-hypnotic-poison": 219, "viktor-rolf-flowerbomb": 1460, "dolce-gabbana-light-blue": 485, "dolce-gabbana-the-one-women": 698,
+  "pdm-delina": 43871, "mugler-alien": 707, "mugler-angel": 704, "gucci-flora-gorgeous-gardenia": 68578, "gucci-guilty-pour-femme": 52481,
+  "marc-jacobs-daisy": 1361, "burberry-her": 51694, "chloe-eau-de-parfum": 1733, "narciso-rodriguez-for-her": 14319, "prada-paradoxe": 75668,
+  "prada-candy": 12426, "valentino-donna-born-in-roma": 55805, "armani-si": 18453, "armani-my-way": 62036, "givenchy-linterdit": 51488,
+  "lancome-idole": 55795, "lancome-tresor": 172, "guerlain-shalimar": 53, "guerlain-mon-guerlain": 43297, "ariana-grande-cloud": 50384,
+  "versace-bright-crystal": 632, "kayali-vanilla-28": 52616, "mfk-baccarat-rouge-540": 33519, "le-labo-santal-33": 12201, "le-labo-another-13": 10131,
+  "le-labo-rose-31": 3678, "tom-ford-tobacco-vanille": 1825, "tom-ford-oud-wood": 1826, "tom-ford-black-orchid": 1018, "tom-ford-lost-cherry": 51411,
+  "tom-ford-neroli-portofino": 12192, "tom-ford-ombre-leather": 50239, "tom-ford-tuscan-leather": 1849, "byredo-gypsy-water": 3575, "byredo-bal-dafrique": 6458,
+  "byredo-mojave-ghost": 27040, "calvin-klein-ck-one": 276, "diptyque-tam-dao": 3956, "diptyque-orpheon": 65738, "margiela-jazz-club": 20541,
+  "margiela-lazy-sunday-morning": 20542, "mfk-grand-soir": 40816, "mfk-oud-satin-mood": 30352, "initio-oud-for-greatness": 53641, "nishane-hacivat": 44174,
+  "nishane-ani": 54785, "montale-arabians-tonka": 57384, "kilian-angels-share": 62615, "xerjoff-naxos": 30529, "jo-malone-velvet-rose-oud": 15286,
+};

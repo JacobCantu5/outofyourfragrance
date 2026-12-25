@@ -1,0 +1,8 @@
+node_modules
+dist
+.cache
+render
+tests
+*.log
+*.md
+.env*

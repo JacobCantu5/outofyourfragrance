@@ -1,0 +1,92 @@
+{
+  "Bergamot": {
+    "slug": "bergamot",
+    "color": "#c9d64a",
+    "image": "/images/notes/bergamot.jpg"
+  },
+  "Vanilla": {
+    "slug": "vanilla",
+    "color": "#f0d9a0",
+    "image": "/images/notes/vanilla.jpg"
+  },
+  "Oud": {
+    "slug": "oud",
+    "color": "#8a5a3c",
+    "image": "/images/notes/oud.jpg"
+  },
+  "Rose": {
+    "slug": "rose",
+    "color": "#e8607f",
+    "image": "/images/notes/rose.jpg"
+  },
+  "Amber": {
+    "slug": "amber",
+    "color": "#f09a2e",
+    "image": "/images/notes/amber.jpg"
+  },
+  "Vetiver": {
+    "slug": "vetiver",
+    "color": "#8fae5d",
+    "image": "/images/notes/vetiver.jpg"
+  },
+  "Sandalwood": {
+    "slug": "sandalwood",
+    "color": "#d2a373",
+    "image": "/images/notes/sandalwood.jpg"
+  },
+  "Jasmine": {
+    "slug": "jasmine",
+    "color": "#f6f1d8",
+    "image": "/images/notes/jasmine.jpg"
+  },
+  "Musk": {
+    "slug": "musk",
+    "color": "#d9cfe0",
+    "image": "/images/notes/musk.jpg"
+  },
+  "Cedar": {
+    "slug": "cedar",
+    "color": "#b9693f",
+    "image": "/images/notes/cedar.jpg"
+  },
+  "Tobacco": {
+    "slug": "tobacco",
+    "color": "#a9702f",
+    "image": "/images/notes/tobacco.jpg"
+  },
+  "Lavender": {
+    "slug": "lavender",
+    "color": "#a58be8",
+    "image": "/images/notes/lavender.jpg"
+  },
+  "Patchouli": {
+    "slug": "patchouli",
+    "color": "#6f9a63",
+    "image": "/images/notes/patchouli.jpg"
+  },
+  "Tonka Bean": {
+    "slug": "tonka-bean",
+    "color": "#9c5f4a",
+    "image": "/images/notes/tonka-bean.jpg"
+  },
+  "Saffron": {
+    "slug": "saffron",
+    "color": "#f2621f",
+    "image": "/images/notes/saffron.jpg"
+  },
+  "Iris": {
+    "slug": "iris",
+    "color": "#7f7be6",
+    "image": "/images/notes/iris.jpg"
+  },
+  "Leather": {
+    "slug": "leather",
+    "color": "#a4512f",
+    "image": "/images/notes/leather.jpg"
+  },
+  "Neroli": {
+    "slug": "neroli",
+    "color": "#ffd9a8",
+    "image": "/images/notes/neroli.jpg"
+  }
+}

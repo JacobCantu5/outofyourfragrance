@@ -1,0 +1,66 @@
+# outofyourfragrance
+
+Pick up to three scent notes and see which fragrances orbit them. Live at https://outofyourfragrance.vercel.app. Works on computers, tablets and phones: React, Vite, Tailwind, Framer Motion, d3-force, with Three.js for space and the hyperspace flight.
+
+## What it does
+- **Three realms:** Men's, Women's and Shared (the 28 unisex bottles, which also appear in the other two).
+- **Notes:** click to pick, right-click or double-click to exclude. Each picked note can be limited to Top, Heart or Base.
+- **Bottle rings:** a wider ring lasts longer, a brighter one projects more, a gold one means you own it.
+- **Star dial:** lock a season or a time of day. Bottles that do not fit dim. "Surprise me" finds three notes you have not tried together.
+- **Moods:** Date Night, Office Safe, Rainy Day and Summer Fresh set the notes and the dial together.
+- **Compare:** drag one bottle onto another, or use Compare on its card.
+- **Mix and Layering** (three notes for Layering): weigh the notes against each other, or see pairs of bottles that cover all three.
+- **My shelf:** Owned, Favorite and Wishlist, saved in this browser only.
+- **On a phone or small tablet:** tap for a card, pinch to zoom, hold a bottle and drag it onto another to compare. Notes, moods and results open from the bars.
+- **Map:** scroll to zoom, drag empty space to move, "Full view" to reset.
+
+## Run it
+```
+npm install
+npm run dev        # development
+npm run build      # production build in dist/
+npm run preview    # serve the build
+```
+
+## Publish
+```
+npx vercel@latest deploy --prod --yes
+```
+Uploads this folder to the Vercel project `outofyourfragrance`; `.vercelignore` keeps local files out. Every build first runs `scripts/build-pages.mjs`, which writes the plain list page (`/fragrances`) and the sitemap from the fragrance data. If the address changes, replace it in `index.html`, `public/robots.txt` and `scripts/build-pages.mjs`.
+
+## Tweak it
+The touch layout starts below 1100 px wide or 560 px high (`src/lib/stage.js`) and lives in `src/components/Phone.jsx`. `SHOWN_PHONE` sets how many bottles it shows.
+
+`src/config.js` holds the note scoring (`SCORE`), how many bottles show at first (`SHOWN`), flight timing, bottle sizes, orbit speed, zoom limits, realm colors and how well a bottle must suit a season to stay lit (`FIT`). Moods are in `src/lib/presets.js`.
+
+## Checks
+```
+npm test                       # matching, layout, mix, layering, surprise and shelf rules
+npm run check:data             # 100 fragrances, valid fields and votes, every note in all realms
+npm run check:bottles          # which bottle images are present; rewrites BOTTLE_LIST.md
+npm run check:visual           # drives the build in Chrome (build first); add "-- --fps" for frame rate
+npm run check:phone            # touch, on four phone and tablet sizes; add "-- --url=https://..." to test the live site
+```
+
+## How matches are scored and placed
+- **Note score** (0 to 1): tier weight (Top 1.0, Heart 1.4, Base 1.6, plus 0.15 per extra layer) x `1 / log2(rank + 1)` x 1.2 when the note belongs to the fragrance's voted accords. Rank is the note's place within its layer, which is ordered by votes.
+- **Close notes** (`src/lib/accords.js`) pull a bottle slightly toward a sun, 0.15 to 0.25. They never make it a match.
+- **Match quality:** 60% how many chosen notes it has, 30% average note score, 10% rating and number of votes.
+- **One note:** rings, best inside. **Three notes:** the balance of notes sets the direction, quality sets the distance.
+- **Two notes:** left to right is the balance, top to bottom is quality. Partial matches fan out behind their own sun.
+- The map shows the best 38. "Show more" adds up to 40 at a time, 118 at most.
+
+When adding fragrances, list notes in each layer from most to least noticeable, and give `performance.json` an `accords` list. Without one, close notes stand in for it.
+
+## Votes and layering
+`src/data/performance.json` holds community votes for rating, lasting power, projection, seasons, day or night, and main accords. `node scripts/fetch-votes.mjs` rebuilds it, and also corrects note lists in `fragrances.json`. The exact version of each fragrance is chosen in `scripts/vote-ids.mjs`.
+
+Layering pairs are ranked by note coverage, shared base notes and season. They are not a chemistry prediction: scoring by scent molecules was tested against published human ratings, reached a correlation of only about 0.4, and was left out.
+
+## Images
+- **Bottles:** `public/images/bottles/<id>.png`, transparent. Replace a file to replace a bottle. Sources are in `src/data/bottle-sources.json`.
+- **Notes:** `npm run fetch:notes` downloads any missing photo; `-- --force` renews all.
+- **Rebuilding the bottle bank:** `node scripts/fetch-feeds.mjs`, `npm run fetch:bottles`, `node scripts/match-extra.mjs`, `node scripts/cutout.mjs`. The picks in `scripts/bottle-picks.mjs` refer to the feeds as they were on 24 December 2026, so check the results by eye if you refresh the feeds.
+- **Hangar, shelf room, launch frames and Chanel bottles** are Blender renders. Scenes are in `render/`; `scripts/build-media.mjs` and `scripts/import-renders.mjs` convert the output.
+
+Most bottle photos are shop product shots and belong to the shops or brands. The votes were collected from Fragrantica by a third party. The site was published with them as they are, by choice; the About box and list page say who they belong to. If an owner asks for a photo to come down, replace the file and publish again. Prices are estimates.
