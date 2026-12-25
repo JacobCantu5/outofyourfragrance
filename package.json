@@ -8,6 +8,7 @@
     "build": "node scripts/build-pages.mjs && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "lint": "eslint .",
     "fetch:notes": "node scripts/fetch-assets.mjs",
     "fetch:bottles": "node scripts/fetch-bottles.mjs",
     "check:data": "node scripts/validate-data.mjs",
@@ -24,8 +25,12 @@
     "three": "0.188.0"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@tailwindcss/vite": "4.3.5",
     "@vitejs/plugin-react": "6.4.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.1",
     "playwright-core": "1.66.1",
     "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
