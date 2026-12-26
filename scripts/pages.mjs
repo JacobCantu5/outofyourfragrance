@@ -1,5 +1,6 @@
 // One plain page per fragrance (/fragrances/<id>) and per note (/notes/<slug>), written from the data. No scripts, so they open fast and work everywhere.
 import fs from "node:fs";
+import { AUTHOR } from "../src/lib/author.js";
 import { lastingWord, projectionWord, SEASONS } from "../src/lib/fit.js";
 import { noteScores } from "../src/lib/matching.js";
 import { noteWeights, plain, sharesText, similarTo } from "../src/lib/similar.js";
@@ -11,6 +12,7 @@ const LAYERS = ["top", "heart", "base"], WHO = { male: "men's", female: "women's
 const TINT = { spring: "#9be8a4", summer: "#ffd55e", autumn: "#ff9a58", winter: "#a5d4ff" };
 
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+export const builtBy = `Built by ${AUTHOR.url ? `<a href="${esc(AUTHOR.url)}" rel="me">${esc(AUTHOR.name)}</a>` : esc(AUTHOR.name)}.`;
 export const noteSlug = (n) => core[n]?.slug ?? n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const listed = (f) => [...new Set(LAYERS.flatMap((l) => f.notes[l]))], sentence = (w) => (w.length < 2 ? w.join("") : `${w.slice(0, -1).join(", ")} and ${w.at(-1)}`), cap = (s) => s[0].toUpperCase() + s.slice(1), many = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const known = [...all].sort((a, b) => perf[b.id].votes - perf[a.id].votes); // best known first
@@ -53,7 +55,7 @@ const page = ({ path, title, about, tint: t, crumb, parent, body }) => `<!doctyp
 <style>${CSS}</style></head><body style="--tint:${t}"><main>
 <nav aria-label="Breadcrumb"><ol><li><a href="/">outofyourfragrance</a></li><li><a href="/fragrances${parent}">All fragrances</a></li><li aria-current="page">${esc(crumb)}</li></ol></nav>
 ${body}
-<footer>This is an independent project. It sells nothing and is not connected to any brand or shop shown here. Brand names and product photos belong to their owners. Notes and votes come from the Fragrantica community, by way of a public dataset. Questions, or a photo you own that should come down? Email <a href="mailto:jacobcantu06@gmail.com">jacobcantu06@gmail.com</a>.</footer>
+<footer>${builtBy} This is an independent project. It sells nothing and is not connected to any brand or shop shown here. Brand names and product photos belong to their owners. Notes and votes come from the Fragrantica community, by way of a public dataset. Questions, or a photo you own that should come down? Email <a href="mailto:jacobcantu06@gmail.com">jacobcantu06@gmail.com</a>.</footer>
 </main></body></html>
 `;
 

@@ -40,6 +40,8 @@ The touch layout starts below 1100 px wide or 560 px high (`src/lib/stage.js`) a
 
 `src/config.js` holds the note scoring (`SCORE`), how many bottles show at first (`SHOWN`), flight timing, bottle sizes, orbit speed, zoom limits, realm colors and how well a bottle must suit a season to stay lit (`FIT`). Moods are in `src/lib/presets.js`.
 
+Your name and its link are in `src/lib/author.js`. Fill in `url` and the name becomes a link everywhere.
+
 ## Checks
 ```
 npm test                       # matching, layout, mix, layering, surprise and shelf rules

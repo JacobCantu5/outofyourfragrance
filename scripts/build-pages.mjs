@@ -1,6 +1,6 @@
 // Writes the plain list page, a page per fragrance and per note, and the sitemap from the fragrance data. Runs before every build.
 import fs from "node:fs";
-import { noteSlug, pages } from "./pages.mjs";
+import { builtBy, noteSlug, pages } from "./pages.mjs";
 const SITE = "https://outofyourfragrance.vercel.app";
 const all = JSON.parse(fs.readFileSync("src/data/fragrances.json")), notes = Object.keys(JSON.parse(fs.readFileSync("src/data/notes.json")));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), WHO = { male: "Men's", female: "Women's", unisex: "Unisex" };
@@ -32,7 +32,7 @@ footer { margin-top: 56px; color: #a9b1d2; font-size: 14px; max-width: 66ch; }
 <dl class="notes">${notes.map((n) => { const x = list.filter((f) => has(f, n)); return `<div><dt id="note-${slug(n)}"><a class="quiet" href="/notes/${noteSlug(n)}">${n}</a>, in ${x.length}</dt><dd>${x.slice(0, 8).map((f) => `<a href="#${f.id}">${esc(f.name)}</a>`).join(", ")}${x.length > 8 ? ` and ${x.length - 8} more` : ""}</dd></div>`; }).join("")}</dl>
 <h2>All 100, by brand</h2>
 <ul>${list.map(card).join("\n")}</ul>
-<footer>This is an independent project. It sells nothing and is not connected to any brand or shop shown here. Brand names and product photos belong to their owners. Note lists come from the Fragrantica community, by way of a public dataset. Questions, or a photo you own that should come down? Email <a href="mailto:jacobcantu06@gmail.com">jacobcantu06@gmail.com</a>.</footer>
+<footer>${builtBy} This is an independent project. It sells nothing and is not connected to any brand or shop shown here. Brand names and product photos belong to their owners. Note lists come from the Fragrantica community, by way of a public dataset. Questions, or a photo you own that should come down? Email <a href="mailto:jacobcantu06@gmail.com">jacobcantu06@gmail.com</a>.</footer>
 </main></body></html>
 `;
 fs.writeFileSync("public/fragrances.html", html);
