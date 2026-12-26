@@ -3,7 +3,7 @@ import hooks from "eslint-plugin-react-hooks";
 import globals from "globals";
 
 export default [
-  { ignores: ["dist", "node_modules", ".cache", ".vercel", "render"] },
+  { ignores: ["dist", "analysis", "node_modules", ".cache", ".vercel", "render"] },
   js.configs.recommended,
   {
     files: ["**/*.{js,jsx,mjs}"],

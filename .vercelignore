@@ -6,3 +6,4 @@ tests
 *.log
 *.md
 .env*
+analysis

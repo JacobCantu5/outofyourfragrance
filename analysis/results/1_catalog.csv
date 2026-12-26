@@ -1,0 +1,101 @@
+app_id,brand,name,votes,rating,votes_pct,rating_pct,longevity_pct,value_pct
+dolce-gabbana-light-blue,Dolce&Gabbana,Light Blue,36883,3.86,100.0,32.3,21.2,38.1
+mugler-alien,Mugler,Alien,36095,3.99,100.0,50.8,95.3,37.2
+lancome-la-vie-est-belle,Lancôme,La Vie Est Belle,35714,3.65,100.0,9.8,93.1,31.0
+mugler-angel,Mugler,Angel,35335,3.54,100.0,5.0,98.5,34.8
+ysl-black-opium,Yves Saint Laurent,Black Opium,34996,3.94,100.0,43.7,59.3,31.6
+chanel-coco-mademoiselle,Chanel,Coco Mademoiselle,33428,4.1,100.0,69.1,90.8,17.0
+tom-ford-black-orchid,Tom Ford,Black Orchid,32626,3.88,100.0,35.0,96.8,19.8
+tom-ford-tobacco-vanille,Tom Ford,Tobacco Vanille,31666,4.17,100.0,77.9,96.0,4.4
+dior-hypnotic-poison,Dior,Hypnotic Poison,30582,4.08,100.0,66.2,85.6,27.8
+dior-jadore,Dior,J'adore,29804,3.79,100.0,23.4,65.6,19.2
+mfk-baccarat-rouge-540,Maison Francis Kurkdjian,Baccarat Rouge 540,29764,3.75,100.0,18.2,94.1,2.6
+hermes-terre-dhermes,Hermès,Terre d'Hermès,29017,4.28,99.9,88.9,68.4,44.7
+ysl-y-edp,Yves Saint Laurent,Y Eau de Parfum,28789,4.41,99.9,96.5,81.3,42.0
+jpg-le-male-le-parfum,Jean Paul Gaultier,Le Male Le Parfum,28689,4.59,99.9,99.5,86.5,50.7
+creed-aventus,Creed,Aventus,28444,4.32,99.9,91.6,62.8,0.5
+carolina-herrera-good-girl,Carolina Herrera,Good Girl,25832,3.95,99.9,45.1,70.9,32.5
+versace-dylan-blue,Versace,Versace Pour Homme Dylan Blue,25758,4.19,99.9,80.5,61.1,70.7
+armani-acqua-di-gio,Giorgio Armani,Acqua di Gio,25724,4.13,99.9,72.1,26.7,41.6
+jpg-le-male,Jean Paul Gaultier,Le Male,25575,4.0,99.9,52.2,75.4,54.7
+ysl-la-nuit-de-lhomme,Yves Saint Laurent,La Nuit de l'Homme,24999,4.45,99.9,97.5,33.7,41.6
+dior-homme-intense,Dior,Dior Homme Intense 2011,24842,4.49,99.9,98.4,90.1,37.0
+versace-bright-crystal,Versace,Bright Crystal,24512,3.74,99.9,17.5,25.4,43.0
+rabanne-1-million,Rabanne,1 Million,24418,3.73,99.9,16.6,84.9,45.2
+chloe-eau-de-parfum,Chloé,Chloé Eau de Parfum,24038,3.96,99.9,46.1,68.8,38.2
+kilian-angels-share,By Kilian,Angels' Share,23723,4.35,99.9,93.8,88.1,8.0
+calvin-klein-ck-one,Calvin Klein,CK One,23162,3.82,99.9,26.3,10.1,75.2
+dior-fahrenheit,Dior,Fahrenheit,23061,3.98,99.9,50.2,82.0,35.0
+chanel-bleu-de-chanel,Chanel,Bleu de Chanel Eau de Parfum,23037,4.42,99.9,96.7,63.9,20.1
+ysl-libre,Yves Saint Laurent,Libre,22548,3.92,99.9,40.5,72.8,29.6
+margiela-jazz-club,Maison Martin Margiela,Jazz Club,21710,4.19,99.8,80.9,53.2,38.1
+viktor-rolf-flowerbomb,Viktor&Rolf,Flowerbomb,21177,3.92,99.8,40.7,65.3,27.4
+xerjoff-naxos,Xerjoff,XJ 1861 Naxos,20946,4.49,99.8,98.5,94.7,18.9
+davidoff-cool-water,Davidoff,Cool Water,20658,3.89,99.8,35.9,24.2,91.0
+issey-miyake-leau-dissey-homme,Issey Miyake,L'Eau d'Issey Pour Homme,20294,4.17,99.8,78.4,54.4,69.5
+chanel-chance-eau-tendre,Chanel,Chance Eau Tendre,20154,4.12,99.8,72.0,38.5,14.2
+armani-si,Giorgio Armani,Si,19957,3.84,99.8,28.5,70.8,34.0
+pdm-layton,Parfums de Marly,Layton,19086,4.44,99.8,97.4,87.5,10.1
+byredo-bal-dafrique,Byredo,Bal d'Afrique,18810,4.14,99.8,74.2,25.1,5.9
+tom-ford-ombre-leather,Tom Ford,Ombré Leather (2018),18678,4.32,99.8,91.8,91.1,19.7
+guerlain-shalimar,Guerlain,Shalimar Eau de Parfum,18656,3.97,99.8,48.5,89.2,45.1
+tom-ford-lost-cherry,Tom Ford,Lost Cherry,18271,4.05,99.8,61.4,44.9,0.9
+ariana-grande-cloud,Ariana Grande,Cloud,17705,3.95,99.8,45.4,38.6,72.0
+tom-ford-oud-wood,Tom Ford,Oud Wood,17665,4.28,99.8,89.4,51.2,3.1
+viktor-rolf-spicebomb-extreme,Viktor&Rolf,Spicebomb Extreme,17375,4.49,99.7,98.4,89.4,48.7
+dolce-gabbana-the-one-women,Dolce&Gabbana,The One,17338,3.85,99.7,30.0,68.5,36.5
+prada-lhomme,Prada,Prada L'Homme,16858,4.46,99.7,97.7,63.1,51.3
+prada-candy,Prada,Prada Candy,16763,3.76,99.7,19.0,26.8,24.3
+armani-acqua-di-gio-profumo,Giorgio Armani,Acqua di Giò Profumo,16550,4.43,99.7,96.9,78.0,36.2
+dolce-gabbana-the-one-men,Dolce&Gabbana,The One for Men Eau de Parfum,16538,4.49,99.7,98.4,29.3,50.3
+guerlain-mon-guerlain,Guerlain,Mon Guerlain,16489,4.08,99.7,65.5,58.7,36.2
+burberry-her,Burberry,Burberry Her,16233,3.89,99.7,36.2,49.7,36.1
+mfk-grand-soir,Maison Francis Kurkdjian,Grand Soir,14941,4.3,99.6,90.7,95.1,13.3
+dior-sauvage,Dior,Sauvage Eau de Parfum,14906,4.21,99.6,82.6,86.1,26.5
+givenchy-linterdit,Givenchy,L'Interdit Eau de Parfum,14816,3.97,99.6,48.4,81.7,35.1
+pdm-delina,Parfums de Marly,Delina,14192,3.95,99.6,45.3,84.9,2.6
+marc-jacobs-daisy,Marc Jacobs,Daisy,14162,3.81,99.6,25.5,15.1,37.0
+viktor-rolf-spicebomb,Viktor&Rolf,Spicebomb,14120,4.31,99.6,91.1,74.7,49.4
+armani-my-way,Giorgio Armani,My Way,13807,3.77,99.6,21.1,58.9,28.0
+narciso-rodriguez-for-her,Narciso Rodriguez,Narciso Rodriguez for Her Eau de Parfum,13761,3.95,99.6,44.3,60.3,36.5
+lancome-idole,Lancôme,Idôle,13685,3.88,99.5,34.7,55.9,25.0
+le-labo-santal-33,Le Labo,Santal 33,13639,3.75,99.5,17.9,85.1,5.4
+tom-ford-noir-extreme,Tom Ford,Noir Extreme,13467,4.42,99.5,96.6,72.7,20.0
+lancome-tresor,Lancôme,Trésor,13262,3.65,99.5,10.2,80.3,38.0
+creed-green-irish-tweed,Creed,Green Irish Tweed,12393,4.29,99.4,89.9,67.5,2.9
+chanel-no-5,Chanel,Chanel No 5 Eau de Parfum,12354,3.57,99.4,6.3,79.6,15.8
+burberry-london-men,Burberry,London for Men,12275,4.24,99.4,85.9,31.6,79.2
+nishane-hacivat,Nishane,Hacivat,12025,4.31,99.4,91.0,97.7,17.8
+kayali-vanilla-28,Kayali Fragrances,Vanilla | 28,11953,4.15,99.4,75.9,41.5,30.0
+valentino-uomo-born-in-roma-intense,Valentino,Valentino Uomo Born In Roma Intense,11882,4.5,99.4,98.6,75.9,44.8
+armani-code,Giorgio Armani,Armani Code,11769,4.17,99.4,78.6,48.0,37.6
+byredo-gypsy-water,Byredo,Gypsy Water,11451,3.98,99.3,49.5,8.7,3.7
+valentino-donna-born-in-roma,Valentino,Valentino Donna Born In Roma,11237,4.15,99.3,75.5,60.9,33.2
+nishane-ani,Nishane,Ani,11043,4.25,99.3,86.6,94.1,18.6
+prada-paradoxe,Prada,Prada Paradoxe,10984,3.93,99.3,41.9,65.3,23.8
+mugler-amen,Mugler,A*Men,10954,4.02,99.3,56.1,98.5,54.3
+pdm-herod,Parfums de Marly,Herod,10894,4.42,99.3,96.7,75.3,10.2
+bvlgari-man-in-black,Bvlgari,Bvlgari Man In Black,10646,4.32,99.2,92.2,64.3,38.8
+tom-ford-tuscan-leather,Tom Ford,Tuscan Leather,10612,4.25,99.2,86.8,94.4,6.1
+byredo-mojave-ghost,Byredo,Mojave Ghost,10577,3.96,99.2,47.4,26.7,5.1
+ysl-mon-paris,Yves Saint Laurent,Mon Paris,10545,3.81,99.2,24.7,55.1,32.3
+guerlain-lhomme-ideal-edp,Guerlain,L’Homme Idéal Eau de Parfum,10363,4.45,99.2,97.4,73.2,53.6
+mfk-oud-satin-mood,Maison Francis Kurkdjian,Oud Satin Mood,10318,4.2,99.2,81.6,98.7,9.3
+margiela-lazy-sunday-morning,Maison Martin Margiela,Lazy Sunday Morning,10023,3.82,99.2,26.6,19.5,23.4
+tom-ford-neroli-portofino,Tom Ford,Neroli Portofino,9787,3.96,99.1,47.3,19.3,0.6
+le-labo-another-13,Le Labo,Another 13,9366,4.02,99.1,55.6,67.7,5.0
+montale-arabians-tonka,Montale,Arabians Tonka,8899,4.21,99.0,83.0,99.8,55.9
+versace-eros,Versace,Eros Eau de Parfum,8838,4.31,99.0,91.2,79.8,55.8
+tom-ford-grey-vetiver,Tom Ford,Grey Vetiver,8707,4.26,99.0,87.4,65.2,19.0
+initio-oud-for-greatness,Initio Parfums Prives,Oud for Greatness,8402,4.24,98.9,85.2,99.1,6.5
+prada-luna-rossa-carbon,Prada,Luna Rossa Carbon Eau de Toilette,8322,4.3,98.9,90.5,59.1,51.6
+azzaro-wanted-by-night,Azzaro,Wanted by Night,7757,4.27,98.8,88.1,79.2,66.1
+gucci-flora-gorgeous-gardenia,Gucci,Flora Gorgeous Gardenia,7697,3.94,98.8,43.4,11.5,16.9
+dior-miss-dior,Dior,Miss Dior Eau de Parfum (2021),7343,3.89,98.7,35.3,55.9,14.3
+ralph-lauren-polo,Ralph Lauren,Polo,7150,3.8,98.6,23.7,89.2,50.9
+diptyque-orpheon,Diptyque,Orphéon Eau de Parfum,6527,4.3,98.4,90.8,63.3,24.0
+givenchy-gentleman-edp,Givenchy,Gentleman Eau de Parfum,6485,4.28,98.4,89.2,86.8,50.2
+diptyque-tam-dao,Diptyque,Tam Dao Eau de Toilette,4888,4.03,97.5,58.0,20.5,18.9
+le-labo-rose-31,Le Labo,Rose 31,4210,4.07,96.9,64.1,58.1,5.0
+jo-malone-velvet-rose-oud,Jo Malone London,Velvet Rose & Oud,3579,4.21,96.2,83.1,60.4,14.4
+gucci-guilty-pour-femme,Gucci,Gucci Guilty Eau de Parfum,2928,3.95,95.1,45.4,51.4,34.7

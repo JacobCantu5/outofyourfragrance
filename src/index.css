@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../analysis";
 @custom-variant short (@media (max-height: 559.9px) and (orientation: landscape));
 
 @theme {

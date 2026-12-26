@@ -1,0 +1,10 @@
+-- 3. How has taste changed?
+-- For each decade from the 1970s to the 2020s, find the three notes that the most perfumes list.
+--
+-- Columns: decade (1970, 1980 ...), place (1 to 3), note, share_pct (percent of that decade's perfumes, 1 decimal)
+-- Order:   decade, then place
+-- Tables:  perfume, perfume_note
+-- You need: two CTEs, COUNT(DISTINCT ...), a JOIN, and RANK() OVER (PARTITION BY ... ORDER BY ...)
+-- Hint: year / 10 * 10 turns 1987 into 1980. Leave out perfumes with no year; count all the rest, even those listing no notes.
+--
+-- Write your query below this line.

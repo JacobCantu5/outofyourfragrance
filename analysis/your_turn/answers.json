@@ -1,0 +1,33 @@
+{
+  "1_brands.sql": {
+    "columns": [
+      "brand",
+      "perfumes",
+      "avg_rating"
+    ],
+    "rows": 10,
+    "fingerprint": "946d48c12fab719a",
+    "any_order": "b4d8d759ffc078c2"
+  },
+  "2_oud.sql": {
+    "columns": [
+      "has_oud",
+      "perfumes",
+      "avg_longevity"
+    ],
+    "rows": 2,
+    "fingerprint": "7d62f8a7db061d78",
+    "any_order": "7956aa391b6eab2b"
+  },
+  "3_decades.sql": {
+    "columns": [
+      "decade",
+      "place",
+      "note",
+      "share_pct"
+    ],
+    "rows": 18,
+    "fingerprint": "b437f88c79f1700b",
+    "any_order": "b437f88c79f1700b"
+  }
+}

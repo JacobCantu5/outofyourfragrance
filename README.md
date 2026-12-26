@@ -66,6 +66,9 @@ When adding fragrances, list notes in each layer from most to least noticeable, 
 ### Similar perfumes
 `src/lib/similar.js` is separate from the note matching above. It adds up the notes two perfumes share. Rare notes count more, and a note in a different layer (top, heart or base) counts 0.6. The total is then divided by the size of both note lists, so long lists get no advantage. It compares listed notes only, so a high place means "similar notes", not "smells the same". Search is in `src/lib/search.js`, placement in `src/lib/similarLayout.js`.
 
+## Data analysis
+[analysis/](analysis/README.md) uses SQL and Python to study the full vote dataset (57,000 perfumes) and to test the similarity ranking. It is separate from the site and is not uploaded with it.
+
 ## Votes and layering
 `src/data/performance.json` holds community votes for rating, lasting power, projection, seasons, day or night, and main accords. `node scripts/fetch-votes.mjs` rebuilds it, and also corrects note lists in `fragrances.json`. The exact version of each fragrance is chosen in `scripts/vote-ids.mjs`.
 

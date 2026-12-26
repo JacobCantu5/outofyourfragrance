@@ -1,0 +1,10 @@
+-- 2. Do perfumes with oud last longer?
+-- Among perfumes with at least 100 votes, compare those that list Oud with those that don't.
+--
+-- Columns: has_oud (1 or 0), perfumes, avg_longevity (rounded to 2 decimals)
+-- Order:   has_oud, 1 first
+-- Tables:  perfume, perfume_note
+-- You need: a CTE or subquery, EXISTS or LEFT JOIN, GROUP BY
+-- Watch out: a perfume can list Oud in two layers. Joining straight to perfume_note would count it twice.
+--
+-- Write your query below this line.

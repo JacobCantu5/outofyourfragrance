@@ -1,0 +1,9 @@
+-- 1. Which brands have the most well-known perfumes?
+-- Count each brand's perfumes with at least 1,000 votes and show the ten brands with the most.
+--
+-- Columns: brand, perfumes, avg_rating (rounded to 2 decimals)
+-- Order:   most perfumes first, then brand A to Z
+-- Table:   perfume
+-- You need: WHERE, GROUP BY, COUNT, AVG, ROUND, ORDER BY, LIMIT
+--
+-- Write your query below this line.

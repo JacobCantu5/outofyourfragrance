@@ -1,0 +1,36 @@
+{
+  "catalog": {
+    "matched": 100,
+    "median": {
+      "votes_pct": 99.7,
+      "rating_pct": 67.65,
+      "longevity_pct": 68.05000000000001,
+      "value_pct": 31.95
+    },
+    "lowest_votes_pct": 95.1
+  },
+  "ratings": {
+    "perfumes": 26253,
+    "brands": 1834,
+    "rating_sd": 0.2659707936781906,
+    "clear_notes": 18,
+    "perfumes_500_votes": 8201,
+    "same_direction_500_votes": 18,
+    "correlation_500_votes": 0.9300056252805423
+  },
+  "similarity": {
+    "candidates": 56943,
+    "pairs": 4473,
+    "tuning_pairs": 2198,
+    "test_pairs": 2275,
+    "test_answers": 1168,
+    "accord_share": 0.6,
+    "tuning_hit_10": {
+      "0.2": 0.17652411282984531,
+      "0.4": 0.19153776160145586,
+      "0.6": 0.19290263876251137,
+      "0.8": 0.18152866242038215
+    },
+    "chance_hit_10": 0.00017561421070193
+  }
+}
