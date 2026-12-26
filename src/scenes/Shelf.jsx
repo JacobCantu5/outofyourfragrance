@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { lazy, Suspense, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import fragrances from "../data/fragrances.json";
 import { SHELVES } from "../lib/shelf.js";
 import { useDiscovery } from "../state/discovery.jsx";
@@ -7,6 +7,7 @@ import { ShelfButtons } from "../components/HoverCard.jsx";
 import Icon from "../components/Icon.jsx";
 import { useViewport } from "../hooks/useViewport.js";
 
+const loadExtras = () => import("../components/ShelfExtras.jsx"), ShelfExtras = lazy(loadExtras); // loads when its button is about to be pressed
 const byId = Object.fromEntries(fragrances.map((f) => [f.id, f]));
 const SLOTS = 8, X0 = 0.2287, X1 = 0.7713, LABEL = 0.075; // a narrow column on the left names each shelf
 const ROWS = [[0.3509, 0.2179], [0.5359, 0.4029], [0.721, 0.588]]; // surface and head room of each shelf, printed by render/shelf.py
@@ -15,7 +16,9 @@ const HINT = { owned: "Mark a bottle as Owned on its card and it will stand here
 export default function Shelf({ onBack, backLabel }) {
   const { shelf } = useDiscovery(), [page, setPage] = useState({ owned: 0, favorite: 0, wish: 0 }), [open, setOpen] = useState(null); // { id, kind }
   const { width, height } = useViewport(), narrow = width / height < 1.3 || height < 560;
+  const [extras, setExtras] = useState(false), flows = narrow && height < 660; // on a small screen the button follows the shelves instead of covering them
   const f = open && shelf[open.kind].includes(open.id) ? byId[open.id] : null;
+  const more = <button type="button" data-extras-button onPointerEnter={loadExtras} onFocus={loadExtras} onClick={(e) => { e.stopPropagation(); setOpen(null); setExtras(true); }} className={`chip pointer-coarse:!h-11 ${flows ? "justify-self-center" : "absolute bottom-4 left-1/2 -translate-x-1/2"}`}><Icon name="star" size={16} />Today's pick and scent profile</button>;
   return (
     <motion.main data-realm="shared" data-shelf className="absolute inset-0 overflow-hidden bg-[#0a0814] text-[var(--ink)]" onClick={() => setOpen(null)} initial={{ opacity: 0, scale: 1.12 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6, ease: [0.2, 0.7, 0.3, 1] }}>
       <h1 className="sr-only">My shelf</h1>
@@ -51,8 +54,10 @@ export default function Shelf({ onBack, backLabel }) {
               </div>
             </section>
           ))}
+          {flows && more}
         </div>
       )}
+      {!flows && !f && more}
       <button type="button" onClick={onBack} className="chip absolute left-4 top-3 pointer-coarse:!h-11"><Icon name="back" size={16} />{backLabel}</button>
       {f && (
         <motion.div key={open.id} role="dialog" aria-label={f.name} onClick={(e) => e.stopPropagation()} className="panel absolute bottom-6 left-1/2 w-[min(340px,92vw)] p-4 text-center" style={{ x: "-50%" }} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
@@ -60,6 +65,7 @@ export default function Shelf({ onBack, backLabel }) {
           <ShelfButtons id={f.id} />
         </motion.div>
       )}
+      <Suspense fallback={null}><AnimatePresence>{extras && <ShelfExtras key="extras" onClose={() => setExtras(false)} />}</AnimatePresence></Suspense>
     </motion.main>
   );
 }

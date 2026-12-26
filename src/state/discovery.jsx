@@ -48,6 +48,6 @@ export function DiscoveryProvider({ link, atHangar, children }) {
   const toggleOnShelf = useCallback((kind, id) => setShelf((s) => toggleShelf(s, kind, id)), []);
   const forgetExplored = useCallback(() => setExplored([]), []);
 
-  const value = useMemo(() => ({ ...query, sky, setSky, filter, setFilter, clearFilter: () => setFilter(NO_FILTER), layering, setLayering, shelf, explored, toggle, exclude, setLayer, load, clear, setMix, toggleOnShelf, forgetExplored }), [query, sky, filter, layering, shelf, explored, toggle, exclude, setLayer, load, clear, setMix, toggleOnShelf, forgetExplored]);
+  const value = useMemo(() => ({ ...query, sky, setSky, filter, setFilter, clearFilter: () => setFilter(NO_FILTER), layering, setLayering, shelf, explored, toggle, exclude, setLayer, load, clear, setMix, toggleOnShelf, setShelf, forgetExplored }), [query, sky, filter, layering, shelf, explored, toggle, exclude, setLayer, load, clear, setMix, toggleOnShelf, forgetExplored]);
   return <Context value={value}>{children}</Context>;
 }

@@ -75,7 +75,7 @@ const scenarios = {
   "shelf, realms and turning the phone": async (h) => {
     const { p, view } = h; await h.enter(); await h.pick("Amber"); const [b] = await h.free(); await p.touchscreen.tap(b.x, b.y); await p.locator("[data-card]").getByRole("button", { name: "Favorite" }).tap(); await h.tap("Close card");
     await p.getByRole("button", { name: /^My shelf/ }).tap(); await p.locator(`[data-shelf-bottle="${b.id}"]`).waitFor(); await wait(900); await h.fits("shelf"); await h.shot("shelf"); await p.locator(`[data-shelf-bottle="${b.id}"]`).tap(); await wait(500); await h.shot("shelf-open"); await p.locator(`[data-shelf-bottle="${b.id}"]`).count();
-    await p.locator("button.chip").first().tap(); await wait(1500);
+    await p.getByRole("button", { name: /^(Back|Return) to/ }).tap(); await wait(1500);
     if (await p.locator("[data-pad=men]").count()) { await p.locator("[data-pad=men]").tap(); await p.getByRole("button", { name: "Skip" }).tap(); await p.waitForSelector("[data-flight]", { state: "detached" }); }
     await p.locator("[data-ui] [role=group][aria-label=Realm]").getByRole("button", { name: "Women's" }).tap(); await p.waitForSelector("main[data-realm=women]"); await p.waitForSelector("[data-flight]", { state: "detached" }); await wait(1500);
     await p.setViewportSize({ width: view.height, height: view.width }); await wait(3000); await h.fits("after turning"); await h.shot("turned");
