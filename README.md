@@ -11,6 +11,7 @@ Pick up to three scent notes and see which fragrances orbit them. Live at https:
 - **Compare:** drag one bottle onto another, or use Compare on its card.
 - **Mix and Layering** (three notes for Layering): weigh the notes against each other, or see pairs of bottles that cover all three.
 - **Try an example:** a button on the empty map that lights a two-note pairing. The pairs are in `src/lib/example.js`.
+- **Help when nothing fits:** an empty map offers up to three buttons: another realm that has matches for the same choices or, when none does, one choice to loosen. `src/lib/wayOut.js` tries each step against the data first, so a button never leads to another empty map.
 - **Shelf extras:** a button below the three shelves opens a pick for today from the Owned bottles (`src/lib/wear.js`, by season, time of day and community votes), a scent profile that counts what the bottles have in common (`src/lib/profile.js`), and export and import (`src/lib/shelfFile.js`). Importing only adds; it never removes or moves a bottle.
 - **Start from a perfume:** a separate mode, opened from the hangar, the star map or "Find similar" on a fragrance card. Search by name or brand (accents, typos and part of a name are fine) and the perfume sits in the middle with similar ones around it, closest first. Scene: `src/scenes/Similar.jsx`, loaded only when opened.
 - **Where to buy:** off for now. Add `"buyUrl": "https://..."` to a fragrance in `src/data/fragrances.json` and its card shows the link. `npm run check:data` rejects anything that is not a full https address.

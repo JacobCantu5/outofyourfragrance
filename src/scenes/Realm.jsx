@@ -34,6 +34,7 @@ import LayeringPanel from "../components/LayeringPanel.jsx";
 import CompareView from "../components/CompareView.jsx";
 import Icon from "../components/Icon.jsx";
 import TryExample from "../components/TryExample.jsx";
+import WayOut, { emptySpot } from "../components/WayOut.jsx";
 import { MixSheet, NotesSheet, PhoneBar, PhoneTop, SkySheet } from "../components/Phone.jsx";
 
 const CLOSE_DELAY = 140, LOCK_MS = 1150, NONE = [];
@@ -200,9 +201,10 @@ export default function Realm({ realm, link, onSwitch, onHangar, onShelf: openSh
         </motion.div>
       )}
       {selected.length > 0 && !matches.length && (
-        <div data-ui className="absolute z-20 grid -translate-x-1/2 -translate-y-1/2 justify-items-center gap-2 text-center" style={{ left: (stage.x0 + stage.x1) / 2, top: stage.y0 + (stage.y1 - stage.y0) * 0.24 }}>
+        <div data-ui data-nothing className="absolute z-20 grid w-max justify-items-center gap-2 text-center" style={emptySpot(layout, stage)}>
           <p className="m-0 text-[16px]">Nothing here fits all your choices.</p>
-          {filterOn(filter) ? <button type="button" className="chip" onClick={d.clearFilter}>Reset filters</button> : <p className="m-0 text-[14px] text-[var(--muted)]">Try "Any" for where a note sits, or allow an excluded note.</p>}
+          {filterOn(filter) ? <button type="button" className="chip" onClick={d.clearFilter}>Reset filters</button> : <p className="m-0 text-[14px] text-[var(--muted)] [text-wrap:balance] short:hidden">Try "Any" for where a note sits, or allow an excluded note.</p>}
+          <WayOut pool={pool} realm={realm} onSwitch={onSwitch} />
         </div>
       )}
       <AnimatePresence>
