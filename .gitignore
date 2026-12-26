@@ -1,5 +1,8 @@
 node_modules
 dist
+# written by scripts/build-pages.mjs on every build
+public/fragrances/
+public/notes/
 .cache
 *.log
 

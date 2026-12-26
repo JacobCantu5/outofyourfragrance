@@ -25,7 +25,7 @@ export function similarTo(id, fragrances, weights = noteWeights(fragrances)) {
 }
 
 const NAMES = new Set(["Iso E Super", "Sichuan Pepper", "Peru Balsam", "Tolu Balsam"]); // keep their capitals in a sentence
-const plain = (n) => (NAMES.has(n) ? n : n.toLowerCase());
+export const plain = (n) => (NAMES.has(n) ? n : n.toLowerCase());
 /** "Shares oud, vanilla and amber", or "Shares oud, vanilla, amber and 2 more". */
 export function sharesText(shared, most = 3) {
   const words = shared.slice(0, most).map((s) => plain(s.note)), rest = shared.length - words.length;
