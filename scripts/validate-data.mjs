@@ -1,5 +1,6 @@
 // Checks the data bank: count, ids, required fields, community votes, and note coverage in all three realms.
 import fs from "node:fs";
+import { buyLink } from "../src/lib/buy.js";
 const read = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url)));
 const frags = read("../src/data/fragrances.json");
 const notes = read("../src/data/notes.json");
@@ -15,6 +16,7 @@ for (const f of frags) {
   if (!["male", "female", "unisex"].includes(f.gender)) errors.push(`${f.id}: bad gender`);
   if (f.imageUrl !== `/images/bottles/${f.id}.png`) errors.push(`${f.id}: bad imageUrl`);
   for (const l of ["top", "heart", "base"]) if (!f.notes?.[l]?.length) errors.push(`${f.id}: empty ${l}`);
+  if (f.buyUrl !== undefined && !buyLink(f)) errors.push(`${f.id}: buyUrl must be a full https address`);
   const all = new Set(Object.values(f.notes).flat());
   const p = perf[f.id], within = (v, lo, hi) => typeof v === "number" && v >= lo && v <= hi;
   if (!p) errors.push(`${f.id}: no votes`);

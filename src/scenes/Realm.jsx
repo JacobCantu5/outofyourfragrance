@@ -41,7 +41,7 @@ const byId = Object.fromEntries(fragrances.map((f) => [f.id, f])), noteNames = O
 const tint = Object.fromEntries(fragrances.map((f) => [f.id, notes[dominantNote(f, notes)]?.color ?? "#c9d3dc"]));
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
-export default function Realm({ realm, link, onSwitch, onHangar, onShelf: openShelf, onSimilar }) {
+export default function Realm({ realm, link, onSwitch, onHangar, onShelf: openShelf, onSimilar, onFindSimilar }) {
   const d = useDiscovery(), { selected, layers, excluded, mix, sky, filter, layering, shelf } = d;
   const view = useViewport(), { compact, short } = view, caps = compact ? SHOWN_PHONE : SHOWN, stage = useMemo(() => stageFor(view), [view]);
   const root = useRef(null), world = useRef(null);
@@ -206,7 +206,7 @@ export default function Realm({ realm, link, onSwitch, onHangar, onShelf: openSh
         </div>
       )}
       <AnimatePresence>
-        {active && !pair && !drag && <HoverCard key={open.id} fragrance={active.fragrance} perf={perf[open.id]} at={open} view={view} selected={selected} notes={notes} pinned={pinned} onEnter={cancel} onLeave={handlers.onLeave} onCompare={(id) => { close(); setFrom(id); }} onClose={close} onShare={() => share(open.id)} />}
+        {active && !pair && !drag && <HoverCard key={open.id} fragrance={active.fragrance} perf={perf[open.id]} at={open} view={view} selected={selected} notes={notes} pinned={pinned} onEnter={cancel} onLeave={handlers.onLeave} onCompare={(id) => { close(); setFrom(id); }} onClose={close} onShare={() => share(open.id)} onSimilar={(id) => { close(); onFindSimilar(id); }} />}
       </AnimatePresence>
 
       {compact ? (

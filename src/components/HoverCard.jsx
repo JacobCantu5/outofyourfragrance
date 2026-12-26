@@ -1,11 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { BOTTLE, COPIED_MS } from "../config.js";
+import { buyLink } from "../lib/buy.js";
 import { useDiscovery } from "../state/discovery.jsx";
 import Icon from "./Icon.jsx";
 import Performance from "./Performance.jsx";
 
 const CARD_W = 352, REACH = 30;
+const EXTRA = "flex items-center justify-center gap-1.5 rounded-lg border border-[var(--line)] py-1.5 text-[14px] text-[var(--ink)] no-underline hover:bg-white/8 pointer-coarse:min-h-11";
 export const GENDER = { male: "Men's", female: "Women's", unisex: "Unisex" };
 export const LAYERS = [["top", "Top"], ["heart", "Heart"], ["base", "Base"]];
 const KINDS = [["owned", "bottle", "Owned", "#ffd27a"], ["favorite", "heart", "Favorite", "#ff8fa8"], ["wish", "star", "Wishlist", "#a5c8ff"]];
@@ -27,12 +29,13 @@ export function ShelfButtons({ id, icons }) {
 }
 
 /** Card beside a bottle. The wrapper reaches back over the bottle's edge, so the mouse never crosses a gap. at is in screen pixels. */
-export default function HoverCard({ fragrance: f, perf: p, at, view, selected, notes, pinned, onEnter, onLeave, onCompare, onClose, onShare, reason }) {
+export default function HoverCard({ fragrance: f, perf: p, at, view, selected, notes, pinned, onEnter, onLeave, onCompare, onClose, onShare, onSimilar, reason }) {
   const [copied, setCopied] = useState(null);
   const timer = useRef(null), box = useRef(null);
   const [height, setHeight] = useState(470);
   useLayoutEffect(() => { setHeight(box.current.offsetHeight); }, []);
   useEffect(() => () => clearTimeout(timer.current), []);
+  const buy = buyLink(f);
   const half = (at.size * BOTTLE.hoverScale) / 2;
   const right = at.x + half + REACH + CARD_W < view.width - 12;
   const top = Math.max(64, Math.min(view.height - height - 12, at.y - height / 2));
@@ -81,6 +84,10 @@ export default function HoverCard({ fragrance: f, perf: p, at, view, selected, n
           <button type="button" data-copy onClick={copy} className={`rounded-lg py-2 text-[15px] font-semibold transition-colors ${copied ? "bg-white text-black" : "bg-[var(--accent)] text-[var(--bg0)] hover:brightness-110"}`} aria-live="polite">{copied ?? "Copy Name"}</button>
           <button type="button" onClick={() => onCompare(f.id)} className="flex items-center gap-1.5 rounded-lg border border-[var(--line)] px-3 text-[14px] hover:bg-white/8"><Icon name="compare" size={17} />Compare</button>
           {view.compact && <button type="button" onClick={onShare} aria-label="Share this fragrance" className="grid w-11 place-items-center rounded-lg border border-[var(--line)]"><Icon name="share" size={18} /></button>}
+        </div>
+        <div className="mt-1.5 grid auto-cols-fr grid-flow-col gap-1.5">
+          <button type="button" data-find-similar onClick={() => onSimilar(f.id)} className={EXTRA}><Icon name="orbit" size={17} />Find similar</button>
+          {buy && <a data-buy href={buy} target="_blank" rel="noopener noreferrer" className={EXTRA}>Where to buy<span className="sr-only"> (opens in a new tab)</span></a>}
         </div>
       </div>
     </motion.div>

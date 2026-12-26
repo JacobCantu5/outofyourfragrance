@@ -31,11 +31,11 @@ const tint = Object.fromEntries(fragrances.map((f) => [f.id, notes[dominantNote(
 const noteColors = Object.fromEntries([...weights.keys()].map((n) => [n, notes[n] ?? { color: PLAIN }])); // notes without a sun of their own get a plain tint
 const CLOSE_DELAY = 140, LOCK_MS = 1150;
 
-/** The chosen perfume, in a globe like the note suns. The glow around it is drawn by the 3D backdrop. */
-function PerfumeSun({ fragrance: f, sun, color, named }) {
+/** The chosen perfume, in a globe like the note suns. The glow around it is drawn by the 3D backdrop. from: the bottle it was a moment ago, so it glides to the middle from there. */
+function PerfumeSun({ fragrance: f, sun, color, named, from }) {
   return (
     <motion.div className="absolute left-0 top-0 z-[5]" data-seed={f.id} style={{ "--sun": color, width: sun.r * 2, height: sun.r * 2 }}
-      initial={{ x: sun.x - sun.r, y: sun.y - sun.r, scale: 0, opacity: 0 }} animate={{ x: sun.x - sun.r, y: sun.y - sun.r, scale: 1, opacity: 1 }} exit={{ scale: 0, opacity: 0 }} transition={{ type: "spring", stiffness: 130, damping: 20 }}>
+      initial={from ? { x: from.x - sun.r, y: from.y - sun.r, scale: from.size / (sun.r * 2), opacity: 1 } : { x: sun.x - sun.r, y: sun.y - sun.r, scale: 0, opacity: 0 }} animate={{ x: sun.x - sun.r, y: sun.y - sun.r, scale: 1, opacity: 1 }} exit={{ scale: 0, opacity: 0 }} transition={{ type: "spring", stiffness: 130, damping: 20 }}>
       <div className="corona" />
       <div className="perfume-globe"><img src={f.imageUrl} alt="" draggable="false" /></div>
       {named && <div className="pointer-events-none absolute inset-x-0 bottom-[3%] grid place-items-center"><span className="max-w-[190px] truncate rounded-full bg-black/75 px-2.5 py-0.5 text-[13px] font-semibold text-white">{f.name}</span></div>}
@@ -60,7 +60,7 @@ export default function Similar({ arrived, seed, setSeed, link, onSwitch, onHang
 
   // ---- the open card ----
   const [open, setOpen] = useState(null), [pinned, setPinned] = useState(false), [lit, setLit] = useState(null), [panel, setPanel] = useState(compact && !seed ? "search" : null);
-  const pinnedRef = useRef(false), timer = useRef(null), again = useRef(false);
+  const pinnedRef = useRef(false), timer = useRef(null), again = useRef(false), still = useRef(true), from = useRef(null), title = useRef(null);
   const sim = useGravitySim(layout, open?.id ?? null), { register, getPosition } = sim;
   const cancel = useCallback(() => clearTimeout(timer.current), []);
   const close = useCallback(() => { cancel(); pinnedRef.current = false; setPinned(false); setOpen(null); }, [cancel]);
@@ -76,7 +76,7 @@ export default function Similar({ arrived, seed, setSeed, link, onSwitch, onHang
   const endCompare = useCallback(() => { sim.unlock(); setPair(null); }, [sim.unlock]);
   const live = useRef({}), handlersRef = useRef(null); live.current = { drag, pair };
   const handlers = useMemo(() => ({
-    onEnter: (id) => { if (pinnedRef.current || live.current.drag || live.current.pair) return; if (settled()) { again.current = false; show(id); } else again.current = true; },
+    onEnter: (id) => { if (still.current) { again.current = true; return; } if (pinnedRef.current || live.current.drag || live.current.pair) return; if (settled()) { again.current = false; show(id); } else again.current = true; },
     onOver: (id) => { if (again.current) handlersRef.current.onEnter(id); },
     onLeave: () => { if (!pinnedRef.current) { cancel(); timer.current = setTimeout(() => setOpen(null), CLOSE_DELAY); } },
     onPick: (id) => { if (!live.current.pair && !camera.dragged.current) pin(id); },
@@ -85,10 +85,17 @@ export default function Similar({ arrived, seed, setSeed, link, onSwitch, onHang
     onDrop: (id, cancelled) => { camera.busy.current = false; const target = cancelled ? null : sim.under(id); setDrag(null); if (target) compareTwo(id, target); else sim.release(id); },
   }), [show, cancel, pin, close, settled, toWorld, camera.dragged, camera.busy, sim.drag, sim.under, sim.release, compareTwo]);
   handlersRef.current = handlers;
+  // a bottle that arrives under a resting mouse does not open its card: the mouse or a key has to move first
+  useEffect(() => { const move = () => { still.current = false; }; for (const e of ["pointermove", "keydown"]) window.addEventListener(e, move, true); return () => { for (const e of ["pointermove", "keydown"]) window.removeEventListener(e, move, true); }; }, []);
+  // arriving with a perfume already chosen: a screen reader starts at the title, not at the top of the page
+  useEffect(() => { if (arrived && seed && document.activeElement === document.body) title.current.focus({ preventScroll: true }); }, [arrived, seed]);
   const noHole = useCallback(() => null, []);
 
   // ---- choosing, sharing, keys ----
   const pick = useCallback((id) => { reset(); setPanel(null); setSeed(id); }, [reset, setSeed]);
+  const choose = useCallback((id) => { from.current = null; pick(id); }, [pick]);
+  // "Find similar" on a card: that bottle becomes the middle of the map
+  const recentre = useCallback((id) => { from.current = getPosition(id); still.current = true; close(); pick(id); title.current.focus({ preventScroll: true }); }, [getPosition, close, pick]);
   const [say, setSay] = useState(null), tell = (text) => { const t = { text }; setSay(t); setTimeout(() => setSay((s) => (s === t ? null : s)), 3600); };
   const share = async (id = null) => { const url = window.location.origin + window.location.pathname + writeLike(seed, id), r = await shareOrCopy({ url, title: "outofyourfragrance", text: `Fragrances like ${fragrance.name} by ${fragrance.brand}` }); if (r === "copied") tell("Link copied"); if (r === "failed") { window.history.replaceState(null, "", url); tell("Copying is blocked here. The link is in the address bar."); } };
   // the address keeps a shared link until another perfume is chosen or the visitor leaves
@@ -114,12 +121,12 @@ export default function Similar({ arrived, seed, setSeed, link, onSwitch, onHang
 
   return (
     <main ref={root} className="realm" data-realm={SIMILAR.id} onClick={() => { if (camera.dragged.current) camera.dragged.current = false; else close(); }}>
-      <h1 className="sr-only">{fragrance ? `Fragrances similar to ${fragrance.name} by ${fragrance.brand}` : "Start from a perfume you love"}</h1>
+      <h1 ref={title} tabIndex={-1} className="sr-only">{fragrance ? `Fragrances similar to ${fragrance.name} by ${fragrance.brand}` : "Start from a perfume you love"}</h1>
       <SpaceCanvas width={view.width} height={view.height} realm={SIMILAR.id} suns={suns} cam={cam} />
       <OrbitCanvas width={view.width} height={view.height} cam={cam} positions={sim.positions} info={info} links={links}>
         <div ref={world} data-world className="absolute left-0 top-0 origin-top-left" style={{ width: 0, height: 0 }}>
           {seed && <OrbitRings layout={layout} notes={[{ color }]} width={view.width} height={view.height} />}
-          <AnimatePresence>{seed && <PerfumeSun key={seed} fragrance={fragrance} sun={layout.suns[0]} color={color} named={!compact} />}</AnimatePresence>
+          <AnimatePresence>{seed && <PerfumeSun key={seed} fragrance={fragrance} sun={layout.suns[0]} color={color} named={!compact} from={from.current} />}</AnimatePresence>
           <AnimatePresence>
             {matches.map((m, i) => ring.has(m.id) && <Bottle key={m.id} match={m} size={layout.size} color={tint[m.id]} active={open?.id === m.id} dim={info.get(m.id).dim} top={i === 0} held={drag?.id === m.id} target={drag?.target === m.id || lit === m.id} register={register} holeFor={noHole} handlers={handlers} />)}
           </AnimatePresence>
@@ -133,7 +140,7 @@ export default function Similar({ arrived, seed, setSeed, link, onSwitch, onHang
         </div>
       )}
       <AnimatePresence>
-        {active && !pair && !drag && <HoverCard key={open.id} fragrance={active.fragrance} perf={perf[open.id]} at={open} view={view} selected={active.shared.map((s) => s.note)} notes={noteColors} reason={sharesText(active.shared)} pinned={pinned} onEnter={cancel} onLeave={handlers.onLeave} onCompare={(id) => { close(); setPair({ a: seed, b: id, open: true }); }} onClose={close} onShare={() => share(open.id)} />}
+        {active && !pair && !drag && <HoverCard key={open.id} fragrance={active.fragrance} perf={perf[open.id]} at={open} view={view} selected={active.shared.map((s) => s.note)} notes={noteColors} reason={sharesText(active.shared)} pinned={pinned} onEnter={cancel} onLeave={handlers.onLeave} onCompare={(id) => { close(); setPair({ a: seed, b: id, open: true }); }} onClose={close} onShare={() => share(open.id)} onSimilar={recentre} />}
       </AnimatePresence>
 
       {compact ? (
@@ -146,11 +153,11 @@ export default function Similar({ arrived, seed, setSeed, link, onSwitch, onHang
             </button>
             {seed && <button type="button" data-share aria-label="Share this view" onClick={() => share()} className="chip !h-[50px] !w-[50px] shrink-0 justify-center !p-0"><Icon name="share" size={20} /></button>}
           </nav>
-          <AnimatePresence>{panel === "search" && <Sheet key="search" name="search" label="Start from a perfume you love" onClose={() => setPanel(null)}><div className="flex h-[min(52dvh,430px)] flex-col short:h-[calc(100dvh-110px)]"><PerfumeSearch seed={seed} onPick={pick} /></div></Sheet>}</AnimatePresence>
+          <AnimatePresence>{panel === "search" && <Sheet key="search" name="search" label="Start from a perfume you love" onClose={() => setPanel(null)}><div className="flex h-[min(52dvh,430px)] flex-col short:h-[calc(100dvh-110px)]"><PerfumeSearch seed={seed} onPick={choose} /></div></Sheet>}</AnimatePresence>
         </>
       ) : (
         <>
-          <aside data-ui className="panel absolute bottom-4 left-4 top-[70px] z-20 flex flex-col p-3" style={{ width: RAIL }} aria-label="Choose a perfume"><h2 className="m-0 mb-2 px-1 text-[15px] font-semibold">Start from a perfume you love</h2><PerfumeSearch seed={seed} onPick={pick} autoFocus={arrived && !seed} /></aside>
+          <aside data-ui className="panel absolute bottom-4 left-4 top-[70px] z-20 flex flex-col p-3" style={{ width: RAIL }} aria-label="Choose a perfume"><h2 className="m-0 mb-2 px-1 text-[15px] font-semibold">Start from a perfume you love</h2><PerfumeSearch seed={seed} onPick={choose} autoFocus={arrived && !seed} /></aside>
           {seed && <button type="button" data-ui data-share aria-label="Share this view" onClick={(e) => { e.stopPropagation(); share(pinned ? open?.id : null); }} className="chip absolute right-4 top-[65px] z-20"><Icon name="share" size={16} />Share</button>}
           <TopBar realm={SIMILAR.id} onSwitch={onSwitch} onHangar={onHangar} onShelf={onShelf} shelfCount={saved} status={status} hidden={hidden} canFold={canFold} onMore={showMore} open={panel === "results"} onResults={listButton} />
         </>

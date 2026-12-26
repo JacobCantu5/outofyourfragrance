@@ -11,7 +11,8 @@ Pick up to three scent notes and see which fragrances orbit them. Live at https:
 - **Compare:** drag one bottle onto another, or use Compare on its card.
 - **Mix and Layering** (three notes for Layering): weigh the notes against each other, or see pairs of bottles that cover all three.
 - **Try an example:** a button on the empty map that lights a two-note pairing. The pairs are in `src/lib/example.js`.
-- **Start from a perfume:** a separate mode, opened from the hangar or the star map. Search by name or brand (accents, typos and part of a name are fine) and the perfume sits in the middle with similar ones around it, closest first. Scene: `src/scenes/Similar.jsx`, loaded only when opened.
+- **Start from a perfume:** a separate mode, opened from the hangar, the star map or "Find similar" on a fragrance card. Search by name or brand (accents, typos and part of a name are fine) and the perfume sits in the middle with similar ones around it, closest first. Scene: `src/scenes/Similar.jsx`, loaded only when opened.
+- **Where to buy:** off for now. Add `"buyUrl": "https://..."` to a fragrance in `src/data/fragrances.json` and its card shows the link. `npm run check:data` rejects anything that is not a full https address.
 - **Share:** the Share button (on the map and on each card) makes a link that opens the same view. Links are read and written in `src/lib/shareLink.js`; unknown values are skipped, and a visitor's own excluded notes are never replaced.
 - **My shelf:** Owned, Favorite and Wishlist, saved in this browser only.
 - **On a phone or small tablet:** tap for a card, pinch to zoom, hold a bottle and drag it onto another to compare. Notes, moods and results open from the bars.
