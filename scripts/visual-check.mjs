@@ -176,7 +176,7 @@ const scenarios = {
     await p.getByRole("button", { name: "Winter", exact: true }).click(); await p.locator(".dial-time[aria-label=Night] .dial-sky").click(); await wait(700); await shot("dial");
     const fit = await lit(); assert(fit.length && fit.length < all.length && fit.every((id) => perf[id].seasons.winter >= 0.6 && perf[id].night >= 0.6), `${fit.length} of ${all.length} lit`);
     assert((await p.locator("[data-bottle]").count()) === all.length, "bottles disappeared instead of dimming");
-    await p.getByRole("button", { name: "Winter", exact: true }).click(); await p.locator(".dial-time[aria-label=Night] .dial-sky").click(); await wait(200); assert((await lit()).length === all.length, "the dial did not unlock");
+    await p.getByRole("button", { name: "Winter", exact: true }).click(); await p.locator(".dial-time[aria-label=Night] .dial-sky").click(); await wait(900); assert((await lit()).length === all.length, "the dial did not unlock");
   },
   "moods": async (p, shot) => {
     await skipTo(p, "shared");
@@ -242,9 +242,19 @@ const scenarios = {
     await skipTo(p, "women"); await note(p, "Vanilla"); await note(p, "Rose"); await p.waitForTimeout(1200); await p.click("[data-results-button]"); await wait(900);
     const prices = () => p.$$eval("[data-row]", (e) => e.map((x) => +x.innerText.match(/\$(\d+)/)[1])), all = (await prices()).length; assert(all === await p.locator("[data-bottle]").count(), "list and map differ");
     await p.getByLabel("Sort by").selectOption("price"); const s = await prices(); assert(s.every((x, i) => !i || x >= s[i - 1]), "not sorted by price");
-    await p.getByLabel("Price").selectOption("150"); await wait(900); const f = await prices(); assert(f.length && f.length <= all && f.every((x) => x <= 150) && s.some((x) => x > 150), "price filter"); await shot("results");
+    await p.getByLabel("Price").selectOption("low"); await wait(900); const f = await prices(); assert(f.length && f.length <= all && f.every((x) => x <= 100) && s.some((x) => x > 100), "price filter"); await shot("results");
     await p.getByRole("button", { name: "On my shelf" }).click(); await wait(300); assert(await p.getByText("Nothing passes these filters.").count(), "no message for an empty list"); await p.getByRole("button", { name: "Reset filters" }).first().click(); await wait(900); assert((await prices()).length === all, "reset");
-    const id = await p.locator("[data-row]").nth(3).getAttribute("data-row"); await p.locator("[data-row]").nth(3).click(); await card(p).waitFor({ timeout: 4000 }); assert(await card(p).getAttribute("data-card") === id, "opened another card");
+    const id = await p.locator("[data-row]").nth(3).getAttribute("data-row"); await p.locator("[data-row]").nth(3).click(); await p.locator(`[data-card="${id}"]`).waitFor({ timeout: 4000 }); await wait(400); assert(await card(p).getAttribute("data-card") === id, "opened another card");
+  },
+  "budget mode": async (p, shot) => {
+    const cost = Object.fromEntries(JSON.parse(fs.readFileSync("src/data/fragrances.json")).map((f) => [f.id, f.price])), button = p.locator("[data-budget-button]"), range = (id) => p.locator(`[data-budget-range=${id}]`);
+    const shown = () => p.$$eval("[data-bottle]", (e) => e.map((x) => x.dataset.bottle)).then((ids) => ids.map((id) => cost[id])), RANGES = { low: [0, 100], mid: [101, 299], high: [300, Infinity] };
+    const each = async (where) => { for (const [id, [a, b]] of Object.entries(RANGES)) { await button.click(); await range(id).click(); await wait(1300); const v = await shown(); assert(v.length && v.every((x) => x >= a && x <= b), `${where} ${id}: ${v}`); } };
+    await skipTo(p, "women"); await note(p, "Vanilla"); await wait(1200); const all = (await shown()).length; await button.click(); await wait(300); await shot("budget-open"); await p.keyboard.press("Escape"); assert(!(await range("low").count()), "Escape did not close the ranges");
+    await each("map"); await shot("budget"); assert(/300/.test(await button.getAttribute("aria-label")), "the button does not say which range is on");
+    await button.focus(); await p.keyboard.press("Enter"); for (let i = 0; i < 3; i++) await p.keyboard.press("Tab"); assert(await range("high").evaluate((e) => e === document.activeElement && e.getAttribute("aria-pressed") === "true"), "the keyboard does not reach the ranges"); await p.keyboard.press("Enter"); await wait(1300);
+    assert((await shown()).length === all && !(await range("high").count()), "choosing the range again did not bring every price back");
+    await p.locator("[data-similar]").click(); await p.waitForSelector("main[data-realm=similar]"); await p.waitForSelector("[data-flight]", { state: "detached" }); await p.getByRole("option").first().click(); await wait(2200); await each("perfume map"); await shot("budget-similar");
   },
   "zoom, pan, hover": async (p, shot) => {
     await skipTo(p, "men"); for (const n of ["Vanilla", "Rose", "Lavender"]) await note(p, n); await p.waitForTimeout(2300);

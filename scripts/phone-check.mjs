@@ -72,6 +72,14 @@ const scenarios = {
     await p.locator("[data-results-button]").tap(); await wait(600); await h.fits("results"); await h.shot("results"); await p.getByRole("button", { name: /^Close/ }).first().tap(); await wait(400);
     await h.tap("Surprise me"); await p.locator("[data-card]").waitFor(); await wait(1500); await h.fits("surprise"); await h.shot("surprise");
   },
+  "budget mode": async (h) => {
+    const { p } = h, cost = Object.fromEntries(JSON.parse(fs.readFileSync("src/data/fragrances.json")).map((f) => [f.id, f.price])); await h.enter("women"); await h.fits("before notes"); await h.pick("Vanilla");
+    for (const [id, a, b] of [["low", 0, 100], ["mid", 101, 299], ["high", 300, Infinity]]) {
+      await p.locator("[data-budget-button]").tap(); await wait(600); await h.fits("budget"); if (id === "low") await h.shot("budget-sheet"); await p.locator(`[data-budget-range=${id}]`).tap(); await p.locator("[data-sheet]").waitFor({ state: "detached" }); await wait(1300);
+      const v = (await p.$$eval("[data-bottle]", (e) => e.map((x) => x.dataset.bottle))).map((x) => cost[x]); assert(v.length && v.every((x) => x >= a && x <= b), `${id}: ${v}`);
+    }
+    await h.fits("budget on"); await h.shot("budget");
+  },
   "shelf, realms and turning the phone": async (h) => {
     const { p, view } = h; await h.enter(); await h.pick("Amber"); const [b] = await h.free(); await p.touchscreen.tap(b.x, b.y); await p.locator("[data-card]").getByRole("button", { name: "Favorite" }).tap(); await h.tap("Close card");
     await p.getByRole("button", { name: /^My shelf/ }).tap(); await p.locator(`[data-shelf-bottle="${b.id}"]`).waitFor(); await wait(900); await h.fits("shelf"); await h.shot("shelf"); await p.locator(`[data-shelf-bottle="${b.id}"]`).tap(); await wait(500); await h.shot("shelf-open"); await p.locator(`[data-shelf-bottle="${b.id}"]`).count();

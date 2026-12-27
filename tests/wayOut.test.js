@@ -26,7 +26,7 @@ describe("help when nothing fits", () => {
     const seen = new Set(); let empty = 0;
     for (let i = 0; i < 6000; i++) {
       const at = (k) => Math.abs(Math.imul(i * 7919 + k * 104729 + 13, 2654435761) >> 8), selected = [...new Set([0, 1, 2].slice(0, 1 + (at(1) % 3)).map((k) => notes[at(k + 2) % notes.length]))], layers = Object.fromEntries(selected.filter((_, k) => at(k + 6) % 4).map((n, k) => [n, LAYERS[at(k + 10) % 3]]));
-      const excluded = notes.filter((n, k) => !selected.includes(n) && at(k + 20) % 10 < (i % 7)), filter = i % 3 ? {} : { maxPrice: 100, lasting: i % 2 === 0 }, pool = fragrances.filter((f) => passesFilter(f, perf[f.id], filter, () => true)), q = { pool, realm: realms[i % 3], selected, layers, excluded };
+      const excluded = notes.filter((n, k) => !selected.includes(n) && at(k + 20) % 10 < (i % 7)), filter = i % 3 ? {} : { budget: "low", lasting: i % 2 === 0 }, pool = fragrances.filter((f) => passesFilter(f, perf[f.id], filter, () => true)), q = { pool, realm: realms[i % 3], selected, layers, excluded };
       if (found(q)) continue; empty++; const steps = check(q); steps.forEach((s) => seen.add(s.kind)); expect(steps.length).toBeLessThanOrEqual(3); if (!(i % 3 === 0)) expect(steps.length, JSON.stringify(q.selected)).toBeGreaterThan(0); // without filters there is always a way out
     }
     expect(empty).toBeGreaterThan(300); expect([...seen].sort()).toEqual(expect.arrayContaining(["allow", "layer", "realm"]));

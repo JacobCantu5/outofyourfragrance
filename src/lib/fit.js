@@ -15,9 +15,13 @@ export const skyScore = (p, { season, time }) => ((season ? p.seasons[season] : 
 export const lastingWord = (v) => (v >= 4 ? "Very long lasting" : v >= PERFORMANCE.long ? "Long lasting" : v >= 3 ? "Moderate" : "Fades early");
 export const projectionWord = (v) => (v >= 2.9 ? "Fills a room" : v >= PERFORMANCE.strong ? "Strong" : v >= 2 ? "Moderate" : "Close to the skin");
 
-/** filter = { maxPrice, lasting, shelf }. onShelf(id) says whether a bottle is saved. */
-export const passesFilter = (f, p, filter, onShelf) => (!filter.maxPrice || f.price <= filter.maxPrice) && (!filter.lasting || p.longevity >= PERFORMANCE.long) && (!filter.shelf || onShelf(f.id));
-export const filterOn = (f) => !!(f.maxPrice || f.lasting || f.shelf);
+/** Budget mode. Prices are whole dollars, so the three ranges leave no gap. */
+export const BUDGETS = [{ id: "low", label: "$0–100", min: 0, max: 100 }, { id: "mid", label: "$101–299", min: 101, max: 299 }, { id: "high", label: "$300+", min: 300, max: Infinity }];
+export const inBudget = (f, id) => { const b = BUDGETS.find((x) => x.id === id); return !b || (f.price >= b.min && f.price <= b.max); };
+
+/** filter = { budget, lasting, shelf }. onShelf(id) says whether a bottle is saved. */
+export const passesFilter = (f, p, filter, onShelf) => inBudget(f, filter.budget) && (!filter.lasting || p.longevity >= PERFORMANCE.long) && (!filter.shelf || onShelf(f.id));
+export const filterOn = (f) => !!(f.budget || f.lasting || f.shelf);
 
 export const SORTS = {
   match: { label: "Best match" },

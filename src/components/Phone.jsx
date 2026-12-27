@@ -25,7 +25,7 @@ function Handle({ onClose }) {
   return <div className="-mb-1 grid h-5 touch-none place-items-center" onPointerDown={(e) => { from.current = e.clientY; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerUp={(e) => { if (from.current != null && e.clientY - from.current > 40) onClose(); from.current = null; }}><span className="h-1 w-10 rounded-full bg-white/30" /></div>;
 }
 
-export function PhoneTop({ short, realm, onSwitch, onHangar, onShelf, shelfCount, status, onResults, hidden, step, canFold, onMore, mixOn, onMix, layersOn, onLayers, count }) {
+export function PhoneTop({ short, realm, onSwitch, onHangar, onShelf, shelfCount, status, onResults, filtered, hidden, step, canFold, onMore, mixOn, onMix, layersOn, onLayers, count }) {
   const square = "chip !h-11 !w-11 shrink-0 justify-center !p-0";
   return (
     <header data-ui className={`pointer-events-none absolute inset-x-2 top-2 z-20 [&_button]:pointer-events-auto ${short ? "flex items-center gap-1.5" : "grid gap-1.5"}`}>
@@ -38,7 +38,7 @@ export function PhoneTop({ short, realm, onSwitch, onHangar, onShelf, shelfCount
       </div>
       {status && (
         <div className="flex min-w-0 flex-1 items-center gap-1.5">
-          <button type="button" onClick={onResults} className="chip whitespace-nowrap !h-10 !px-3" data-results-button><span aria-live="polite">{short ? status.replace(/, 0 partial$/, "") : status}</span><Icon name="list" size={16} /></button>
+          <button type="button" onClick={onResults} className="chip whitespace-nowrap !h-10 !px-3" data-results-button><span aria-live="polite">{short ? status.replace(/, 0 partial$/, "") : status}</span><span className={filtered ? "text-[#ffd27a]" : ""}><Icon name="list" size={16} /></span></button>
           {(hidden > 0 || canFold) && <button type="button" onClick={onMore} className="chip !h-10 !px-3" data-more>{hidden > 0 ? `+${Math.min(hidden, step)} more` : "Fewer"}</button>}
           <span className="flex-1" />
           {count > 1 && <button type="button" onClick={onMix} aria-pressed={mixOn} aria-label="Mix" className="chip !h-10 !w-10 shrink-0 justify-center !p-0"><Icon name="mix" size={18} /></button>}

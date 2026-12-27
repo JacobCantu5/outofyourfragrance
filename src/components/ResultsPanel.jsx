@@ -1,10 +1,8 @@
 import { motion } from "framer-motion";
-import { SORTS, filterOn, sortMatches } from "../lib/fit.js";
+import { BUDGETS, SORTS, filterOn, sortMatches } from "../lib/fit.js";
 import { DIAL } from "../lib/stage.js";
 import { useDiscovery } from "../state/discovery.jsx";
 import Icon from "./Icon.jsx";
-
-const PRICES = [[null, "Any price"], [100, "Under $100"], [150, "Under $150"], [250, "Under $250"]];
 
 /** Every match as a list, with sorting and filters. Pointing at a row lights up its bottle on the map. */
 export default function ResultsPanel({ matches, perf, sort, setSort, dims, onPoint, onPick, onClose, hidden, step, onMore, compact }) {
@@ -16,7 +14,7 @@ export default function ResultsPanel({ matches, perf, sort, setSort, dims, onPoi
       initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 24 }} transition={{ duration: 0.2 }} onMouseLeave={() => onPoint(null)}>
       <div className="flex items-center gap-2">
         <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort by" className="field flex-1">{Object.entries(SORTS).map(([k, s]) => <option key={k} value={k}>{s.label}</option>)}</select>
-        <select value={filter.maxPrice ?? ""} onChange={(e) => setFilter((f) => ({ ...f, maxPrice: +e.target.value || null }))} aria-label="Price" className="field flex-1">{PRICES.map(([v, l]) => <option key={l} value={v ?? ""}>{l}</option>)}</select>
+        <select value={filter.budget ?? ""} onChange={(e) => setFilter((f) => ({ ...f, budget: e.target.value || null }))} aria-label="Price" className="field flex-1"><option value="">Any price</option>{BUDGETS.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}</select>
         <button type="button" onClick={onClose} aria-label="Close list" className="grid h-8 w-8 pointer-coarse:h-11 pointer-coarse:w-11 place-items-center rounded-lg hover:bg-white/10"><Icon name="close" size={16} /></button>
       </div>
       <div className="mt-2 flex items-center gap-1.5">

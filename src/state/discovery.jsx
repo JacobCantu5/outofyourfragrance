@@ -8,7 +8,7 @@ import { comboKey } from "../lib/surprise.js";
 const KEY = "outofyourfragrance";
 const known = new Set(fragrances.map((f) => f.id));
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { return {}; } };
-const NO_FILTER = { maxPrice: null, lasting: false, shelf: false };
+const NO_FILTER = { budget: null, lasting: false, shelf: false };
 
 const Context = createContext(null);
 export const useDiscovery = () => useContext(Context);

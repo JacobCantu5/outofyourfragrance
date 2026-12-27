@@ -4,7 +4,7 @@ import fragrances from "../data/fragrances.json";
 import notes from "../data/notes.json";
 import perf from "../data/performance.json";
 import { SHOWN_SIMILAR, SHOWN_SIMILAR_PHONE, SIMILAR } from "../config.js";
-import { ringOf } from "../lib/fit.js";
+import { inBudget, ringOf } from "../lib/fit.js";
 import { dominantNote } from "../lib/matching.js";
 import { noteWeights, sharesText, similarTo } from "../lib/similar.js";
 import { similarLayout } from "../lib/similarLayout.js";
@@ -15,6 +15,7 @@ import { useCamera } from "../hooks/useCamera.js";
 import { useGravitySim } from "../hooks/useGravitySim.js";
 import { prefersReducedMotion, useViewport } from "../hooks/useViewport.js";
 import Bottle from "../components/Bottle.jsx";
+import { BudgetButton, BudgetSheet } from "../components/Budget.jsx";
 import CompareView from "../components/CompareView.jsx";
 import HoverCard from "../components/HoverCard.jsx";
 import Icon from "../components/Icon.jsx";
@@ -44,12 +45,12 @@ function PerfumeSun({ fragrance: f, sun, color, named, from }) {
 }
 
 export default function Similar({ arrived, seed, setSeed, link, onSwitch, onHangar, onShelf }) {
-  const { shelf } = useDiscovery(), view = useViewport(), { compact, short } = view, caps = compact ? SHOWN_SIMILAR_PHONE : SHOWN_SIMILAR, stage = useMemo(() => similarStage(view), [view]);
+  const { shelf, filter } = useDiscovery(), view = useViewport(), { compact, short } = view, caps = compact ? SHOWN_SIMILAR_PHONE : SHOWN_SIMILAR, stage = useMemo(() => similarStage(view), [view]);
   const root = useRef(null), world = useRef(null), fragrance = byId[seed];
 
   // ---- who is alike, and where they go ----
-  const all = useMemo(() => similarTo(seed, fragrances, weights), [seed]), most = Math.min(all.length, caps.most);
-  const choice = `${compact}|${seed}`, [more, setMore] = useState({ choice, limit: caps.first }), limit = more.choice === choice ? more.limit : caps.first;
+  const all = useMemo(() => similarTo(seed, fragrances, weights).filter((m) => inBudget(m.fragrance, filter.budget)), [seed, filter.budget]), most = Math.min(all.length, caps.most);
+  const choice = `${compact}|${seed}|${filter.budget}`, [more, setMore] = useState({ choice, limit: caps.first }), limit = more.choice === choice ? more.limit : caps.first;
   const shared = link?.id === seed ? link.open : null; // the bottle a shared link points at is always on the map
   const near = useMemo(() => withBottle(all.slice(0, limit), all, shared), [all, limit, shared]);
   const layout = useMemo(() => { const l = similarLayout(near, stage); return seed ? l : { ...l, suns: [], mode: 0 }; }, [near, stage, seed]);
@@ -145,7 +146,7 @@ export default function Similar({ arrived, seed, setSeed, link, onSwitch, onHang
 
       {compact ? (
         <>
-          <PhoneTop short={short} realm={SIMILAR.id} onSwitch={onSwitch} onHangar={onHangar} onShelf={onShelf} shelfCount={saved} status={status} onResults={() => { close(); listButton(); }} hidden={hidden} step={caps.more} canFold={canFold} onMore={showMore} count={0} />
+          <PhoneTop short={short} realm={SIMILAR.id} onSwitch={onSwitch} onHangar={onHangar} onShelf={onShelf} shelfCount={saved} status={status} filtered={!!filter.budget} onResults={() => { close(); listButton(); }} hidden={hidden} step={caps.more} canFold={canFold} onMore={showMore} count={0} />
           <nav data-ui aria-label="Controls" className={`panel absolute z-20 flex items-center ${short ? "bottom-2 right-2 top-[58px] w-[64px] flex-col gap-2 !rounded-[32px] p-[6px]" : "inset-x-2 bottom-2 mx-auto h-[64px] max-w-[560px] gap-2 !rounded-full p-1.5"}`}>
             <button type="button" data-open-search onClick={() => { close(); setPanel("search"); }} aria-label={seed ? `${fragrance.name}. Change perfume` : "Pick a perfume"} className={`flex min-w-0 flex-1 items-center rounded-full font-semibold ${short ? "min-h-0 w-full flex-col justify-center gap-1.5 text-[12px]" : "h-full gap-2.5 pl-1 text-left text-[15px]"}`}>
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-[var(--accent)] text-[var(--accent)]">{seed ? <img src={fragrance.imageUrl} alt="" className="h-8 w-8 object-contain" /> : <Icon name="search" size={18} />}</span>
@@ -153,16 +154,17 @@ export default function Similar({ arrived, seed, setSeed, link, onSwitch, onHang
             </button>
             {seed && <button type="button" data-share aria-label="Share this view" onClick={() => share()} className="chip !h-[50px] !w-[50px] shrink-0 justify-center !p-0"><Icon name="share" size={20} /></button>}
           </nav>
-          <AnimatePresence>{panel === "search" && <Sheet key="search" name="search" label="Start from a perfume you love" onClose={() => setPanel(null)}><div className="flex h-[min(52dvh,430px)] flex-col short:h-[calc(100dvh-110px)]"><PerfumeSearch seed={seed} onPick={choose} /></div></Sheet>}</AnimatePresence>
+          {seed && <BudgetButton className={short ? "bottom-2 left-2" : "bottom-[80px] left-2"} onOpen={() => { close(); setPanel("budget"); }} />}
+          <AnimatePresence>{panel === "budget" && <BudgetSheet key="budget" onClose={() => setPanel(null)} />}{panel === "search" && <Sheet key="search" name="search" label="Start from a perfume you love" onClose={() => setPanel(null)}><div className="flex h-[min(52dvh,430px)] flex-col short:h-[calc(100dvh-110px)]"><PerfumeSearch seed={seed} onPick={choose} /></div></Sheet>}</AnimatePresence>
         </>
       ) : (
         <>
           <aside data-ui className="panel absolute bottom-4 left-4 top-[70px] z-20 flex flex-col p-3" style={{ width: RAIL }} aria-label="Choose a perfume"><h2 className="m-0 mb-2 px-1 text-[15px] font-semibold">Start from a perfume you love</h2><PerfumeSearch seed={seed} onPick={choose} autoFocus={arrived && !seed} /></aside>
           {seed && <button type="button" data-ui data-share aria-label="Share this view" onClick={(e) => { e.stopPropagation(); share(pinned ? open?.id : null); }} className="chip absolute right-4 top-[65px] z-20"><Icon name="share" size={16} />Share</button>}
-          <TopBar realm={SIMILAR.id} onSwitch={onSwitch} onHangar={onHangar} onShelf={onShelf} shelfCount={saved} status={status} hidden={hidden} canFold={canFold} onMore={showMore} open={panel === "results"} onResults={listButton} />
+          <TopBar realm={SIMILAR.id} onSwitch={onSwitch} onHangar={onHangar} onShelf={onShelf} shelfCount={saved} status={status} hidden={hidden} canFold={canFold} onMore={showMore} open={panel === "results"} filtered={!!filter.budget} onResults={listButton} />
         </>
       )}
-      {camera.moved && <button type="button" data-ui className={compact ? `chip absolute z-20 !h-11 ${short ? "bottom-2 left-2" : "bottom-[80px] right-2"}` : "chip absolute top-[65px] z-20"} style={compact ? undefined : { left: RAIL + 30 }} onClick={(e) => { e.stopPropagation(); close(); reset(); }}><Icon name="target" size={16} />Full view</button>}
+      {camera.moved && <button type="button" data-ui className={compact ? `chip absolute z-20 !h-11 ${short ? `bottom-2 ${filter.budget ? "left-[130px]" : "left-[60px]"}` : "bottom-[80px] right-2"}` : "chip absolute top-[65px] z-20"} style={compact ? undefined : { left: RAIL + 30 }} onClick={(e) => { e.stopPropagation(); close(); reset(); }}><Icon name="target" size={16} />Full view</button>}
       <AnimatePresence>{panel === "results" && seed && <SimilarList key="list" name={fragrance.name} matches={matches} hidden={hidden} step={caps.more} onMore={showMore} compact={compact} onPoint={setLit} onPick={(id) => { setLit(null); setPanel(null); visit(id); }} onClose={() => { setLit(null); setPanel(null); }} />}</AnimatePresence>
       <AnimatePresence>{banner && <motion.p key="banner" role="status" className="panel pointer-events-none absolute bottom-7 left-1/2 z-40 m-0 px-4 py-2 text-[15px] max-lg:bottom-[84px] max-lg:w-max max-lg:max-w-[92vw] max-lg:text-center" style={{ x: "-50%" }} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }}>{banner}</motion.p>}</AnimatePresence>
       <AnimatePresence>{pair?.open && <CompareView key="compare" a={byId[pair.a]} b={byId[pair.b]} pa={perf[pair.a]} pb={perf[pair.b]} notes={notes} onClose={endCompare} />}</AnimatePresence>

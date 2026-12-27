@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { hasNote, inRealm, matchFragrances } from "../src/lib/matching.js";
-import { fitsSky, passesFilter, ringOf, sortMatches } from "../src/lib/fit.js";
+import { BUDGETS, fitsSky, inBudget, passesFilter, ringOf, sortMatches } from "../src/lib/fit.js";
 import { evenMix, mixFit, setShare } from "../src/lib/mix.js";
 import { layeringPairs, pairReason } from "../src/lib/layering.js";
 import { comboKey, openCombos, surprise } from "../src/lib/surprise.js";
@@ -44,9 +44,16 @@ describe("community data", () => {
   it("leaves every season and time with plenty that fits", () => {
     for (const r of REALMS) for (const sky of [["spring"], ["summer"], ["autumn"], ["winter"], [null, "day"], [null, "night"]]) expect(fragrances.filter((f) => inRealm(f, r) && fitsSky(perf[f.id], { season: sky[0], time: sky[1] })).length, `${r} ${sky}`).toBeGreaterThan(5);
   });
+  it("puts every price in exactly one budget, with bottles for each in every realm", () => {
+    const at = (price) => BUDGETS.filter((b) => inBudget({ price }, b.id)).map((b) => b.id);
+    expect([1, 100, 101, 299, 300, 900].map(at)).toEqual([["low"], ["low"], ["mid"], ["mid"], ["high"], ["high"]]);
+    for (const f of fragrances) expect(at(f.price), f.id).toHaveLength(1);
+    for (const r of REALMS) for (const b of BUDGETS) expect(fragrances.filter((f) => inRealm(f, r) && inBudget(f, b.id)).length, `${r} ${b.id}`).toBeGreaterThan(5);
+    expect(inBudget({ price: 500 }, null)).toBe(true);
+  });
   it("filters and sorts", () => {
     const f = { id: "x", price: 200 }, p = { longevity: 4 };
-    expect(passesFilter(f, p, { maxPrice: 150 }, () => true)).toBe(false); expect(passesFilter(f, p, { lasting: true, shelf: true }, () => true)).toBe(true); expect(passesFilter(f, p, { shelf: true }, () => false)).toBe(false);
+    expect(passesFilter(f, p, { budget: "low" }, () => true)).toBe(false); expect(passesFilter(f, p, { lasting: true, shelf: true }, () => true)).toBe(true); expect(passesFilter(f, p, { shelf: true }, () => false)).toBe(false);
     const s = sortMatches(matchFragrances(fragrances, "men", ["Cedar"]), perf, "price").map((m) => m.fragrance.price); expect(s).toEqual([...s].sort((a, b) => a - b));
   });
 });

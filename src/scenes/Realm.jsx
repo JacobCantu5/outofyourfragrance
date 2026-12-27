@@ -31,6 +31,7 @@ import Bottle from "../components/Bottle.jsx";
 import HoverCard from "../components/HoverCard.jsx";
 import ResultsPanel from "../components/ResultsPanel.jsx";
 import LayeringPanel from "../components/LayeringPanel.jsx";
+import { BudgetButton, BudgetSheet } from "../components/Budget.jsx";
 import CompareView from "../components/CompareView.jsx";
 import Icon from "../components/Icon.jsx";
 import TryExample from "../components/TryExample.jsx";
@@ -213,13 +214,15 @@ export default function Realm({ realm, link, onSwitch, onHangar, onShelf: openSh
 
       {compact ? (
         <>
-          <PhoneTop short={short} realm={realm} onSwitch={onSwitch} onHangar={onHangar} onShelf={openShelf} shelfCount={saved} status={status} onResults={() => { close(); setPanel("results"); }} hidden={Math.max(0, most - limit)} step={caps.more} canFold={canFold} onMore={showMore} count={selected.length}
+          <PhoneTop short={short} realm={realm} onSwitch={onSwitch} onHangar={onHangar} onShelf={openShelf} shelfCount={saved} status={status} filtered={filterOn(filter)} onResults={() => { close(); setPanel("results"); }} hidden={Math.max(0, most - limit)} step={caps.more} canFold={canFold} onMore={showMore} count={selected.length}
             mixOn={!!mix} onMix={() => { close(); if (!mix) d.setMix(true); setPanel("mix"); }} layersOn={layering} onLayers={() => { close(); toggleLayers(); }} />
           {shareButton(`chip absolute left-2 z-20 !h-11 !w-11 justify-center !p-0 ${short ? "bottom-2" : "bottom-[80px]"}`)}
           {selected.length > 0 && <button type="button" data-ui data-similar aria-label="Start from a perfume I love" onClick={onSimilar} className={`chip absolute z-20 !h-11 !w-11 justify-center !p-0 ${short ? "bottom-2 left-[60px]" : "bottom-[80px] right-2"}`}><Icon name="orbit" size={19} /></button>}
+          {selected.length > 0 && <BudgetButton className={short ? "bottom-2 left-[112px]" : "bottom-[80px] left-[60px]"} onOpen={() => { close(); setPanel("budget"); }} />}
           <PhoneBar short={short} notes={notes} onNotes={() => { close(); setPanel("notes"); }} onSky={() => { close(); setPanel("sky"); }} skyOn={!!(sky.season || sky.time)} onSurprise={() => { close(); surpriseMe(); }} />
           <AnimatePresence>
             {panel === "notes" && <NotesSheet key="notes" notes={notes} onExclude={(n) => exclude(n, root.current)} onClose={() => setPanel(null)} />}
+            {panel === "budget" && <BudgetSheet key="budget" onClose={() => setPanel(null)} />}
             {panel === "sky" && <SkySheet key="sky" mood={mood} onMood={(p) => { pickMood(p); setPanel(null); }} onSurprise={surpriseMe} onClose={() => setPanel(null)} />}
             {panel === "mix" && mix && <MixSheet key="mix" notes={notes} mix={mix} onShare={(i, v) => d.setMix(setShare(mix, i, v))} onStop={() => { d.setMix(null); setPanel(null); }} onClose={() => setPanel(null)} />}
           </AnimatePresence>
@@ -234,7 +237,7 @@ export default function Realm({ realm, link, onSwitch, onHangar, onShelf: openSh
       </div>
       <button type="button" data-ui data-similar onClick={onSimilar} className="chip absolute bottom-4 left-[206px] z-20"><Icon name="orbit" size={17} />Start from a perfume</button>
       </>)}
-      {camera.moved && <button type="button" data-ui className={compact ? `chip absolute z-20 !h-11 ${short ? "bottom-2 left-[112px]" : "bottom-[80px] right-[60px]"}` : "chip absolute left-[206px] top-[65px] z-20"} onClick={(e) => { e.stopPropagation(); close(); reset(); }}><Icon name="target" size={16} />Full view</button>}
+      {camera.moved && <button type="button" data-ui className={compact ? `chip absolute z-20 !h-11 ${short ? `bottom-2 ${filter.budget ? "left-[230px]" : "left-[164px]"}` : "bottom-[80px] right-[60px]"}` : "chip absolute left-[206px] top-[65px] z-20"} onClick={(e) => { e.stopPropagation(); close(); reset(); }}><Icon name="target" size={16} />Full view</button>}
       {!compact && <StarDial onSurprise={surpriseMe} />}
       {!compact && <TopBar realm={realm} onSwitch={onSwitch} onHangar={onHangar} onShelf={openShelf} shelfCount={saved} status={status} hidden={Math.max(0, most - limit)} canFold={canFold} onMore={showMore} open={panel === "results"} filtered={filterOn(filter)} onResults={() => setPanel((p) => (p === "results" ? null : "results"))} />}
       <AnimatePresence>
