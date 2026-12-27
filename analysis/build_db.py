@@ -31,7 +31,7 @@ def download():
 
 
 def load_catalog(db):
-    """The site's 100 fragrances, linked to the big dataset by the source number saved with their votes."""
+    """The site's fragrances, linked to the big dataset by the source number saved with their votes."""
     fragrances = json.loads((ROOT / "src/data/fragrances.json").read_text(encoding="utf-8"))
     votes = json.loads((ROOT / "src/data/performance.json").read_text(encoding="utf-8"))
     db.execute("CREATE TABLE catalog (app_id TEXT PRIMARY KEY, perfume_id INTEGER UNIQUE NOT NULL, realm TEXT NOT NULL)")

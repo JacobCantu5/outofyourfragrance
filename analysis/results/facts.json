@@ -1,11 +1,11 @@
 {
   "catalog": {
-    "matched": 100,
+    "matched": 250,
     "median": {
-      "votes_pct": 99.7,
-      "rating_pct": 67.65,
-      "longevity_pct": 68.05000000000001,
-      "value_pct": 31.95
+      "votes_pct": 99.4,
+      "rating_pct": 61.8,
+      "longevity_pct": 69.95,
+      "value_pct": 38.2
     },
     "lowest_votes_pct": 95.1
   },
@@ -26,7 +26,7 @@
     "test_answers": 1168,
     "accord_share": 0.6,
     "tuning_hit_10": {
-      "0.2": 0.17652411282984531,
+      "0.2": 0.17606915377616014,
       "0.4": 0.19153776160145586,
       "0.6": 0.19290263876251137,
       "0.8": 0.18152866242038215

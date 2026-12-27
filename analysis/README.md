@@ -6,17 +6,17 @@ An SQL and Python analysis behind [outofyourfragrance](https://outofyourfragranc
 - The site's "find similar" ranking puts the perfume people say smells alike in its top 10 about 17% of the time, out of 56,943 perfumes. Showing the most popular perfumes instead manages 4.6%.
 - Adding each perfume's main accords (its overall scent families) would raise that to 20.5%.
 - Notes such as incense, vanilla and cinnamon go with higher ratings, but the difference is tiny: about 0.04 points out of 5.
-- The site's 100 fragrances are among the most famous on the market, so its results describe popular perfumes, not perfumes in general.
+- The site's 250 fragrances are among the most famous on the market, so its results describe popular perfumes, not perfumes in general.
 
 ## The data
 The [Decant dataset](https://codeberg.org/decant/pages) collects community votes and note lists from Fragrantica: 57,273 perfumes with at least 20 votes each and 503,124 note records, as downloaded on 24 December 2026. The raw data is not stored here; `build_db.py` downloads it.
 
-Cleaning is in [sql/00_clean.sql](sql/00_clean.sql), and every change is counted in [results/0_cleaning.csv](results/0_cleaning.csv). The main ones: 40,837 note records renamed so that one scent has one name ("Lavender Extract" is lavender), 562 value scores of 0 treated as missing because the scale starts at 1, and one perfume dated year 20 set to unknown.
+Cleaning is in [sql/00_clean.sql](sql/00_clean.sql), and every change is counted in [results/0_cleaning.csv](results/0_cleaning.csv). The main ones: 42,372 note records renamed so that one scent has one name ("Lavender Extract" is lavender), 562 value scores of 0 treated as missing because the scale starts at 1, and one perfume dated year 20 set to unknown.
 
-## 1. How typical are the site's 100 fragrances?
-![Where the site's 100 fragrances fall in the market](charts/1_catalog.png)
+## 1. How typical are the site's 250 fragrances?
+![Where the site's 250 fragrances fall in the market](charts/1_catalog.png)
 
-Not typical at all. The middle fragrance on the site is more popular than 99.7% of perfumes with 100 or more votes. Ratings and lasting power are somewhat above the middle of the market (68th percentile for both), while value for money is well below it (32nd).
+Not typical at all. The middle fragrance on the site is more popular than 99.4% of perfumes with 100 or more votes. Lasting power (70th percentile) and ratings (62nd) are above the middle of the market, while value for money is below it (38th).
 
 [SQL](sql/01_catalog.sql) · [results](results/1_catalog.csv)
 
@@ -65,7 +65,7 @@ The site ranks perfumes by the notes they share. Rare notes count more, and a no
 - Question 2 shows what goes together, not what causes a high rating.
 - Each perfume has only one "right" lookalike in the test, so other good suggestions count as misses. The dataset also never pairs perfumes from the same brand.
 - Voters may have seen the note lists, and makers of lookalikes may copy them. Both would flatter any ranking based on notes.
-- The test covers the whole market. The gain from accords has not been measured on the site's own 100 fragrances.
+- The test covers the whole market. The gain from accords has not been measured on the site's own 250 fragrances.
 
 ## Run it
 Needs Python 3.15. From the project folder on Windows:

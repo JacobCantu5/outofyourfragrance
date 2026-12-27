@@ -94,7 +94,7 @@ const scenarios = {
     assert(top.id === top.highest && Math.abs(tag.x - b.x) < 3 && tag.b <= b.y + 6 && b.y - tag.b < 14, `the badge is not attached to the highest bottle: ${JSON.stringify({ top, tag, b })}`);
     const suns = await p.$$eval("[data-sun]", (e) => e.map((x) => { const r = x.getBoundingClientRect(); return r.left + r.width / 2; })), ticks = await p.$$eval("[data-tick]", (e) => e.map((x) => { const r = x.getBoundingClientRect(); return r.left + r.width / 2; }));
     [0.25, 0.5, 0.75].forEach((t, i) => assert(Math.abs(ticks[i] - (suns[0] + (suns[1] - suns[0]) * t)) < 2, "a balance mark is off"));
-    await more.click(); await wait(900); assert((await shown()) === 38 + extra && (await said()) === 38 + extra, "show more"); assert(/fewer/.test(await more.textContent()), "no way back"); await more.click(); await wait(900); assert((await shown()) === 38, "show fewer");
+    await more.click(); await wait(900); assert((await shown()) === 38 + extra && (await said()) === 38 + extra, "show more"); for (let i = 0, was = 38 + extra; i < 5 && !/fewer/.test(await more.textContent()); i++) { await more.click(); await wait(900); const now = await shown(); assert(now > was && (await said()) === now, `show more went from ${was} to ${now}`); was = now; } assert(/fewer/.test(await more.textContent()), "no way back"); await more.click(); await wait(900); assert((await shown()) === 38, "show fewer");
     await more.click(); await note(p, "Musk"); await wait(1200); assert((await shown()) === 38, "the cutoff did not come back with new notes");
   },
   "hover, card, pin, copy": async (p, shot, ctx) => {
@@ -242,15 +242,15 @@ const scenarios = {
     await skipTo(p, "women"); await note(p, "Vanilla"); await note(p, "Rose"); await p.waitForTimeout(1200); await p.click("[data-results-button]"); await wait(900);
     const prices = () => p.$$eval("[data-row]", (e) => e.map((x) => +x.innerText.match(/\$(\d+)/)[1])), all = (await prices()).length; assert(all === await p.locator("[data-bottle]").count(), "list and map differ");
     await p.getByLabel("Sort by").selectOption("price"); const s = await prices(); assert(s.every((x, i) => !i || x >= s[i - 1]), "not sorted by price");
-    await p.getByLabel("Price").selectOption("150"); await wait(900); const f = await prices(); assert(f.length && f.length < all && f.every((x) => x <= 150), "price filter"); await shot("results");
+    await p.getByLabel("Price").selectOption("150"); await wait(900); const f = await prices(); assert(f.length && f.length <= all && f.every((x) => x <= 150) && s.some((x) => x > 150), "price filter"); await shot("results");
     await p.getByRole("button", { name: "On my shelf" }).click(); await wait(300); assert(await p.getByText("Nothing passes these filters.").count(), "no message for an empty list"); await p.getByRole("button", { name: "Reset filters" }).first().click(); await wait(900); assert((await prices()).length === all, "reset");
     const id = await p.locator("[data-row]").nth(3).getAttribute("data-row"); await p.locator("[data-row]").nth(3).click(); await card(p).waitFor({ timeout: 4000 }); assert(await card(p).getAttribute("data-card") === id, "opened another card");
   },
   "zoom, pan, hover": async (p, shot) => {
     await skipTo(p, "men"); for (const n of ["Vanilla", "Rose", "Lavender"]) await note(p, n); await p.waitForTimeout(2300);
-    const k = () => p.locator("[data-world]").evaluate((e) => { const m = new DOMMatrix(getComputedStyle(e).transform); return [m.a, m.e, m.f]; }), b = await center(bottle(p, "tom-ford-oud-wood"));
+    const k = () => p.locator("[data-world]").evaluate((e) => { const m = new DOMMatrix(getComputedStyle(e).transform); return [m.a, m.e, m.f]; }), id = await p.locator("[data-bottle]").nth(2).getAttribute("data-bottle"), b = await center(bottle(p, id));
     await p.mouse.move(b.x, b.y); for (let i = 0; i < 4; i++) { await p.mouse.wheel(0, -120); await wait(60); } await wait(900); const z = await k(); assert(z[0] > 1.5, `zoom ${z[0]}`);
-    const n = await center(bottle(p, "tom-ford-oud-wood")); assert(Math.hypot(n.x - b.x, n.y - b.y) < 40, "zoom did not stay on the pointer");
+    const n = await center(bottle(p, id)); assert(Math.hypot(n.x - b.x, n.y - b.y) < 40, "zoom did not stay on the pointer");
     await p.mouse.move(n.x + 4, n.y); await p.mouse.move(n.x, n.y); await card(p).waitFor(); await wait(400); await shot("zoomed"); const c = await card(p).boundingBox(), v = p.viewportSize(); assert(c.x >= 0 && c.x + c.width <= v.width && c.y >= 0 && c.y + c.height <= v.height, "card off screen when zoomed");
     const e = await p.evaluate(() => { for (let y = 150; y < innerHeight - 40; y += 20) for (let x = 230; x < innerWidth - 60; x += 20) { const t = document.elementFromPoint(x, y); if (!t.closest("[data-ui],[data-bottle],[data-card]")) return { x, y }; } });
     await p.mouse.move(e.x, e.y); await wait(300); await p.mouse.down(); await p.mouse.move(e.x + 90, e.y + 40, { steps: 6 }); await p.mouse.up(); await wait(700); const m = await k(); assert(Math.abs(m[1] - z[1] - 90) < 12 && Math.abs(m[2] - z[2] - 40) < 12, `pan moved ${m[1] - z[1]}, ${m[2] - z[2]}`);

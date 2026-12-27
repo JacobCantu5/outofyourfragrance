@@ -1,5 +1,5 @@
 -- Copies the downloaded data into clean tables. "raw" is the download, opened read-only.
--- note_names (old_name, new_name) and catalog (the 100 fragrances on the site) are loaded by build_db.py first.
+-- note_names (old_name, new_name) and catalog (the fragrances on the site) are loaded by build_db.py first.
 
 CREATE TABLE perfume AS
 SELECT p.id,

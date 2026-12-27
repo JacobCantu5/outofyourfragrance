@@ -4,7 +4,7 @@ import fs from "node:fs";
 import sharp from "sharp";
 import { picks } from "./bottle-picks.mjs";
 const OUT = "public/images/bottles", H = 640;
-const c1 = JSON.parse(fs.readFileSync(".cache/candidates.json")), c2 = JSON.parse(fs.readFileSync(".cache/candidates2.json"));
+const c1 = JSON.parse(fs.readFileSync(".cache/candidates.json")), c2 = JSON.parse(fs.readFileSync(".cache/candidates2.json")), c3 = JSON.parse(fs.readFileSync(".cache/candidates3.json"));
 const only = process.argv.slice(2);
 const inside = (poly, x, y) => { let r = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) r = !r; } return r; };
 async function cut(id) {
@@ -50,10 +50,18 @@ async function cut(id) {
     if (al > 40) { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
     rgba[k * 4] = r; rgba[k * 4 + 1] = g; rgba[k * 4 + 2] = b; rgba[k * 4 + 3] = al;
   }
+  // A mirror image under the bottle is pale: drop rows from the bottom until the glass starts. If the glass is pale too, cut where the shape is narrowest.
+  if (p.trim) {
+    const tall = maxY - minY, wide = (y, test) => { let c = 0; for (let x = minX; x <= maxX; x++) if (rgba[(y * W + x) * 4 + 3] > 40 && test(y * W + x)) c++; return c; }, any = () => true;
+    let y = maxY; const least = maxY - tall * 0.13;
+    while (y > least) { const solid = wide(y, any); if (solid > (maxX - minX) * 0.3 && wide(y, (k) => bgv[k] > 165) < solid * 0.35) break; y--; }
+    if (y <= least) { let best = Infinity; y = maxY; for (let q = maxY - Math.round(tall * 0.015); q > maxY - tall * 0.09; q--) { const c = wide(q, any); if (c < best) { best = c; y = q; } } if (best > wide(Math.round(maxY - tall * 0.12), any) * 0.85) y = maxY; }
+    maxY = y;
+  }
   const w = maxX - minX + 1, h = maxY - minY + 1;
   await sharp(rgba, { raw: { width: W, height: Hh, channels: 4 } }).extract({ left: minX, top: minY, width: w, height: h })
     .resize({ height: H, width: H, fit: "inside" }).png({ compressionLevel: 9, palette: true, quality: 92 }).toFile(`${OUT}/${id}.png`);
-  const c = (p.s === "raw" ? c1 : c2)[p.id || id][p.i];
+  const c = ({ raw: c1, raw2: c2, raw3: c3 })[p.s][p.id || id][p.i];
   return [id, { kind: "photo", shop: c.shop, title: c.title, source: c.src }];
 }
 const srcFile = "src/data/bottle-sources.json";

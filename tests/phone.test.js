@@ -11,7 +11,7 @@ const m = (id, pulls) => ({ id, weights: pulls, pulls, quality: Math.max(0.1, 0.
 for (const [name, [width, height]] of Object.entries(phones)) describe(`phone ${name}`, () => {
   const stage = stageFor({ width, height });
   it("shows every match of the first view and of the fullest view, without overlaps", () => {
-    expect(data.length).toBe(100);
+    expect(data.length).toBe(250);
     for (const count of [SHOWN_PHONE.first, SHOWN_PHONE.first + SHOWN_PHONE.more, SHOWN_PHONE.most]) for (const n of [1, 2, 3]) for (const share of [0, 0.4, 1]) {
       const list = Array.from({ length: count }, (_, i) => { const p = Array.from({ length: n }, (_, k) => 0.15 + ((i * 37 + k * 53) % 80) / 100); if (i >= count * share && n > 1) { p[i % n] = 0; if (n === 3 && i % 5 < 2) p[(i + 1) % 3] = 0; } return m(`x${i}`, p); });
       const l = computeLayout(list, n, stage), tag = `${count} bottles, ${n} notes, ${share} full`;

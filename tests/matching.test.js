@@ -55,9 +55,9 @@ describe("matching", () => {
     for (const n of notes) for (const r of ["men", "women"]) expect(matchFragrances(fragrances, r, [n]).length).toBeGreaterThan(0);
   });
   it("keeps the best when cutting, and drops what the dial dims first", () => {
-    const m = matchFragrances(fragrances, "women", ["Vanilla", "Jasmine", "Musk"], { perf }); expect(m.length).toBeGreaterThan(38);
+    const m = matchFragrances(fragrances, "women", ["Leather", "Jasmine", "Neroli"], { perf }); expect(m.length).toBeGreaterThan(38);
     expect(topMatches(m, 38)).toEqual(m.slice(0, 38)); expect(topMatches(m, 500)).toBe(m);
-    const odd = new Set(m.filter((_, i) => i % 2).map((x) => x.id)), cut = topMatches(m, 38, (id) => odd.has(id)); expect(cut).toHaveLength(38); expect(cut.filter((x) => odd.has(x.id))).toHaveLength(odd.size);
+    const odd = new Set(m.filter((_, i) => i % 5 === 1).map((x) => x.id)), cut = topMatches(m, 38, (id) => odd.has(id)); expect(cut).toHaveLength(38); expect(cut.filter((x) => odd.has(x.id))).toHaveLength(odd.size);
   });
   it("never drops a full match to make room for a partial one that suits the season better", () => {
     const m = [{ id: "whole", full: true }, ...Array.from({ length: 30 }, (_, i) => ({ id: `part${i}`, full: false }))];

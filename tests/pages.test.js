@@ -34,7 +34,7 @@ describe("a page for every fragrance and note", () => {
     }
   });
   it("says who built the site on every page", () => { for (const h of [...html, fs.readFileSync("public/fragrances.html", "utf8")]) expect(h).toContain("Built by "); });
-  it("counts are the real ones", () => { for (const n of allNotes) { const c = fragrances.filter((f) => Object.values(f.notes).flat().includes(n)).length; expect(about(all.get(`/notes/${noteSlug(n)}`))).toContain(`is in ${c} of 100`); } });
+  it("counts are the real ones", () => { for (const n of allNotes) { const c = fragrances.filter((f) => Object.values(f.notes).flat().includes(n)).length; expect(about(all.get(`/notes/${noteSlug(n)}`))).toContain(`is in ${c} of ${fragrances.length}`); } });
   it("keeps the anchors of the list page", () => { const list = fs.readFileSync("public/fragrances.html", "utf8"); for (const f of fragrances) expect(list).toContain(`<li id="${f.id}">`); for (const c of Object.values(core)) expect(list).toContain(`id="note-${c.slug}"`); });
   it("lists every page in the sitemap", () => { const s = fs.readFileSync("public/sitemap.xml", "utf8"), locs = [...s.matchAll(/<loc>([^<]+)</g)].map((m) => m[1]); expect(locs.sort()).toEqual(["/", "/fragrances", ...all.keys()].map((p) => SITE + p).sort()); });
 });

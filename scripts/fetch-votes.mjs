@@ -12,6 +12,7 @@ const RENAME = {
   "Black Currant": "Blackcurrant", "Mandarin Orange": "Mandarin", "Lily-of-the-Valley": "Lily of the Valley", Citruses: "Citrus", "Brazilian Rosewood": "Rosewood", "Juniper Berries": "Juniper",
   Hiacynth: "Hyacinth", "Coton candy": "Cotton Candy", "Candy apple": "Candy Apple", "Brown sugar": "Brown Sugar", Cloves: "Clove", "Metallic notes": "Metallic Notes", "Oriental notes": "Oriental Notes",
   "Elemi resin": "Elemi", "Cypriol Oil or Nagarmotha": "Nagarmotha", "Mastic or Lentisque": "Mastic", "Buchu or Agathosma": "Buchu", "Ambermax™": "Ambermax", "Pepperwood™": "Pepperwood", "Pine Tree Needles": "Pine Needle", "African Marigold": "Marigold",
+  "Mineral notes": "Mineral Notes", "Animal notes": "Animal Notes", "Silk Tree blossom": "Silk Tree Blossom", "Night blooming Cereus": "Night-Blooming Cereus", "Ambrofix™": "Ambrofix", "Lime (Linden) Blossom": "Linden Blossom", "Carambola (Star Fruit)": "Star Fruit", "Black locust": "Black Locust", "Palisander Rosewood": "Rosewood",
 };
 // Notes the pages leave out, though the name or listed ingredients say otherwise (Helvetolide and Ambrettolide are musks).
 const ADD = { "kayali-vanilla-28": { base: "Vanilla" }, "le-labo-another-13": { base: "Musk" } };

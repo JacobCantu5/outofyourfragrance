@@ -3,7 +3,7 @@
 Pick up to three scent notes and see which fragrances orbit them. Live at https://outofyourfragrance.vercel.app. Works on computers, tablets and phones: React, Vite, Tailwind, Framer Motion, d3-force, with Three.js for space and the hyperspace flight.
 
 ## What it does
-- **Three realms:** Men's, Women's and Shared (the 28 unisex bottles, which also appear in the other two).
+- **Three realms:** Men's, Women's and Shared (the 53 unisex bottles, which also appear in the other two).
 - **Notes:** click to pick, right-click or double-click to exclude. Each picked note can be limited to Top, Heart or Base.
 - **Bottle rings:** a wider ring lasts longer, a brighter one projects more, a gold one means you own it.
 - **Star dial:** lock a season or a time of day. Bottles that do not fit dim. "Surprise me" finds three notes you have not tried together.
@@ -45,7 +45,7 @@ Your name and its link are in `src/lib/author.js`. Fill in `url` and the name be
 ## Checks
 ```
 npm test                       # matching, layout, mix, layering, surprise and shelf rules
-npm run check:data             # 100 fragrances, valid fields and votes, every note in all realms
+npm run check:data             # 250 fragrances, valid fields and votes, every note in all realms
 npm run check:bottles          # which bottle images are present; rewrites BOTTLE_LIST.md
 npm run check:visual           # drives the build in Chrome (build first); add "-- --fps" for frame rate
 npm run lint
@@ -60,6 +60,8 @@ npm run check:phone            # touch, on four phone and tablet sizes; add "-- 
 - **One note:** rings, best inside. **Three notes:** the balance of notes sets the direction, quality sets the distance.
 - **Two notes:** left to right is the balance, top to bottom is quality. Partial matches fan out behind their own sun.
 - The map shows the best 38. "Show more" adds up to 40 at a time, 118 at most.
+
+The first 100 fragrances were chosen by hand. The other 150, added in December 2026, are the most voted-for ones with notes in all three layers, at least two of the 18 notes, an exact shop photo and a listed price. Versions that look the same as a bottle already here were left out. `scripts/price-sources.json` says which shop listing each of those prices came from: the full retail price of a bottle of about 100 ml where one was given.
 
 When adding fragrances, list notes in each layer from most to least noticeable, and give `performance.json` an `accords` list. Without one, close notes stand in for it.
 

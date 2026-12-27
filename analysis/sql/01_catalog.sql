@@ -1,5 +1,5 @@
--- Question 1: how typical are the site's 100 fragrances?
--- Ranks every perfume with at least 100 votes against the others, then looks up where our 100 land.
+-- Question 1: how typical are the site's 250 fragrances?
+-- Ranks every perfume with at least 100 votes against the others, then looks up where ours land.
 WITH ranked AS (
   SELECT id, votes, rating, longevity, sillage, value_score,
          100 * PERCENT_RANK() OVER (ORDER BY votes)       AS votes_pct,

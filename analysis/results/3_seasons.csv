@@ -86,51 +86,52 @@ spring,Thyme,354,27.8,28.6,97.0,84
 spring,Heliotrope,1178,27.8,28.6,97.0,85
 spring,Ambergris,1196,27.7,28.6,97.0,86
 spring,Pine Needle,332,27.5,28.6,96.0,87
-spring,Amberwood,434,27.3,28.6,96.0,88
-spring,Orchid,991,27.2,28.6,95.0,89
-spring,Amber,7651,27.1,28.6,95.0,90
-spring,Coriander,1022,26.9,28.6,94.0,91
-spring,Coconut,1001,26.8,28.6,94.0,92
-spring,Fir,402,26.8,28.6,94.0,93
-spring,Cardamom,2525,26.5,28.6,93.0,94
-spring,Pepper,2231,26.4,28.6,93.0,95
-spring,Birch,329,26.4,28.6,93.0,96
-spring,Artemisia,457,26.3,28.6,92.0,97
-spring,Nutmeg,1396,26.1,28.6,91.0,98
-spring,Carnation,737,25.9,28.6,91.0,99
-spring,Patchouli,7215,25.7,28.6,90.0,100
-spring,Cherry,313,25.5,28.6,89.0,101
-spring,Elemi,517,25.2,28.6,88.0,102
-spring,Suede,479,25.1,28.6,88.0,103
-spring,Plum,997,25.0,28.6,88.0,104
-spring,Vanilla,9221,24.9,28.6,87.0,105
-spring,Tonka Bean,3729,24.9,28.6,87.0,106
-spring,Almond,866,24.9,28.6,87.0,107
-spring,Sugar Cane,507,24.8,28.6,87.0,108
-spring,Guaiac Wood,963,24.8,28.6,87.0,109
-spring,Praline,528,24.4,28.6,85.0,110
-spring,Milk,411,23.8,28.6,83.0,111
-spring,Clove,903,23.7,28.6,83.0,112
-spring,Benzoin,2031,23.5,28.6,82.0,113
-spring,Olibanum,916,23.5,28.6,82.0,114
-spring,Honey,931,23.4,28.6,82.0,115
-spring,Spices,815,23.3,28.6,82.0,116
-spring,Civet,310,23.0,28.6,81.0,117
-spring,Leather,2337,22.8,28.6,80.0,118
-spring,Nagarmotha,429,22.7,28.6,79.0,119
-spring,Styrax,401,22.6,28.6,79.0,120
-spring,Incense,1673,22.3,28.6,78.0,121
-spring,Labdanum,1841,22.2,28.6,78.0,122
-spring,Caramel,998,22.0,28.6,77.0,123
-spring,Cinnamon,1817,21.5,28.6,75.0,124
-spring,Myrrh,766,21.3,28.6,75.0,125
-spring,Saffron,1603,21.3,28.6,74.0,126
-spring,Tobacco,1063,20.4,28.6,71.0,127
-spring,Oud,1706,20.2,28.6,71.0,128
-spring,Rum,537,20.1,28.6,70.0,129
-spring,Cacao,533,19.2,28.6,67.0,130
-spring,Coffee,573,19.0,28.6,66.0,131
-spring,Dark Chocolate,400,18.4,28.6,64.0,132
+spring,Rosewood,410,27.5,28.6,96.0,88
+spring,Amberwood,434,27.3,28.6,96.0,89
+spring,Orchid,991,27.2,28.6,95.0,90
+spring,Amber,7651,27.1,28.6,95.0,91
+spring,Coriander,1022,26.9,28.6,94.0,92
+spring,Coconut,1001,26.8,28.6,94.0,93
+spring,Fir,402,26.8,28.6,94.0,94
+spring,Cardamom,2525,26.5,28.6,93.0,95
+spring,Pepper,2231,26.4,28.6,93.0,96
+spring,Birch,329,26.4,28.6,93.0,97
+spring,Artemisia,457,26.3,28.6,92.0,98
+spring,Nutmeg,1396,26.1,28.6,91.0,99
+spring,Carnation,737,25.9,28.6,91.0,100
+spring,Patchouli,7215,25.7,28.6,90.0,101
+spring,Cherry,313,25.5,28.6,89.0,102
+spring,Elemi,517,25.2,28.6,88.0,103
+spring,Suede,479,25.1,28.6,88.0,104
+spring,Plum,997,25.0,28.6,88.0,105
+spring,Vanilla,9221,24.9,28.6,87.0,106
+spring,Tonka Bean,3729,24.9,28.6,87.0,107
+spring,Almond,866,24.9,28.6,87.0,108
+spring,Sugar Cane,507,24.8,28.6,87.0,109
+spring,Guaiac Wood,963,24.8,28.6,87.0,110
+spring,Praline,528,24.4,28.6,85.0,111
+spring,Milk,411,23.8,28.6,83.0,112
+spring,Clove,903,23.7,28.6,83.0,113
+spring,Benzoin,2031,23.5,28.6,82.0,114
+spring,Olibanum,916,23.5,28.6,82.0,115
+spring,Honey,931,23.4,28.6,82.0,116
+spring,Spices,815,23.3,28.6,82.0,117
+spring,Civet,310,23.0,28.6,81.0,118
+spring,Leather,2337,22.8,28.6,80.0,119
+spring,Nagarmotha,429,22.7,28.6,79.0,120
+spring,Styrax,401,22.6,28.6,79.0,121
+spring,Incense,1673,22.3,28.6,78.0,122
+spring,Labdanum,1841,22.2,28.6,78.0,123
+spring,Caramel,998,22.0,28.6,77.0,124
+spring,Cinnamon,1817,21.5,28.6,75.0,125
+spring,Myrrh,766,21.3,28.6,75.0,126
+spring,Saffron,1603,21.3,28.6,74.0,127
+spring,Tobacco,1063,20.4,28.6,71.0,128
+spring,Oud,1706,20.2,28.6,71.0,129
+spring,Rum,537,20.1,28.6,70.0,130
+spring,Cacao,533,19.2,28.6,67.0,131
+spring,Coffee,573,19.0,28.6,66.0,132
+spring,Dark Chocolate,400,18.4,28.6,64.0,133
 summer,Sea Notes,676,41.8,24.0,174.0,1
 summer,Sea Salt,397,38.8,24.0,162.0,2
 summer,Water Notes,451,38.0,24.0,158.0,3
@@ -220,49 +221,50 @@ summer,Amber,7651,22.0,24.0,91.0,86
 summer,Rose,7600,21.9,24.0,91.0,87
 summer,Cashmeran,637,21.6,24.0,90.0,88
 summer,Coriander,1022,21.5,24.0,90.0,89
-summer,Aldehydes,781,21.3,24.0,89.0,90
-summer,Cashmere Wood,734,21.3,24.0,89.0,91
-summer,Cardamom,2525,20.6,24.0,86.0,92
-summer,Birch,329,20.5,24.0,85.0,93
-summer,Iris,3569,20.5,24.0,85.0,94
-summer,Heliotrope,1178,20.1,24.0,84.0,95
-summer,Fir,402,20.0,24.0,83.0,96
-summer,Pepper,2231,19.9,24.0,83.0,97
-summer,Nutmeg,1396,19.6,24.0,82.0,98
-summer,Artemisia,457,19.3,24.0,80.0,99
-summer,Cherry,313,18.6,24.0,78.0,100
-summer,Patchouli,7215,18.6,24.0,78.0,101
-summer,Vanilla,9221,18.6,24.0,77.0,102
-summer,Elemi,517,18.2,24.0,76.0,103
-summer,Plum,997,18.2,24.0,76.0,104
-summer,Praline,528,17.9,24.0,75.0,105
-summer,Tonka Bean,3729,17.9,24.0,75.0,106
-summer,Carnation,737,17.9,24.0,74.0,107
-summer,Guaiac Wood,963,17.8,24.0,74.0,108
-summer,Milk,411,17.7,24.0,74.0,109
-summer,Spices,815,17.3,24.0,72.0,110
-summer,Almond,866,17.2,24.0,72.0,111
-summer,Suede,479,16.8,24.0,70.0,112
-summer,Benzoin,2031,16.4,24.0,68.0,113
-summer,Caramel,998,16.3,24.0,68.0,114
-summer,Clove,903,16.3,24.0,68.0,115
-summer,Honey,931,16.2,24.0,68.0,116
-summer,Olibanum,916,15.7,24.0,66.0,117
-summer,Incense,1673,14.8,24.0,62.0,118
-summer,Civet,310,14.4,24.0,60.0,119
-summer,Rum,537,14.4,24.0,60.0,120
-summer,Labdanum,1841,14.3,24.0,60.0,121
-summer,Myrrh,766,14.2,24.0,59.0,122
-summer,Styrax,401,14.1,24.0,59.0,123
-summer,Nagarmotha,429,14.1,24.0,59.0,124
-summer,Cinnamon,1817,13.9,24.0,58.0,125
-summer,Leather,2337,13.9,24.0,58.0,126
-summer,Saffron,1603,12.9,24.0,54.0,127
-summer,Tobacco,1063,12.2,24.0,51.0,128
-summer,Oud,1706,11.9,24.0,49.0,129
-summer,Dark Chocolate,400,11.7,24.0,49.0,130
-summer,Cacao,533,11.6,24.0,48.0,131
-summer,Coffee,573,10.8,24.0,45.0,132
+summer,Rosewood,410,21.5,24.0,90.0,90
+summer,Aldehydes,781,21.3,24.0,89.0,91
+summer,Cashmere Wood,734,21.3,24.0,89.0,92
+summer,Cardamom,2525,20.6,24.0,86.0,93
+summer,Birch,329,20.5,24.0,85.0,94
+summer,Iris,3569,20.5,24.0,85.0,95
+summer,Heliotrope,1178,20.1,24.0,84.0,96
+summer,Fir,402,20.0,24.0,83.0,97
+summer,Pepper,2231,19.9,24.0,83.0,98
+summer,Nutmeg,1396,19.6,24.0,82.0,99
+summer,Artemisia,457,19.3,24.0,80.0,100
+summer,Cherry,313,18.6,24.0,78.0,101
+summer,Patchouli,7215,18.6,24.0,78.0,102
+summer,Vanilla,9221,18.6,24.0,77.0,103
+summer,Elemi,517,18.2,24.0,76.0,104
+summer,Plum,997,18.2,24.0,76.0,105
+summer,Praline,528,17.9,24.0,75.0,106
+summer,Tonka Bean,3729,17.9,24.0,75.0,107
+summer,Carnation,737,17.9,24.0,74.0,108
+summer,Guaiac Wood,963,17.8,24.0,74.0,109
+summer,Milk,411,17.7,24.0,74.0,110
+summer,Spices,815,17.3,24.0,72.0,111
+summer,Almond,866,17.2,24.0,72.0,112
+summer,Suede,479,16.8,24.0,70.0,113
+summer,Benzoin,2031,16.4,24.0,68.0,114
+summer,Caramel,998,16.3,24.0,68.0,115
+summer,Clove,903,16.3,24.0,68.0,116
+summer,Honey,931,16.2,24.0,68.0,117
+summer,Olibanum,916,15.7,24.0,66.0,118
+summer,Incense,1673,14.8,24.0,62.0,119
+summer,Civet,310,14.4,24.0,60.0,120
+summer,Rum,537,14.4,24.0,60.0,121
+summer,Labdanum,1841,14.3,24.0,60.0,122
+summer,Myrrh,766,14.2,24.0,59.0,123
+summer,Styrax,401,14.1,24.0,59.0,124
+summer,Nagarmotha,429,14.1,24.0,59.0,125
+summer,Cinnamon,1817,13.9,24.0,58.0,126
+summer,Leather,2337,13.9,24.0,58.0,127
+summer,Saffron,1603,12.9,24.0,54.0,128
+summer,Tobacco,1063,12.2,24.0,51.0,129
+summer,Oud,1706,11.9,24.0,49.0,130
+summer,Dark Chocolate,400,11.7,24.0,49.0,131
+summer,Cacao,533,11.6,24.0,48.0,132
+summer,Coffee,573,10.8,24.0,45.0,133
 autumn,Coffee,573,36.2,26.5,137.0,1
 autumn,Tobacco,1063,35.6,26.5,134.0,2
 autumn,Cacao,533,35.5,26.5,134.0,3
@@ -303,98 +305,99 @@ autumn,Birch,329,29.7,26.5,112.0,37
 autumn,Cherry,313,29.4,26.5,111.0,38
 autumn,Cardamom,2525,29.4,26.5,111.0,39
 autumn,Coriander,1022,29.0,26.5,109.0,40
-autumn,Iris,3569,28.6,26.5,108.0,41
-autumn,Heliotrope,1178,28.6,26.5,108.0,42
-autumn,Pine Needle,332,28.3,26.5,107.0,43
-autumn,Aldehydes,781,28.1,26.5,106.0,44
-autumn,Cashmere Wood,734,28.1,26.5,106.0,45
-autumn,Amberwood,434,28.1,26.5,106.0,46
-autumn,Amber,7651,28.0,26.5,106.0,47
-autumn,Ylang-Ylang,2082,28.0,26.5,106.0,48
-autumn,Thyme,354,28.0,26.5,106.0,49
-autumn,Ambergris,1196,27.9,26.5,105.0,50
-autumn,Cashmeran,637,27.8,26.5,105.0,51
-autumn,Vetiver,4399,27.7,26.5,105.0,52
-autumn,Pink Pepper,2641,27.7,26.5,105.0,53
-autumn,Sandalwood,8060,27.7,26.5,105.0,54
-autumn,Sugar Cane,507,27.6,26.5,104.0,55
-autumn,Geranium,1883,27.5,26.5,104.0,56
-autumn,Rose,7600,27.3,26.5,103.0,57
-autumn,Orchid,991,27.2,26.5,103.0,58
-autumn,Clary Sage,647,27.2,26.5,103.0,59
-autumn,Tuberose,1481,27.2,26.5,103.0,60
-autumn,Osmanthus,758,27.2,26.5,103.0,61
-autumn,Lavender,2573,27.1,26.5,102.0,62
-autumn,Narcissus,391,27.0,26.5,102.0,63
-autumn,Oakmoss,3010,26.9,26.5,102.0,64
-autumn,Cedar,7133,26.7,26.5,101.0,65
-autumn,Sage,769,26.3,26.5,99.0,66
-autumn,Cypress,609,26.3,26.5,99.0,67
-autumn,Juniper,397,26.0,26.5,98.0,68
-autumn,Bergamot,8348,25.9,26.5,98.0,69
-autumn,Galbanum,640,25.9,26.5,98.0,70
-autumn,Woody Notes,2702,25.8,26.5,98.0,71
-autumn,Apricot,492,25.7,26.5,97.0,72
-autumn,Fruity Notes,501,25.7,26.5,97.0,73
-autumn,Jasmine,8210,25.7,26.5,97.0,74
-autumn,Violet,2216,25.6,26.5,97.0,75
-autumn,Ginger,1682,25.6,26.5,97.0,76
-autumn,Orange Blossom,3046,25.6,26.5,97.0,77
-autumn,Red Berries,401,25.5,26.5,96.0,78
-autumn,Ambrette,572,25.4,26.5,96.0,79
-autumn,Raspberry,1352,25.1,26.5,95.0,80
-autumn,White Flowers,388,24.9,26.5,94.0,81
-autumn,Blackberry,344,24.9,26.5,94.0,82
-autumn,Flowers,671,24.8,26.5,94.0,83
-autumn,Musk,12269,24.8,26.5,94.0,84
-autumn,Ambroxan,743,24.7,26.5,93.0,85
-autumn,Peach,1806,24.5,26.5,93.0,86
-autumn,Gardenia,1000,24.4,26.5,92.0,87
-autumn,Orange,1681,24.3,26.5,92.0,88
-autumn,Bitter Orange,503,24.2,26.5,91.0,89
-autumn,Mandarin,4042,24.2,26.5,91.0,90
-autumn,Cassia,649,24.2,26.5,91.0,91
-autumn,Violet Leaf,958,24.1,26.5,91.0,92
-autumn,Citrus,954,24.0,26.5,91.0,93
-autumn,Tangerine,625,23.9,26.5,90.0,94
-autumn,Lily,779,23.9,26.5,90.0,95
-autumn,Fig,443,23.6,26.5,89.0,96
-autumn,Mimosa,538,23.6,26.5,89.0,97
-autumn,Basil,699,23.6,26.5,89.0,98
-autumn,Apple,1363,23.6,26.5,89.0,99
-autumn,Rosemary,668,23.2,26.5,88.0,100
-autumn,Blackcurrant,1472,23.2,26.5,87.0,101
-autumn,Lily of the Valley,2306,23.1,26.5,87.0,102
-autumn,Green Notes,1332,22.8,26.5,86.0,103
-autumn,Hyacinth,365,22.8,26.5,86.0,104
-autumn,Neroli,1543,22.7,26.5,86.0,105
-autumn,Lemon,3541,22.7,26.5,86.0,106
-autumn,Pear,1403,22.4,26.5,84.0,107
-autumn,Pineapple,800,22.4,26.5,84.0,108
-autumn,Tea,977,22.2,26.5,84.0,109
-autumn,Coconut,1001,21.9,26.5,83.0,110
-autumn,Strawberry,447,21.8,26.5,82.0,111
-autumn,Rhubarb,386,21.7,26.5,82.0,112
-autumn,Freesia,1531,21.7,26.5,82.0,113
-autumn,Grapefruit,2214,21.7,26.5,82.0,114
-autumn,Litchi,513,21.6,26.5,81.0,115
-autumn,Lilac,311,21.5,26.5,81.0,116
-autumn,Magnolia,1202,21.4,26.5,81.0,117
-autumn,Passionfruit,345,21.1,26.5,80.0,118
-autumn,Peony,1456,21.1,26.5,80.0,119
-autumn,Orange Leaf,791,20.7,26.5,78.0,120
-autumn,Frangipani,349,20.7,26.5,78.0,121
-autumn,Cyclamen,449,20.5,26.5,77.0,122
-autumn,Lime,747,20.4,26.5,77.0,123
-autumn,Mint,1049,20.1,26.5,76.0,124
-autumn,Honeysuckle,395,20.1,26.5,76.0,125
-autumn,Green Mango,336,19.1,26.5,72.0,126
-autumn,Sea Salt,397,18.9,26.5,71.0,127
-autumn,Lotus,474,18.7,26.5,71.0,128
-autumn,Melon,357,18.3,26.5,69.0,129
-autumn,Water Notes,451,16.8,26.5,63.0,130
-autumn,Water Lily,343,16.6,26.5,63.0,131
-autumn,Sea Notes,676,16.2,26.5,61.0,132
+autumn,Rosewood,410,28.7,26.5,108.0,41
+autumn,Iris,3569,28.6,26.5,108.0,42
+autumn,Heliotrope,1178,28.6,26.5,108.0,43
+autumn,Pine Needle,332,28.3,26.5,107.0,44
+autumn,Aldehydes,781,28.1,26.5,106.0,45
+autumn,Cashmere Wood,734,28.1,26.5,106.0,46
+autumn,Amberwood,434,28.1,26.5,106.0,47
+autumn,Amber,7651,28.0,26.5,106.0,48
+autumn,Ylang-Ylang,2082,28.0,26.5,106.0,49
+autumn,Thyme,354,28.0,26.5,106.0,50
+autumn,Ambergris,1196,27.9,26.5,105.0,51
+autumn,Cashmeran,637,27.8,26.5,105.0,52
+autumn,Vetiver,4399,27.7,26.5,105.0,53
+autumn,Pink Pepper,2641,27.7,26.5,105.0,54
+autumn,Sandalwood,8060,27.7,26.5,105.0,55
+autumn,Sugar Cane,507,27.6,26.5,104.0,56
+autumn,Geranium,1883,27.5,26.5,104.0,57
+autumn,Rose,7600,27.3,26.5,103.0,58
+autumn,Orchid,991,27.2,26.5,103.0,59
+autumn,Clary Sage,647,27.2,26.5,103.0,60
+autumn,Tuberose,1481,27.2,26.5,103.0,61
+autumn,Osmanthus,758,27.2,26.5,103.0,62
+autumn,Lavender,2573,27.1,26.5,102.0,63
+autumn,Narcissus,391,27.0,26.5,102.0,64
+autumn,Oakmoss,3010,26.9,26.5,102.0,65
+autumn,Cedar,7133,26.7,26.5,101.0,66
+autumn,Sage,769,26.3,26.5,99.0,67
+autumn,Cypress,609,26.3,26.5,99.0,68
+autumn,Juniper,397,26.0,26.5,98.0,69
+autumn,Bergamot,8348,25.9,26.5,98.0,70
+autumn,Galbanum,640,25.9,26.5,98.0,71
+autumn,Woody Notes,2702,25.8,26.5,98.0,72
+autumn,Apricot,492,25.7,26.5,97.0,73
+autumn,Fruity Notes,501,25.7,26.5,97.0,74
+autumn,Jasmine,8210,25.7,26.5,97.0,75
+autumn,Violet,2216,25.6,26.5,97.0,76
+autumn,Ginger,1682,25.6,26.5,97.0,77
+autumn,Orange Blossom,3046,25.6,26.5,97.0,78
+autumn,Red Berries,401,25.5,26.5,96.0,79
+autumn,Ambrette,572,25.4,26.5,96.0,80
+autumn,Raspberry,1352,25.1,26.5,95.0,81
+autumn,White Flowers,388,24.9,26.5,94.0,82
+autumn,Blackberry,344,24.9,26.5,94.0,83
+autumn,Flowers,671,24.8,26.5,94.0,84
+autumn,Musk,12269,24.8,26.5,94.0,85
+autumn,Ambroxan,743,24.7,26.5,93.0,86
+autumn,Peach,1806,24.5,26.5,93.0,87
+autumn,Gardenia,1000,24.4,26.5,92.0,88
+autumn,Orange,1681,24.3,26.5,92.0,89
+autumn,Bitter Orange,503,24.2,26.5,91.0,90
+autumn,Mandarin,4042,24.2,26.5,91.0,91
+autumn,Cassia,649,24.2,26.5,91.0,92
+autumn,Violet Leaf,958,24.1,26.5,91.0,93
+autumn,Citrus,954,24.0,26.5,91.0,94
+autumn,Tangerine,625,23.9,26.5,90.0,95
+autumn,Lily,779,23.9,26.5,90.0,96
+autumn,Fig,443,23.6,26.5,89.0,97
+autumn,Mimosa,538,23.6,26.5,89.0,98
+autumn,Basil,699,23.6,26.5,89.0,99
+autumn,Apple,1363,23.6,26.5,89.0,100
+autumn,Rosemary,668,23.2,26.5,88.0,101
+autumn,Blackcurrant,1472,23.2,26.5,87.0,102
+autumn,Lily of the Valley,2306,23.1,26.5,87.0,103
+autumn,Green Notes,1332,22.8,26.5,86.0,104
+autumn,Hyacinth,365,22.8,26.5,86.0,105
+autumn,Neroli,1543,22.7,26.5,86.0,106
+autumn,Lemon,3541,22.7,26.5,86.0,107
+autumn,Pear,1403,22.4,26.5,84.0,108
+autumn,Pineapple,800,22.4,26.5,84.0,109
+autumn,Tea,977,22.2,26.5,84.0,110
+autumn,Coconut,1001,21.9,26.5,83.0,111
+autumn,Strawberry,447,21.8,26.5,82.0,112
+autumn,Rhubarb,386,21.7,26.5,82.0,113
+autumn,Freesia,1531,21.7,26.5,82.0,114
+autumn,Grapefruit,2214,21.7,26.5,82.0,115
+autumn,Litchi,513,21.6,26.5,81.0,116
+autumn,Lilac,311,21.5,26.5,81.0,117
+autumn,Magnolia,1202,21.4,26.5,81.0,118
+autumn,Passionfruit,345,21.1,26.5,80.0,119
+autumn,Peony,1456,21.1,26.5,80.0,120
+autumn,Orange Leaf,791,20.7,26.5,78.0,121
+autumn,Frangipani,349,20.7,26.5,78.0,122
+autumn,Cyclamen,449,20.5,26.5,77.0,123
+autumn,Lime,747,20.4,26.5,77.0,124
+autumn,Mint,1049,20.1,26.5,76.0,125
+autumn,Honeysuckle,395,20.1,26.5,76.0,126
+autumn,Green Mango,336,19.1,26.5,72.0,127
+autumn,Sea Salt,397,18.9,26.5,71.0,128
+autumn,Lotus,474,18.7,26.5,71.0,129
+autumn,Melon,357,18.3,26.5,69.0,130
+autumn,Water Notes,451,16.8,26.5,63.0,131
+autumn,Water Lily,343,16.6,26.5,63.0,132
+autumn,Sea Notes,676,16.2,26.5,61.0,133
 winter,Dark Chocolate,400,34.7,21.0,166.0,1
 winter,Coffee,573,34.0,21.0,162.0,2
 winter,Cacao,533,33.7,21.0,161.0,3
@@ -442,88 +445,89 @@ winter,Coriander,1022,22.6,21.0,108.0,44
 winter,Amberwood,434,22.5,21.0,108.0,45
 winter,Cashmere Wood,734,22.4,21.0,107.0,46
 winter,Iris,3569,22.3,21.0,106.0,47
-winter,Cashmeran,637,22.3,21.0,106.0,48
-winter,Aldehydes,781,22.1,21.0,106.0,49
-winter,Sandalwood,8060,21.9,21.0,105.0,50
-winter,Ylang-Ylang,2082,21.9,21.0,105.0,51
-winter,Rose,7600,21.9,21.0,105.0,52
-winter,Ambergris,1196,21.8,21.0,104.0,53
-winter,Pink Pepper,2641,21.6,21.0,103.0,54
-winter,Pine Needle,332,21.4,21.0,102.0,55
-winter,Tuberose,1481,21.4,21.0,102.0,56
-winter,Thyme,354,21.1,21.0,101.0,57
-winter,Red Berries,401,21.0,21.0,100.0,58
-winter,Fruity Notes,501,20.9,21.0,100.0,59
-winter,Geranium,1883,20.8,21.0,99.0,60
-winter,Osmanthus,758,20.8,21.0,99.0,61
-winter,Lavender,2573,20.7,21.0,99.0,62
-winter,Blackberry,344,20.5,21.0,98.0,63
-winter,Raspberry,1352,20.5,21.0,98.0,64
-winter,Vetiver,4399,20.5,21.0,98.0,65
-winter,Cedar,7133,20.3,21.0,97.0,66
-winter,Narcissus,391,20.3,21.0,97.0,67
-winter,Apricot,492,20.1,21.0,96.0,68
-winter,Woody Notes,2702,20.0,21.0,95.0,69
-winter,Jasmine,8210,20.0,21.0,95.0,70
-winter,Orange Blossom,3046,19.9,21.0,95.0,71
-winter,Flowers,671,19.8,21.0,95.0,72
-winter,Oakmoss,3010,19.8,21.0,94.0,73
-winter,Bergamot,8348,19.6,21.0,94.0,74
-winter,Violet,2216,19.5,21.0,93.0,75
-winter,White Flowers,388,19.4,21.0,93.0,76
-winter,Clary Sage,647,19.4,21.0,93.0,77
-winter,Cypress,609,19.2,21.0,92.0,78
-winter,Musk,12269,19.1,21.0,91.0,79
-winter,Strawberry,447,18.8,21.0,90.0,80
-winter,Gardenia,1000,18.7,21.0,89.0,81
-winter,Peach,1806,18.7,21.0,89.0,82
-winter,Sage,769,18.7,21.0,89.0,83
-winter,Ambrette,572,18.7,21.0,89.0,84
-winter,Ginger,1682,18.6,21.0,89.0,85
-winter,Orange,1681,18.6,21.0,89.0,86
-winter,Juniper,397,18.0,21.0,86.0,87
-winter,Ambroxan,743,18.0,21.0,86.0,88
-winter,Lily,779,18.0,21.0,86.0,89
-winter,Cassia,649,17.9,21.0,86.0,90
-winter,Mandarin,4042,17.9,21.0,86.0,91
-winter,Tangerine,625,17.8,21.0,85.0,92
-winter,Citrus,954,17.8,21.0,85.0,93
-winter,Bitter Orange,503,17.7,21.0,85.0,94
-winter,Lily of the Valley,2306,17.6,21.0,84.0,95
-winter,Apple,1363,17.6,21.0,84.0,96
-winter,Galbanum,640,17.4,21.0,83.0,97
-winter,Coconut,1001,17.4,21.0,83.0,98
-winter,Mimosa,538,17.1,21.0,82.0,99
-winter,Blackcurrant,1472,16.9,21.0,80.0,100
-winter,Pear,1403,16.7,21.0,80.0,101
-winter,Hyacinth,365,16.3,21.0,78.0,102
-winter,Litchi,513,16.3,21.0,78.0,103
-winter,Basil,699,16.2,21.0,77.0,104
-winter,Violet Leaf,958,16.2,21.0,77.0,105
-winter,Pineapple,800,16.2,21.0,77.0,106
-winter,Lemon,3541,16.1,21.0,77.0,107
-winter,Freesia,1531,16.1,21.0,77.0,108
-winter,Passionfruit,345,15.9,21.0,76.0,109
-winter,Neroli,1543,15.8,21.0,76.0,110
-winter,Green Notes,1332,15.8,21.0,75.0,111
-winter,Lilac,311,15.8,21.0,75.0,112
-winter,Peony,1456,15.7,21.0,75.0,113
-winter,Rosemary,668,15.7,21.0,75.0,114
-winter,Fig,443,15.4,21.0,74.0,115
-winter,Magnolia,1202,15.0,21.0,71.0,116
-winter,Tea,977,14.9,21.0,71.0,117
-winter,Frangipani,349,14.9,21.0,71.0,118
-winter,Rhubarb,386,14.8,21.0,70.0,119
-winter,Grapefruit,2214,14.7,21.0,70.0,120
-winter,Honeysuckle,395,14.6,21.0,69.0,121
-winter,Cyclamen,449,14.4,21.0,69.0,122
-winter,Mint,1049,13.7,21.0,65.0,123
-winter,Lotus,474,13.5,21.0,64.0,124
-winter,Orange Leaf,791,13.3,21.0,64.0,125
-winter,Lime,747,13.3,21.0,64.0,126
-winter,Melon,357,12.7,21.0,60.0,127
-winter,Green Mango,336,12.7,21.0,60.0,128
-winter,Sea Salt,397,11.9,21.0,57.0,129
-winter,Water Lily,343,11.4,21.0,55.0,130
-winter,Water Notes,451,10.3,21.0,49.0,131
-winter,Sea Notes,676,8.9,21.0,43.0,132
+winter,Rosewood,410,22.3,21.0,106.0,48
+winter,Cashmeran,637,22.3,21.0,106.0,49
+winter,Aldehydes,781,22.1,21.0,106.0,50
+winter,Sandalwood,8060,21.9,21.0,105.0,51
+winter,Ylang-Ylang,2082,21.9,21.0,105.0,52
+winter,Rose,7600,21.9,21.0,105.0,53
+winter,Ambergris,1196,21.8,21.0,104.0,54
+winter,Pink Pepper,2641,21.6,21.0,103.0,55
+winter,Pine Needle,332,21.4,21.0,102.0,56
+winter,Tuberose,1481,21.4,21.0,102.0,57
+winter,Thyme,354,21.1,21.0,101.0,58
+winter,Red Berries,401,21.0,21.0,100.0,59
+winter,Fruity Notes,501,20.9,21.0,100.0,60
+winter,Geranium,1883,20.8,21.0,99.0,61
+winter,Osmanthus,758,20.8,21.0,99.0,62
+winter,Lavender,2573,20.7,21.0,99.0,63
+winter,Blackberry,344,20.5,21.0,98.0,64
+winter,Raspberry,1352,20.5,21.0,98.0,65
+winter,Vetiver,4399,20.5,21.0,98.0,66
+winter,Cedar,7133,20.3,21.0,97.0,67
+winter,Narcissus,391,20.3,21.0,97.0,68
+winter,Apricot,492,20.1,21.0,96.0,69
+winter,Woody Notes,2702,20.0,21.0,95.0,70
+winter,Jasmine,8210,20.0,21.0,95.0,71
+winter,Orange Blossom,3046,19.9,21.0,95.0,72
+winter,Flowers,671,19.8,21.0,95.0,73
+winter,Oakmoss,3010,19.8,21.0,94.0,74
+winter,Bergamot,8348,19.6,21.0,94.0,75
+winter,Violet,2216,19.5,21.0,93.0,76
+winter,White Flowers,388,19.4,21.0,93.0,77
+winter,Clary Sage,647,19.4,21.0,93.0,78
+winter,Cypress,609,19.2,21.0,92.0,79
+winter,Musk,12269,19.1,21.0,91.0,80
+winter,Strawberry,447,18.8,21.0,90.0,81
+winter,Gardenia,1000,18.7,21.0,89.0,82
+winter,Peach,1806,18.7,21.0,89.0,83
+winter,Sage,769,18.7,21.0,89.0,84
+winter,Ambrette,572,18.7,21.0,89.0,85
+winter,Ginger,1682,18.6,21.0,89.0,86
+winter,Orange,1681,18.6,21.0,89.0,87
+winter,Juniper,397,18.0,21.0,86.0,88
+winter,Ambroxan,743,18.0,21.0,86.0,89
+winter,Lily,779,18.0,21.0,86.0,90
+winter,Cassia,649,17.9,21.0,86.0,91
+winter,Mandarin,4042,17.9,21.0,86.0,92
+winter,Tangerine,625,17.8,21.0,85.0,93
+winter,Citrus,954,17.8,21.0,85.0,94
+winter,Bitter Orange,503,17.7,21.0,85.0,95
+winter,Lily of the Valley,2306,17.6,21.0,84.0,96
+winter,Apple,1363,17.6,21.0,84.0,97
+winter,Galbanum,640,17.4,21.0,83.0,98
+winter,Coconut,1001,17.4,21.0,83.0,99
+winter,Mimosa,538,17.1,21.0,82.0,100
+winter,Blackcurrant,1472,16.9,21.0,80.0,101
+winter,Pear,1403,16.7,21.0,80.0,102
+winter,Hyacinth,365,16.3,21.0,78.0,103
+winter,Litchi,513,16.3,21.0,78.0,104
+winter,Basil,699,16.2,21.0,77.0,105
+winter,Violet Leaf,958,16.2,21.0,77.0,106
+winter,Pineapple,800,16.2,21.0,77.0,107
+winter,Lemon,3541,16.1,21.0,77.0,108
+winter,Freesia,1531,16.1,21.0,77.0,109
+winter,Passionfruit,345,15.9,21.0,76.0,110
+winter,Neroli,1543,15.8,21.0,76.0,111
+winter,Green Notes,1332,15.8,21.0,75.0,112
+winter,Lilac,311,15.8,21.0,75.0,113
+winter,Peony,1456,15.7,21.0,75.0,114
+winter,Rosemary,668,15.7,21.0,75.0,115
+winter,Fig,443,15.4,21.0,74.0,116
+winter,Magnolia,1202,15.0,21.0,71.0,117
+winter,Tea,977,14.9,21.0,71.0,118
+winter,Frangipani,349,14.9,21.0,71.0,119
+winter,Rhubarb,386,14.8,21.0,70.0,120
+winter,Grapefruit,2214,14.7,21.0,70.0,121
+winter,Honeysuckle,395,14.6,21.0,69.0,122
+winter,Cyclamen,449,14.4,21.0,69.0,123
+winter,Mint,1049,13.7,21.0,65.0,124
+winter,Lotus,474,13.5,21.0,64.0,125
+winter,Orange Leaf,791,13.3,21.0,64.0,126
+winter,Lime,747,13.3,21.0,64.0,127
+winter,Melon,357,12.7,21.0,60.0,128
+winter,Green Mango,336,12.7,21.0,60.0,129
+winter,Sea Salt,397,11.9,21.0,57.0,130
+winter,Water Lily,343,11.4,21.0,55.0,131
+winter,Water Notes,451,10.3,21.0,49.0,132
+winter,Sea Notes,676,8.9,21.0,43.0,133

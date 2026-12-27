@@ -25,9 +25,9 @@ describe("layers, exclusions and realms", () => {
   it("removes every fragrance with an excluded note", () => {
     for (const r of REALMS) { const m = matchFragrances(fragrances, r, ["Vanilla", "Rose"], { excluded: ["Patchouli", "Oud"] }); expect(m.length).toBeGreaterThan(0); for (const x of m) expect(hasNote(x.fragrance, "Patchouli") || hasNote(x.fragrance, "Oud")).toBe(false); }
   });
-  it("puts only the 28 unisex fragrances in the Shared realm, and keeps them in the others", () => {
-    expect(fragrances.filter((f) => inRealm(f, "shared")).map((f) => f.gender)).toEqual(Array(28).fill("unisex"));
-    for (const r of ["men", "women"]) expect(fragrances.filter((f) => inRealm(f, r))).toHaveLength(64);
+  it("puts only the 53 unisex fragrances in the Shared realm, and keeps them in the others", () => {
+    expect(fragrances.filter((f) => inRealm(f, "shared")).map((f) => f.gender)).toEqual(Array(53).fill("unisex"));
+    for (const [r, n] of [["men", 138], ["women", 165]]) expect(fragrances.filter((f) => inRealm(f, r))).toHaveLength(n);
     for (const n of notes) expect(matchFragrances(fragrances, "shared", [n]).length, n).toBeGreaterThan(0);
   });
 });

@@ -25,7 +25,7 @@ export default function PerfumeSearch({ seed, onPick, autoFocus }) {
           aria-expanded="true" aria-controls={`${id}list`} aria-autocomplete="list" aria-activedescendant={at >= 0 ? `${id}${at}` : undefined} value={text} onChange={(e) => { setText(e.target.value); setAt(-1); list.current?.scrollTo(0, 0); }} onKeyDown={key} />
         {text && <button type="button" onClick={() => { setText(""); setAt(-1); box.current?.focus(); }} aria-label="Clear search" className="absolute right-0 top-0 grid h-[42px] w-10 place-items-center"><Icon name="close" size={15} /></button>}
       </div>
-      <p role="status" className="m-0 shrink-0 px-1 text-[13px] text-[var(--muted)]">{!typed ? "All 100, best known first" : found.length ? `${found.length} found` : `Nothing here matches "${text.trim()}". Try part of the name, or the brand.`}</p>
+      <p role="status" className="m-0 shrink-0 px-1 text-[13px] text-[var(--muted)]">{!typed ? `All ${fragrances.length}, best known first` : found.length ? `${found.length} found` : `Nothing here matches "${text.trim()}". Try part of the name, or the brand.`}</p>
       <ul ref={list} id={`${id}list`} role="listbox" aria-label="Perfumes" className="scroll-thin m-0 min-h-0 flex-1 list-none overflow-y-auto overscroll-contain p-0">
         {found.map((x, i) => (
           <li key={x} id={`${id}${i}`} role="option" aria-selected={x === seed} data-perfume={x} data-at={i === at} onClick={() => pick(x)} className={`grid cursor-pointer grid-cols-[34px_1fr] items-center gap-2 rounded-lg px-1.5 py-1 hover:bg-white/10 pointer-coarse:py-1.5 ${i === at ? "bg-white/12 outline outline-1 outline-[var(--accent)]" : ""} ${x === seed ? "bg-[color-mix(in_srgb,var(--accent)_20%,transparent)]" : ""}`}>

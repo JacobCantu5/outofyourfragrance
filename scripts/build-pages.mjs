@@ -9,10 +9,10 @@ const has = (f, n) => Object.values(f.notes).flat().includes(n), slug = (n) => n
 const card = (f) => `<li id="${f.id}"><img src="${f.imageUrl}" alt="${esc(`${f.name} by ${f.brand}`)}" width="72" height="92" loading="lazy" decoding="async"><div><h3><a class="quiet" href="/fragrances/${f.id}">${esc(f.name)}</a></h3><p class="by">${esc(f.brand)}, ${WHO[f.gender].toLowerCase()}</p><dl>${["top", "heart", "base"].filter((k) => f.notes[k]?.length).map((k) => `<dt>${k[0].toUpperCase() + k.slice(1)}</dt><dd>${f.notes[k].map((n) => `<a class="quiet" href="/notes/${noteSlug(n)}">${esc(n)}</a>`).join(", ")}</dd>`).join("")}</dl></div></li>`;
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>100 perfumes and colognes and their notes | outofyourfragrance</title>
-<meta name="description" content="Top, heart and base notes for 100 popular perfumes and colognes, plus which ones contain vanilla, oud, bergamot, rose, amber and 13 other notes.">
+<title>${all.length} perfumes and colognes and their notes | outofyourfragrance</title>
+<meta name="description" content="Top, heart and base notes for ${all.length} popular perfumes and colognes, plus which ones contain vanilla, oud, bergamot, rose, amber and 13 other notes.">
 <link rel="canonical" href="${SITE}/fragrances"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0b0c1e">
-<meta property="og:title" content="100 perfumes and colognes and their notes"><meta property="og:image" content="${SITE}/share.jpg"><meta property="og:url" content="${SITE}/fragrances"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="${all.length} perfumes and colognes and their notes"><meta property="og:image" content="${SITE}/share.jpg"><meta property="og:url" content="${SITE}/fragrances"><meta name="twitter:card" content="summary_large_image">
 <style>
 body { margin: 0; background: #0b0c1e; color: #d3d8ee; font: 16px/1.55 "Hanken Grotesk", system-ui, sans-serif; }
 main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
@@ -25,12 +25,12 @@ h3 { margin: 0; font-size: 18px; line-height: 1.25; color: #fff; } .by { margin:
 footer { margin-top: 56px; color: #a9b1d2; font-size: 14px; max-width: 66ch; }
 </style></head><body><main>
 <a href="/">outofyourfragrance</a>
-<h1>100 fragrances and their notes</h1>
+<h1>${all.length} fragrances and their notes</h1>
 <p class="lead">Every perfume and cologne on the star map, with its top, heart and base notes. To see which ones fit two or three notes at once, use the map.</p>
 <a class="go" href="/">Open the star map</a>
 <h2>Which fragrances contain each note</h2>
 <dl class="notes">${notes.map((n) => { const x = list.filter((f) => has(f, n)); return `<div><dt id="note-${slug(n)}"><a class="quiet" href="/notes/${noteSlug(n)}">${n}</a>, in ${x.length}</dt><dd>${x.slice(0, 8).map((f) => `<a href="#${f.id}">${esc(f.name)}</a>`).join(", ")}${x.length > 8 ? ` and ${x.length - 8} more` : ""}</dd></div>`; }).join("")}</dl>
-<h2>All 100, by brand</h2>
+<h2>All ${all.length}, by brand</h2>
 <ul>${list.map(card).join("\n")}</ul>
 <footer>${builtBy} This is an independent project. It sells nothing and is not connected to any brand or shop shown here. Brand names and product photos belong to their owners. Note lists come from the Fragrantica community, by way of a public dataset. Questions, or a photo you own that should come down? Email <a href="mailto:jacobcantu06@gmail.com">jacobcantu06@gmail.com</a>.</footer>
 </main></body></html>

@@ -32,7 +32,7 @@ for (const f of frags) {
 }
 for (const id of Object.keys(perf)) if (!ids.has(id)) errors.push(`votes for unknown ${id}`);
 if (new Set(Object.values(perf).map((p) => p.source)).size !== Object.keys(perf).length) errors.push("two bottles share one vote source");
-if (frags.length !== 100) errors.push(`expected 100 fragrances, found ${frags.length}`);
+if (frags.length !== 250) errors.push(`expected 250 fragrances, found ${frags.length}`);
 const count = (g) => frags.filter((f) => f.gender === g).length;
 console.log(`male ${count("male")}, female ${count("female")}, unisex ${count("unisex")}`);
 for (const n of core) {

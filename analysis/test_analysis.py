@@ -87,7 +87,7 @@ class CleanData(unittest.TestCase):
         return self.db.execute(sql).fetchone()[0]
 
     def test_every_site_fragrance_is_found(self):
-        self.assertEqual(self.one("SELECT COUNT(*) FROM catalog JOIN perfume ON perfume.id = catalog.perfume_id"), 100)
+        self.assertEqual(self.one("SELECT COUNT(*) FROM catalog JOIN perfume ON perfume.id = catalog.perfume_id"), 250)
 
     def test_site_votes_agree_with_the_dataset(self):
         votes = json.loads((ROOT / "src/data/performance.json").read_text(encoding="utf-8"))

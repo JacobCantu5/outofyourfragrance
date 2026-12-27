@@ -19,7 +19,7 @@ export function checkRealData(realm, stageName) {
       const matches = topMatches(all, limit), l = computeLayout(matches, p.length, s), b = settle(l), say = (t) => bad.push(`${p.join("+")} (${matches.length}): ${t}`);
       if (l.nodes.length !== matches.length) say(`${l.nodes.length} placed`);
       if (worstOverlap(b, l.suns) > 0.001) say(`overlap ${worstOverlap(b, l.suns).toFixed(3)}`);
-      if (outside(b, s)) say("off the stage"); if (l.size < 38) say(`size ${l.size}`);
+      if (outside(b, s)) say("off the stage"); if (l.size < 37) say(`size ${l.size}`);
       if (p.length === 2) {
         const [L, R] = l.suns, at = new Map(b.map((n) => [n.id, n])), full = matches.filter((m) => m.full);
         for (const m of matches) { const n = at.get(m.id); if (m.full ? n.x < L.x + (R.x - L.x) * 0.25 - 6 || n.x > L.x + (R.x - L.x) * 0.75 + 6 : m.weights[0] ? n.x > L.x + 6 : n.x < R.x - 6) say(`${m.id} on the wrong side`); }

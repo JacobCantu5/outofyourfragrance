@@ -94,10 +94,10 @@ export function notePage(n) {
   const list = c <= 3 ? names(3) : `${names(2)} and ${c - 2} more`;
   return page({
     path: `/notes/${noteSlug(n)}`, title: `Perfumes and colognes with ${name}`, crumb: n, parent: `#note-${noteSlug(n)}`, tint: core[n]?.color ?? tint(first),
-    about: fitting([`${cap(name)} is in ${c} of 100 popular fragrances here: ${list}. See where it sits in each one and which notes go with it.`, `${cap(name)} is in ${c} of 100 popular fragrances here, such as ${names(1)}. See where it sits in each and which notes go with it.`, `${cap(name)} is in ${c} of 100 popular fragrances here, such as ${names(1)}. See which notes go with it.`]),
+    about: fitting([`${cap(name)} is in ${c} of ${all.length} popular fragrances here: ${list}. See where it sits in each one and which notes go with it.`, `${cap(name)} is in ${c} of ${all.length} popular fragrances here, such as ${names(1)}. See where it sits in each and which notes go with it.`, `${cap(name)} is in ${c} of ${all.length} popular fragrances here, such as ${names(1)}. See which notes go with it.`]),
     body: `<div class="hero"><div class="sun">${core[n] ? `<img src="${core[n].image}" alt="${esc(n)}" width="480" height="480" decoding="async">` : ""}</div>
 <div><h1>Fragrances with ${esc(name)}</h1>
-<p class="lead">${one ? `Of the 100 fragrances here, only ${esc(names(1))} lists ${esc(name)}, in ${where}.` : `${c} of the 100 fragrances here list ${esc(name)}: ${where}.`}</p>
+<p class="lead">${one ? `Of the ${all.length} fragrances here, only ${esc(names(1))} lists ${esc(name)}, in ${where}.` : `${c} of the ${all.length} fragrances here list ${esc(name)}: ${where}.`}</p>
 <p class="go">${core[n] ? realms.map(([id, label, k], i) => `<a${i ? "" : ' class="main"'} href="/?realm=${id}&amp;notes=${noteSlug(n)}">${i ? `${label} Realm, ${k}` : `See ${esc(name)} in the ${label} Realm, ${k}`}</a>`).join("") : `<a class="main" href="/?like=${first.id}">See scents like ${esc(first.name)} in orbit</a>`}</p></div></div>
 ${at.map(([l, x]) => `<h2>${esc(n)} in the ${l}</h2>
 <p class="soft">${many(x.length, "fragrance")}${x.length > 1 ? ", best known first" : ""}. ${{ top: "Top notes are what you smell first.", heart: "Heart notes appear once the top has faded.", base: "Base notes stay the longest." }[l]}</p>

@@ -36,17 +36,17 @@ def catalog():
     fig.subplots_adjust(left=0.18, right=0.96, top=0.72, bottom=0.15)
     rng = np.random.default_rng(3)
     for y, (column, _) in enumerate(rows):
-        ax.scatter(data[column], y + rng.uniform(-0.2, 0.2, len(data)), s=34, color=BLUE, alpha=0.45, edgecolor="white", linewidth=0.6)
+        ax.scatter(data[column], y + rng.uniform(-0.2, 0.2, len(data)), s=26, color=BLUE, alpha=0.35, edgecolor="white", linewidth=0.6)
         middle = data[column].median()
         ax.plot([middle, middle], [y - 0.32, y + 0.32], color=INK, linewidth=2)
-        ax.text(middle, y - 0.36, f"{middle:.0f}" if middle < 99 else "99.7", ha="center", va="bottom", fontweight="bold")
+        ax.text(middle, y - 0.36, f"{middle:.0f}" if middle < 99 else f"{middle:.1f}", ha="center", va="bottom", fontweight="bold")
     ax.axvline(50, color=SOFT, linewidth=1, linestyle=(0, (4, 3)), zorder=0)
     ax.set_yticks(range(len(rows)), [label for _, label in rows])
     ax.set_ylim(len(rows) - 0.5, -0.75)
     ax.set_xlim(-1, 103)
     ax.set_xlabel("Percentile among 26,000 perfumes with 100 or more votes (dashed line: the middle of the market)")
     ax.tick_params(length=0)
-    finish(fig, "1_catalog", "The site's 100 fragrances are famous, not typical", "Each dot is one fragrance on the site. The black line marks the middle of the 100.")
+    finish(fig, "1_catalog", "The site's 250 fragrances are famous, not typical", "Each dot is one fragrance on the site. The black line marks the middle of the 250.")
 
 
 def ratings():
