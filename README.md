@@ -1,11 +1,12 @@
 # outofyourfragrance
 
-Pick up to three scent notes and see which fragrances orbit them. Live at https://outofyourfragrance.vercel.app. Works on computers, tablets and phones: React, Vite, Tailwind, Framer Motion, d3-force, with Three.js for space and the hyperspace flight.
+Pick up to three scent notes, set a budget, and see which of 250 fragrances orbit them. Live at https://outofyourfragrance.vercel.app. Works on computers, tablets and phones: React, Vite, Tailwind, Framer Motion, d3-force, with Three.js for space and the hyperspace flight.
 
 ## What it does
 - **Three realms:** Men's, Women's and Shared (the 53 unisex bottles, which also appear in the other two).
 - **Notes:** click to pick, right-click or double-click to exclude. Each picked note can be limited to Top, Heart or Base.
 - **Bottle rings:** a wider ring lasts longer, a brighter one projects more, a gold one means you own it.
+- **Budget mode:** show only bottles at $0–100, $101–299 or $300+. One choice covers the note map, the results list, "Surprise me" and the map around a perfume. The ranges are `BUDGETS` in `src/lib/fit.js`; the controls are in `src/components/Budget.jsx`.
 - **Star dial:** lock a season or a time of day. Bottles that do not fit dim. "Surprise me" finds three notes you have not tried together.
 - **Moods:** Date Night, Office Safe, Rainy Day and Summer Fresh set the notes and the dial together.
 - **Compare:** drag one bottle onto another, or use Compare on its card.
@@ -82,4 +83,4 @@ Layering pairs are ranked by note coverage, shared base notes and season. They a
 - **Rebuilding the bottle bank:** `node scripts/fetch-feeds.mjs`, `npm run fetch:bottles`, `node scripts/match-extra.mjs`, `node scripts/cutout.mjs`. The picks in `scripts/bottle-picks.mjs` refer to the feeds as they were on 24 December 2026, so check the results by eye if you refresh the feeds.
 - **Hangar, shelf room, launch frames and Chanel bottles** are Blender renders. Scenes are in `render/`; `scripts/build-media.mjs` and `scripts/import-renders.mjs` convert the output.
 
-Most bottle photos are shop product shots and belong to the shops or brands. The votes were collected from Fragrantica by a third party. The site was published with them as they are, by choice; the About box and list page say who they belong to. If an owner asks for a photo to come down, replace the file and publish again. Prices are estimates.
+Most bottle photos are shop product shots and belong to the shops or brands. The votes were collected from Fragrantica by a third party. The site was published with them as they are, by choice; the About box and list page say who they belong to. If an owner asks for a photo to come down, replace the file and publish again. Prices are estimates for the first 100 fragrances and shop listings from December 2026 for the other 150.
